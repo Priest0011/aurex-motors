@@ -21,12 +21,382 @@
       <span class="vh-brand__name">AUREX</span>
       <span class="vh-brand__sub">THE ART OF DRIVING</span>
     </a>
-    <nav class="vh-nav__links" id="vhNavLinks" aria-label="Primary">
-      <a class="vh-nav__link" href="index.html#home" data-nav="home">HOME</a>
-      <a class="vh-nav__link" href="inventory.html" data-nav="inventory">INVENTORY</a>
-      <a class="vh-nav__link" href="about.html" data-nav="about">ABOUT</a>
-      <a class="vh-nav__link is-active" href="contact.html" data-nav="contact">CONTACT</a>
-    </nav>
+<!-- updated nav -->
+<nav class="vh-nav__links" id="vhNavLinks" aria-label="Primary">
+  <a class="vh-nav__link" href="#home" data-nav="home">HOME</a>
+  <a class="vh-nav__link" href="inventory.html" data-nav="inventory">INVENTORY</a>
+  <a class="vh-nav__link" href="about.html" data-nav="about">ABOUT</a>
+  <a class="vh-nav__link" href="contact.html" data-nav="contact">CONTACT</a>
+
+  <!-- ===== MORE dropdown ===== -->
+  <div class="vh-nav__item vh-nav__item--more" id="vhMoreItem">
+    <button class="vh-nav__link vh-nav__more-btn"
+            id="vhMoreBtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="vhMoreMenu">
+      MORE
+      <svg class="vh-nav__chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false">
+        <path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="1.4"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <ul class="vh-nav__dropdown" id="vhMoreMenu" role="menu" aria-labelledby="vhMoreBtn">
+      <li role="none"><a class="vh-nav__dropdown-link" role="menuitem" href="inspection.html">Inspection</a></li>
+      <li role="none"><a class="vh-nav__dropdown-link" role="menuitem" href="vehicle-enquiry.html">Vehicle Enquiry</a></li>
+      <li role="none"><a class="vh-nav__dropdown-link" role="menuitem" href="faq.html">FAQ</a></li>
+      <li role="none"><a class="vh-nav__dropdown-link" role="menuitem" href="dashboard/html/dashboard.html">Dashboard</a></li>
+      <li role="none"><a class="vh-nav__dropdown-link" role="menuitem" href="privacy_policy.html">Privacy Policy</a></li>
+      <li role="none"><a class="vh-nav__dropdown-link" role="menuitem" href="terms_condition.html">Terms &amp; Conditions</a></li>
+    </ul>
+  </div>
+
+ 
+</nav>
+<style>
+  /* ============================================================
+   AUREX MOTORS — MORE dropdown
+   ============================================================ */
+
+.vh-nav__item--more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.vh-nav__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  /* inherits .vh-nav__link typography/spacing */
+}
+
+.vh-nav__chevron {
+  transition: transform 0.28s ease;
+  opacity: 0.75;
+}
+
+.vh-nav__item--more.is-open .vh-nav__chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* --- Dropdown panel --- */
+.vh-nav__dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  min-width: 240px;
+  margin: 0;
+  padding: 10px 0;
+  list-style: none;
+
+  background: rgba(8, 8, 8, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 2px;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(255, 255, 255, 0.04) inset;
+
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  pointer-events: none;
+  transition:
+    opacity 0.26s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.26s;
+  z-index: 1000;
+}
+
+.vh-nav__item--more.is-open > .vh-nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition:
+    opacity 0.26s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+/* Hairline accent at top of panel */
+.vh-nav__dropdown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+}
+
+/* --- Dropdown links --- */
+.vh-nav__dropdown-link {
+  display: block;
+  padding: 11px 22px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  transition:
+    color 0.22s ease,
+    background-color 0.22s ease,
+    padding-left 0.22s ease;
+}
+
+.vh-nav__dropdown-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background: #ffffff;
+  transform: translateY(-50%);
+  transition: height 0.22s ease;
+}
+
+.vh-nav__dropdown-link:hover,
+.vh-nav__dropdown-link:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  padding-left: 28px;
+  outline: none;
+}
+
+.vh-nav__dropdown-link:hover::before,
+.vh-nav__dropdown-link:focus-visible::before {
+  height: 60%;
+}
+
+.vh-nav__dropdown-link:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* --- Mobile: stacked, no overflow --- */
+@media (max-width: 900px) {
+  .vh-nav__item--more {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vh-nav__more-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .vh-nav__dropdown {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    margin: 6px 0 4px;
+    padding: 4px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+      max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      visibility 0s linear 0.32s;
+  }
+
+  .vh-nav__item--more.is-open > .vh-nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    max-height: 420px;
+    pointer-events: auto;
+    transition:
+      max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      visibility 0s linear 0s;
+  }
+
+  .vh-nav__dropdown::before { display: none; }
+
+  .vh-nav__dropdown-link {
+    padding: 12px 18px;
+    font-size: 0.74rem;
+  }
+
+  .vh-nav__dropdown-link:hover,
+  .vh-nav__dropdown-link:focus-visible {
+    padding-left: 22px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .vh-nav__dropdown,
+  .vh-nav__chevron,
+  .vh-nav__dropdown-link,
+  .vh-nav__dropdown-link::before {
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<script>
+  /* ============================================================
+   AUREX MOTORS — MORE dropdown behavior
+   Desktop: hover opens, click toggles, keyboard accessible.
+   Mobile: tap toggles. Closes on outside click / Esc / selection.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var item = document.getElementById("vhMoreItem");
+  var btn = document.getElementById("vhMoreBtn");
+  var menu = document.getElementById("vhMoreMenu");
+  if (!item || !btn || !menu) return;
+
+  var isDesktop = function () {
+    return window.matchMedia("(min-width: 901px)").matches;
+  };
+
+  var open = function () {
+    item.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+  };
+
+  var close = function (focusBtn) {
+    item.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+    if (focusBtn) btn.focus();
+  };
+
+  var toggle = function () {
+    if (item.classList.contains("is-open")) close();
+    else open();
+  };
+
+  /* --- Click / tap on button --- */
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    toggle();
+  });
+
+  /* --- Desktop hover --- */
+  var hoverTimer = null;
+
+  item.addEventListener("mouseenter", function () {
+    if (!isDesktop()) return;
+    clearTimeout(hoverTimer);
+    open();
+  });
+
+  item.addEventListener("mouseleave", function () {
+    if (!isDesktop()) return;
+    hoverTimer = setTimeout(function () {
+      if (!item.matches(":hover") && !item.contains(document.activeElement)) {
+        close();
+      }
+    }, 140);
+  });
+
+  /* --- Outside click --- */
+  document.addEventListener("click", function (e) {
+    if (!item.classList.contains("is-open")) return;
+    if (!item.contains(e.target)) close();
+  });
+
+  /* --- Escape closes and returns focus --- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && item.classList.contains("is-open")) {
+      close(true);
+    }
+  });
+
+  /* --- Close when focus leaves the item entirely --- */
+  item.addEventListener("focusout", function () {
+    // Defer so focus can move to a child link
+    setTimeout(function () {
+      if (!item.contains(document.activeElement)) close();
+    }, 0);
+  });
+
+  /* --- Keyboard navigation inside menu --- */
+  menu.addEventListener("keydown", function (e) {
+    var links = Array.prototype.slice.call(
+      menu.querySelectorAll(".vh-nav__dropdown-link")
+    );
+    if (!links.length) return;
+
+    var idx = links.indexOf(document.activeElement);
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!item.classList.contains("is-open")) open();
+      var next = links[idx < 0 ? 0 : (idx + 1) % links.length];
+      next.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      var prev = links[idx <= 0 ? links.length - 1 : idx - 1];
+      prev.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      links[0].focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      links[links.length - 1].focus();
+    }
+  });
+
+  /* --- Close menu when a dropdown link is chosen (mobile especially) --- */
+  menu.addEventListener("click", function (e) {
+    var link = e.target.closest(".vh-nav__dropdown-link");
+    if (link) close();
+  });
+
+  /* --- Close when the mobile nav closes --- */
+  var navToggle = document.getElementById("vhNavToggle");
+  var navLinks = document.getElementById("vhNavLinks");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () {
+      // If the parent menu is being closed, collapse MORE too
+      if (navLinks.classList.contains("is-open")) close();
+    });
+  }
+
+  /* --- Close if viewport crosses breakpoint --- */
+  var mq = window.matchMedia("(min-width: 901px)");
+  var onChange = function () { close(); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange);
+  else if (mq.addListener) mq.addListener(onChange);
+})();
+</script>
     <div class="vh-nav__right">
       <button class="vh-enquire" type="button" id="vhEnquireBtn" aria-haspopup="dialog" aria-controls="vhEnquiry">
         <span>Enquire Now</span>

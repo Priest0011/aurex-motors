@@ -17,7 +17,11 @@
   --transition: 0.3s ease;
   --header-height: 76px;
 }
-
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 /* Base */
 .aurex-legal-page {
   font-family: var(--font-sans);
