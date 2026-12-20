@@ -1,0 +1,609 @@
+/* =========================================================
+   AUREX MOTORS — INSPECTION PAGE STYLES (scoped)
+   ========================================================= */
+
+/* Variables matching existing brand */
+:root {
+  --aurex-black: #0a0a0a;
+  --aurex-charcoal: #1e1e1e;
+  --aurex-dark-grey: #2a2a2a;
+  --aurex-silver: #c0c0c0;
+  --aurex-light-silver: #e0e0e0;
+  --aurex-white: #ffffff;
+  --aurex-off-white: #f8f8f8;
+  --aurex-accent: #b8a88a; /* muted gold */
+  --aurex-error: #c0392b;
+  --aurex-success: #27ae60;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+  --transition: 0.3s ease;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Reset & base (minimal, relies on existing global reset) */
+.aurex-inspection-page {
+  font-family: var(--font-sans);
+  color: var(--aurex-charcoal);
+  background: var(--aurex-white);
+  line-height: 1.6;
+}
+
+.aurex-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Sections */
+.aurex-section {
+  padding: 80px 0;
+}
+.light-bg { background: var(--aurex-white); }
+.dark-bg { background: var(--aurex-black); color: var(--aurex-white); }
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 56px;
+  letter-spacing: 1px;
+  color: var(--aurex-black);
+}
+.section-title.light { color: var(--aurex-white); }
+
+/* Buttons (reuse existing pattern) */
+.aurex-btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.85rem;
+  padding: 14px 34px;
+  border-radius: 0;
+  transition: var(--transition);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.aurex-btn-primary {
+  background: var(--aurex-black);
+  color: var(--aurex-white);
+  border-color: var(--aurex-black);
+}
+.aurex-btn-primary:hover {
+  background: var(--aurex-charcoal);
+  border-color: var(--aurex-charcoal);
+}
+.aurex-btn-outline {
+  background: transparent;
+  color: var(--aurex-white);
+  border-color: var(--aurex-white);
+}
+.aurex-btn-outline:hover {
+  background: var(--aurex-white);
+  color: var(--aurex-black);
+}
+.aurex-btn-large {
+  padding: 18px 52px;
+  font-size: 0.95rem;
+}
+
+/* HEADER (placeholder) */
+.aurex-header {
+  background: var(--aurex-black);
+  color: var(--aurex-white);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.aurex-header .aurex-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.aurex-logo a {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--aurex-white);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+.aurex-logo span { font-weight: 300; color: var(--aurex-silver); }
+.aurex-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+.aurex-nav a {
+  color: var(--aurex-light-silver);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+.aurex-nav a:hover,
+.aurex-nav .active a { color: var(--aurex-white); }
+.aurex-menu-toggle { display: none; background: none; border: none; color: var(--aurex-white); font-size: 1.5rem; }
+
+/* HERO */
+.inspection-hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+}
+.inspection-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 70%);
+}
+.inspection-hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--aurex-white);
+  max-width: 780px;
+  padding: 80px 0;
+}
+.inspection-hero-title {
+  font-family: var(--font-serif);
+  font-size: 4.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+.inspection-hero-subtitle {
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--aurex-light-silver);
+  margin-bottom: 40px;
+  max-width: 620px;
+}
+.inspection-hero-ctas { display: flex; gap: 20px; flex-wrap: wrap; }
+
+/* BENEFITS */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.benefit-card {
+  background: var(--aurex-off-white);
+  padding: 40px 28px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: var(--transition);
+  text-align: left;
+}
+.benefit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+}
+.benefit-card i {
+  font-size: 2rem;
+  color: var(--aurex-accent);
+  margin-bottom: 20px;
+  display: block;
+}
+.benefit-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--aurex-black);
+}
+.benefit-card p {
+  font-size: 0.95rem;
+  color: var(--aurex-dark-grey);
+  font-weight: 300;
+}
+
+/* PROCESS */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+}
+.process-step {
+  position: relative;
+  padding-left: 0;
+}
+.process-step .step-number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--aurex-accent);
+  opacity: 0.6;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+.process-step h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--aurex-white);
+}
+.process-step p {
+  font-size: 0.95rem;
+  color: var(--aurex-silver);
+  font-weight: 300;
+}
+/* Horizontal connecting line */
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+  z-index: 0;
+}
+
+/* BOOKING FORM */
+.booking-form {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--aurex-off-white);
+  padding: 48px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.form-section {
+  margin-bottom: 48px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.form-section:last-of-type { border-bottom: none; }
+.form-section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--aurex-black);
+  color: var(--aurex-white);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.form-section-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--aurex-black);
+  letter-spacing: 0.5px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.form-group { display: flex; flex-direction: column; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+  color: var(--aurex-charcoal);
+}
+.required { color: var(--aurex-error); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  background: var(--aurex-white);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--aurex-charcoal);
+  transition: var(--transition);
+  border-radius: 0;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--aurex-black);
+  box-shadow: 0 0 0 1px var(--aurex-black);
+}
+.form-group input[readonly] {
+  background: #f0f0f0;
+  color: #666;
+}
+.form-hint { font-size: 0.8rem; color: #777; margin-top: 6px; }
+.form-hint a { color: var(--aurex-black); text-decoration: underline; }
+
+/* Contact methods */
+.contact-methods { display: flex; gap: 28px; margin-top: 6px; }
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+/* Checkboxes */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+.form-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--aurex-black);
+}
+.form-check label {
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.form-check label a { color: var(--aurex-black); }
+
+/* Error messages */
+.error-message {
+  color: var(--aurex-error);
+  font-size: 0.8rem;
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+/* Summary */
+.booking-summary {
+  background: var(--aurex-white);
+  border: 1px solid #ddd;
+  padding: 28px 32px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-row span { color: #666; }
+.summary-row strong { color: var(--aurex-black); font-weight: 600; }
+.summary-note {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* Submit */
+.form-actions { text-align: center; margin-top: 32px; }
+
+/* Toast */
+.aurex-toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--aurex-black);
+  color: var(--aurex-white);
+  padding: 18px 28px;
+  font-size: 0.9rem;
+  border-left: 4px solid var(--aurex-accent);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  z-index: 9999;
+  max-width: 420px;
+}
+.aurex-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* EXPECT */
+.expect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 32px;
+}
+.expect-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  color: var(--aurex-light-silver);
+  font-weight: 300;
+}
+.expect-item i {
+  font-size: 1.3rem;
+  color: var(--aurex-accent);
+  width: 24px;
+  text-align: center;
+}
+.expect-note {
+  font-size: 0.85rem;
+  color: #999;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* LOCATION */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.location-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.location-info p {
+  font-size: 1rem;
+  color: var(--aurex-dark-grey);
+  margin-bottom: 12px;
+}
+.location-info i {
+  width: 22px;
+  color: var(--aurex-accent);
+  margin-right: 8px;
+}
+.map-placeholder {
+  background: #e8e8e8;
+  border: 1px dashed #bbb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 32px;
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+}
+.map-placeholder i {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  color: #bbb;
+}
+
+/* FINAL CTA */
+.inspection-final-cta {
+  text-align: center;
+}
+.inspection-final-cta .section-title {
+  margin-bottom: 20px;
+}
+.inspection-final-cta p {
+  font-size: 1.1rem;
+  color: var(--aurex-silver);
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+/* FOOTER (placeholder) */
+.aurex-footer {
+  background: var(--aurex-black);
+  color: var(--aurex-silver);
+  padding: 60px 0 30px;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--aurex-white);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+.footer-brand p {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--aurex-accent);
+}
+.footer-links h4,
+.footer-contact h4 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--aurex-white);
+  margin-bottom: 16px;
+}
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li { margin-bottom: 8px; }
+.footer-links a {
+  color: var(--aurex-silver);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-links a:hover { color: var(--aurex-white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .inspection-hero-title { font-size: 3.2rem; }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .process-steps::before { display: none; }
+  .expect-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .aurex-container { padding: 0 20px; }
+  .aurex-section { padding: 56px 0; }
+  .section-title { font-size: 2.2rem; margin-bottom: 36px; }
+  .inspection-hero { min-height: 75vh; }
+  .inspection-hero-title { font-size: 2.4rem; }
+  .inspection-hero-subtitle { font-size: 1rem; }
+  .aurex-nav ul { display: none; }
+  .aurex-menu-toggle { display: block; }
+
+  .benefits-grid { grid-template-columns: 1fr; gap: 20px; }
+  .benefit-card { padding: 28px 22px; }
+  .process-steps { grid-template-columns: 1fr; gap: 28px; }
+  .booking-form { padding: 28px 20px; }
+  .form-grid { grid-template-columns: 1fr; gap: 18px; }
+  .contact-methods { flex-direction: column; gap: 12px; }
+  .expect-grid { grid-template-columns: 1fr; gap: 18px; }
+  .location-grid { grid-template-columns: 1fr; gap: 32px; }
+  .map-placeholder { padding: 48px 20px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .aurex-toast { bottom: 16px; right: 16px; left: 16px; max-width: none; }
+
+  .booking-summary { padding: 20px; }
+  .summary-row { flex-direction: column; gap: 4px; padding: 8px 0; }
+}
+
+@media (max-width: 480px) {
+  .inspection-hero-title { font-size: 1.9rem; }
+  .inspection-hero-ctas { flex-direction: column; align-items: flex-start; }
+  .aurex-btn { width: 100%; text-align: center; }
+  .form-actions .aurex-btn { width: 100%; }
+}

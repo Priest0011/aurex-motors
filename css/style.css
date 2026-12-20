@@ -1,0 +1,402 @@
+/* =========================================================
+   AUREX MOTORS — Cinematic Hero
+   Palette: Black / White / Silver
+   ========================================================= */
+
+:root {
+  --black: #050505;
+  --charcoal: #111111;
+  --white: #FFFFFF;
+  --grey: #A8A8A8;
+  --silver: #C7C7C7;
+  --border: rgba(255, 255, 255, 0.12);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; background: none; border: none; }
+
+/* =========================================================
+   HERO LAYOUT
+   ========================================================= */
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.hero-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+#heroCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+.hero-nav {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 44px;
+  pointer-events: none;
+}
+.hero-nav > * { pointer-events: auto; }
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  letter-spacing: 0.04em;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--white);
+}
+.brand-sub {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.46em;
+  color: var(--grey);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+.nav-links a {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--grey);
+  transition: color 0.35s var(--ease);
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 1px;
+  background: var(--white);
+  transition: width 0.35s var(--ease);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.menu-toggle {
+  display: none;
+  color: var(--white);
+  font-size: 1.2rem;
+  width: 40px; height: 40px;
+}
+
+/* =========================================================
+   HERO TEXT
+   ========================================================= */
+.hero-copy {
+  position: absolute;
+  left: 44px;
+  bottom: 18%;
+  z-index: 15;
+  max-width: 620px;
+  pointer-events: none;
+}
+.hero-copy > * { pointer-events: auto; }
+
+.hero-eyebrow {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.44em;
+  color: var(--silver);
+  margin-bottom: 22px;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-desc {
+  font-size: clamp(0.88rem, 1.1vw, 1rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--grey);
+  max-width: 440px;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 30px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  transition: all 0.4s var(--ease);
+  white-space: nowrap;
+}
+
+.btn-solid {
+  background: var(--white);
+  color: var(--black);
+}
+.btn-solid:hover {
+  background: var(--silver);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   CINEMATIC LABEL
+   ========================================================= */
+.hero-cinematic {
+  position: absolute;
+  bottom: 40px;
+  left: 44px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+}
+.cinematic-line {
+  width: 48px;
+  height: 1px;
+  background: var(--silver);
+  opacity: 0.5;
+}
+.cinematic-text {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--grey);
+}
+
+/* =========================================================
+   SCROLL HINT
+   ========================================================= */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  right: 44px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--grey);
+  font-size: 0.54rem;
+  letter-spacing: 0.34em;
+  opacity: 0;
+}
+.scroll-hint-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, var(--silver), transparent);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-hint-line::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 40%;
+  background: var(--white);
+  animation: scrollPulse 2s var(--ease) infinite;
+}
+@keyframes scrollPulse {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(260%); }
+}
+
+/* =========================================================
+   LOADER
+   ========================================================= */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--black);
+  transition: opacity 0.8s var(--ease), visibility 0.8s;
+}
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-bar {
+  width: 160px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.loader-bar span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--white);
+  transition: width 0.4s var(--ease);
+}
+.loader-text {
+  font-size: 0.58rem;
+  letter-spacing: 0.4em;
+  color: var(--grey);
+}
+
+/* =========================================================
+   FALLBACK (WebGL / model failure)
+   ========================================================= */
+.fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  padding: 40px;
+}
+.fallback-inner { max-width: 600px; text-align: left; }
+.fallback-label {
+  font-size: 0.64rem;
+  letter-spacing: 0.44em;
+  color: var(--silver);
+  margin-bottom: 22px;
+}
+.fallback-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.fallback-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--grey);
+}
+.fallback[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px) {
+  .hero-nav { padding: 22px 24px; }
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; align-items: center; justify-content: center; }
+
+  .hero-copy {
+    left: 24px;
+    right: 24px;
+    bottom: 22%;
+    max-width: none;
+  }
+  .hero-title { font-size: clamp(2rem, 7vw, 3rem); }
+  .hero-desc { max-width: 100%; }
+
+  .hero-cinematic { left: 24px; bottom: 28px; }
+  .scroll-hint { right: 24px; bottom: 28px; }
+}
+
+@media (max-width: 560px) {
+  .hero-nav { padding: 18px 18px; }
+  .brand-name { font-size: 1.3rem; }
+  .brand-sub { display: none; }
+
+  .hero-copy { left: 18px; right: 18px; bottom: 20%; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .btn { width: 100%; }
+
+  .hero-cinematic { left: 18px; }
+  .scroll-hint { display: none; }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .loader { display: none; }
+  .hero-eyebrow,
+  .hero-title,
+  .hero-desc,
+  .hero-actions,
+  .hero-cinematic,
+  .scroll-hint {
+    opacity: 1;
+    transform: none;
+  }
+}

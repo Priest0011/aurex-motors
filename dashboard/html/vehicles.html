@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicles — AUREX MOTORS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-base.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-responsive.css">
+</head>
+<body class="aurex-admin" data-page="vehicles">
+
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand">
+      <a href="dashboard.html" class="sidebar-logo">AUREX<span>MOTORS</span></a>
+      <span class="sidebar-sublabel">ADMINISTRATION</span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Main Menu</span>
+        <a href="dashboard.html" class="sidebar-link" data-nav="overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+        <a href="vehicles.html" class="sidebar-link" data-nav="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+        <a href="enquiries.html" class="sidebar-link" data-nav="enquiries"><i class="fas fa-envelope"></i><span>Enquiries</span><span class="sidebar-badge">12</span></a>
+        <a href="bookings.html" class="sidebar-link" data-nav="bookings"><i class="fas fa-calendar-check"></i><span>Inspection Bookings</span><span class="sidebar-badge">7</span></a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers"><i class="fas fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials"><i class="fas fa-quote-left"></i><span>Testimonials</span></a>
+        <a href="faqs.html" class="sidebar-link" data-nav="faqs"><i class="fas fa-question-circle"></i><span>FAQ Management</span></a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content"><i class="fas fa-edit"></i><span>Website Content</span></a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media"><i class="fas fa-photo-video"></i><span>Media Library</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff"><i class="fas fa-user-shield"></i><span>Staff &amp; Permissions</span></a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications"><i class="fas fa-bell"></i><span>Notifications</span><span class="sidebar-badge">5</span></a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile"><div class="avatar">AD</div><div class="sidebar-profile-info"><strong>Administrator</strong><span>Super Administrator</span></div></div>
+      <a href="#" class="sidebar-logout" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="admin-shell">
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminSidebar"><i class="fas fa-bars"></i></button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Vehicles</h1>
+        <nav class="header-breadcrumb"><span>Administration</span><span aria-hidden="true">/</span><span aria-current="page">Vehicles</span></nav>
+      </div>
+      <div class="header-search"><i class="fas fa-search"></i><input type="search" placeholder="Search dashboard..." aria-label="Search dashboard"></div>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications"><i class="fas fa-bell"></i><span class="notif-dot"></span></a>
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false"><span class="avatar">AD</span><span class="profile-trigger-name">Administrator</span><i class="fas fa-chevron-down"></i></button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key"></i> Change Password</a>
+            <hr>
+            <a href="#" role="menuitem" class="danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h2>Vehicle Inventory</h2>
+          <p>Manage all vehicles listed on the AUREX MOTORS website.</p>
+        </div>
+        <div class="page-head-actions">
+          <a href="vehicle-add.html" class="btn btn-accent"><i class="fas fa-plus"></i> Add New Vehicle</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-search">
+            <i class="fas fa-search"></i>
+            <input type="search" id="vehicleSearch" placeholder="Search vehicles..." aria-label="Search vehicles">
+          </div>
+          <select id="vehicleStatusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="available">Available</option>
+            <option value="reserved">Reserved</option>
+            <option value="sold">Sold</option>
+          </select>
+          <select aria-label="Filter by category">
+            <option>All Categories</option>
+            <option>Sports</option>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Coupe</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="vehicleTable" aria-label="Vehicle inventory">
+            <thead>
+              <tr>
+                <th>Vehicle</th><th>Year</th><th>Price</th><th>Mileage</th><th>Transmission</th><th>Fuel</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="available">
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=200&q=60" alt=""><div><div class="cell-strong">Porsche 911 Carrera</div><div class="cell-muted">Sports</div></div></div></td>
+                <td>2023</td><td class="cell-strong">$128,500</td><td>4,200 km</td><td>Automatic</td><td>Petrol</td>
+                <td><span class="status-pill status-available">Available</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a><button class="icon-btn" data-action="delete" aria-label="Delete"><i class="fas fa-trash"></i></button></div></td>
+              </tr>
+              <tr data-status="reserved">
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=200&q=60" alt=""><div><div class="cell-strong">Mercedes-AMG GT</div><div class="cell-muted">Coupe</div></div></div></td>
+                <td>2022</td><td class="cell-strong">$142,000</td><td>8,900 km</td><td>Automatic</td><td>Petrol</td>
+                <td><span class="status-pill status-reserved">Reserved</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a><button class="icon-btn" data-action="delete" aria-label="Delete"><i class="fas fa-trash"></i></button></div></td>
+              </tr>
+              <tr data-status="available">
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=200&q=60" alt=""><div><div class="cell-strong">BMW M4 Competition</div><div class="cell-muted">Coupe</div></div></div></td>
+                <td>2023</td><td class="cell-strong">$98,900</td><td>3,100 km</td><td>Automatic</td><td>Petrol</td>
+                <td><span class="status-pill status-available">Available</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a><button class="icon-btn" data-action="delete" aria-label="Delete"><i class="fas fa-trash"></i></button></div></td>
+              </tr>
+              <tr data-status="sold">
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=200&q=60" alt=""><div><div class="cell-strong">Audi RS7 Sportback</div><div class="cell-muted">Sedan</div></div></div></td>
+                <td>2021</td><td class="cell-strong">$88,500</td><td>15,600 km</td><td>Automatic</td><td>Petrol</td>
+                <td><span class="status-pill status-sold">Sold</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a><button class="icon-btn" data-action="delete" aria-label="Delete"><i class="fas fa-trash"></i></button></div></td>
+              </tr>
+              <tr data-status="available">
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=200&q=60" alt=""><div><div class="cell-strong">Range Rover Sport</div><div class="cell-muted">SUV</div></div></div></td>
+                <td>2022</td><td class="cell-strong">$115,000</td><td>12,400 km</td><td>Automatic</td><td>Diesel</td>
+                <td><span class="status-pill status-available">Available</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a><button class="icon-btn" data-action="delete" aria-label="Delete"><i class="fas fa-trash"></i></button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="vehicleEmpty" hidden>
+          <i class="fas fa-car"></i>
+          <h4>No vehicles match your filters</h4>
+          <p>Try a different search term or status.</p>
+        </div>
+
+        <div class="pagination">
+          <span>Showing 5 of 142 vehicles</span>
+          <div class="pagination-controls">
+            <button disabled><i class="fas fa-chevron-left"></i></button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="admin-footer"><p>&copy; 2025 AUREX MOTORS Administration. Frontend demonstration only.</p></footer>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true">
+      <h3>Confirm action</h3><p id="confirmModalMessage">Are you sure?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/dashboard/assets/js/dashboard-base.js"></script>
+  <script src="/dashboard/assets/js/dashboard-vehicles.js"></script>
+</body>
+</html>

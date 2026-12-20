@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — AUREX MOTORS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-base.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-responsive.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-settings.css">
+</head>
+<body class="aurex-admin" data-page="settings">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand">
+      <a href="dashboard.html" class="sidebar-logo">AUREX<span>MOTORS</span></a>
+      <span class="sidebar-sublabel">ADMINISTRATION</span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Main Menu</span>
+        <a href="dashboard.html" class="sidebar-link" data-nav="overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+        <a href="vehicles.html" class="sidebar-link" data-nav="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+        <a href="enquiries.html" class="sidebar-link" data-nav="enquiries"><i class="fas fa-envelope"></i><span>Enquiries</span><span class="sidebar-badge">12</span></a>
+        <a href="bookings.html" class="sidebar-link" data-nav="bookings"><i class="fas fa-calendar-check"></i><span>Inspection Bookings</span><span class="sidebar-badge">7</span></a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers"><i class="fas fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials"><i class="fas fa-quote-left"></i><span>Testimonials</span></a>
+        <a href="faqs.html" class="sidebar-link" data-nav="faqs"><i class="fas fa-question-circle"></i><span>FAQ Management</span></a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content"><i class="fas fa-edit"></i><span>Website Content</span></a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media"><i class="fas fa-photo-video"></i><span>Media Library</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff"><i class="fas fa-user-shield"></i><span>Staff &amp; Permissions</span></a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications"><i class="fas fa-bell"></i><span>Notifications</span><span class="sidebar-badge">5</span></a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div class="sidebar-profile-info">
+          <strong>Administrator</strong>
+          <span>Super Administrator</span>
+        </div>
+      </div>
+      <a href="#" class="sidebar-logout" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- ============ SHELL ============ -->
+  <div class="admin-shell">
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Settings</h1>
+        <nav class="header-breadcrumb" aria-label="Breadcrumb">
+          <span>Administration</span><span aria-hidden="true">/</span><span aria-current="page">Settings</span>
+        </nav>
+      </div>
+      <div class="header-search">
+        <i class="fas fa-search"></i>
+        <input type="search" placeholder="Search dashboard..." aria-label="Search dashboard">
+      </div>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i><span class="notif-dot"></span>
+        </a>
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar">AD</span>
+            <span class="profile-trigger-name">Administrator</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key"></i> Change Password</a>
+            <hr>
+            <a href="#" role="menuitem" class="danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h2>Settings</h2>
+          <p>Manage your account preferences, dealership information, website appearance, and security.</p>
+        </div>
+      </div>
+
+      <!-- ===== Settings layout: tabs on the side ===== -->
+      <div class="settings-layout">
+
+        <!-- Settings nav -->
+        <nav class="settings-nav card" aria-label="Settings sections">
+          <ul>
+            <li><button type="button" class="settings-nav-btn active" data-settings-tab="account"><i class="fas fa-user"></i> Account Settings</button></li>
+            <li><button type="button" class="settings-nav-btn" data-settings-tab="business"><i class="fas fa-building"></i> Business Information</button></li>
+            <li><button type="button" class="settings-nav-btn" data-settings-tab="website"><i class="fas fa-globe"></i> Website Settings</button></li>
+            <li><button type="button" class="settings-nav-btn" data-settings-tab="security"><i class="fas fa-shield-alt"></i> Security</button></li>
+          </ul>
+        </nav>
+
+        <!-- Settings panels -->
+        <div class="settings-panels">
+
+          <!-- ===== ACCOUNT SETTINGS ===== -->
+          <section class="settings-panel active" data-settings-panel="account">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Account Settings</h3>
+                  <span class="card-sub">Your personal administrator account details</span>
+                </div>
+              </div>
+
+              <form id="accountForm" novalidate>
+                <!-- Profile image -->
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-camera"></i> Profile Image</h4>
+                  <div class="settings-avatar-block">
+                    <div class="settings-avatar" id="accountAvatarPreview">AD</div>
+                    <div class="settings-avatar-actions">
+                      <label for="profileImageInput" class="btn btn-ghost btn-sm">
+                        <i class="fas fa-upload"></i> Upload Image
+                      </label>
+                      <input type="file" id="profileImageInput" accept="image/*" hidden>
+                      <button type="button" class="btn btn-ghost btn-sm" id="removeAvatarBtn">
+                        <i class="fas fa-trash"></i> Remove
+                      </button>
+                      <div class="form-hint">Recommended: square image, at least 200×200px.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Basic info -->
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-user"></i> Basic Information</h4>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="adminName">Administrator Name <span class="req">*</span></label>
+                      <input type="text" id="adminName" name="admin_name" value="Administrator" required>
+                      <div class="form-error"></div>
+                    </div>
+                    <div class="form-field">
+                      <label for="adminEmail">Email Address <span class="req">*</span></label>
+                      <input type="email" id="adminEmail" name="admin_email" value="admin@aurexmotos.example" required>
+                      <div class="form-error"></div>
+                    </div>
+                    <div class="form-field">
+                      <label for="adminPhone">Phone Number</label>
+                      <input type="tel" id="adminPhone" name="admin_phone" value="+234 800 000 0000">
+                    </div>
+                    <div class="form-field">
+                      <label for="adminRole">Role</label>
+                      <input type="text" id="adminRole" value="Super Administrator" readonly>
+                      <div class="form-hint">Role changes are managed by the system administrator.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions-bar">
+                  <button type="button" class="btn btn-ghost" id="accountResetBtn">Reset</button>
+                  <button type="submit" class="btn btn-accent"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ===== BUSINESS INFORMATION ===== -->
+          <section class="settings-panel" data-settings-panel="business">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Business Information</h3>
+                  <span class="card-sub">Dealership contact details used across the website</span>
+                </div>
+              </div>
+
+              <form id="businessForm" novalidate>
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-building"></i> Dealership Details</h4>
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label for="businessName">Dealership Name <span class="req">*</span></label>
+                      <input type="text" id="businessName" name="business_name" value="AUREX MOTORS" required>
+                      <div class="form-error"></div>
+                    </div>
+                    <div class="form-field">
+                      <label for="businessEmail">Business Email</label>
+                      <input type="email" id="businessEmail" name="business_email" value="info@aurexmotos.example">
+                    </div>
+                    <div class="form-field">
+                      <label for="businessPhone">Business Phone</label>
+                      <input type="tel" id="businessPhone" name="business_phone" value="+234 800 123 4567">
+                    </div>
+                    <div class="form-field full">
+                      <label for="businessAddress">Address</label>
+                      <textarea id="businessAddress" name="business_address" rows="3">[Dealership Address Placeholder]</textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-clock"></i> Business Hours</h4>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="weekdayHours">Weekdays (Mon–Fri)</label>
+                      <input type="text" id="weekdayHours" name="weekday_hours" value="9:00 AM – 7:00 PM">
+                    </div>
+                    <div class="form-field">
+                      <label for="saturdayHours">Saturday</label>
+                      <input type="text" id="saturdayHours" name="saturday_hours" value="10:00 AM – 5:00 PM">
+                    </div>
+                    <div class="form-field full">
+                      <label for="sundayHours">Sunday</label>
+                      <input type="text" id="sundayHours" name="sunday_hours" value="By appointment">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions-bar">
+                  <button type="button" class="btn btn-ghost" id="businessResetBtn">Reset</button>
+                  <button type="submit" class="btn btn-accent"><i class="fas fa-save"></i> Save Business Info</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ===== WEBSITE SETTINGS ===== -->
+          <section class="settings-panel" data-settings-panel="website">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Website Settings</h3>
+                  <span class="card-sub">Brand appearance and public-facing content</span>
+                </div>
+              </div>
+
+              <form id="websiteForm" novalidate>
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-image"></i> Website Logo</h4>
+                  <div class="settings-logo-block">
+                    <div class="settings-logo-preview">
+                      <span>AUREX</span><span>MOTORS</span>
+                    </div>
+                    <div class="settings-avatar-actions">
+                      <label for="logoInput" class="btn btn-ghost btn-sm">
+                        <i class="fas fa-upload"></i> Upload Logo
+                      </label>
+                      <input type="file" id="logoInput" accept="image/*" hidden>
+                      <div class="form-hint">Recommended: transparent PNG or SVG, minimum 200×60px.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-tag"></i> Brand Information</h4>
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label for="brandTagline">Brand Tagline</label>
+                      <input type="text" id="brandTagline" name="brand_tagline" value="THE ART OF DRIVING">
+                    </div>
+                    <div class="form-field full">
+                      <label for="brandDescription">Short Brand Description</label>
+                      <textarea id="brandDescription" name="brand_description" rows="3">Premium automotive dealership helping customers explore, discover, and experience exceptional vehicles.</textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-share-alt"></i> Social Media Links</h4>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="socialFacebook"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</label>
+                      <input type="url" id="socialFacebook" name="social_facebook" placeholder="https://facebook.com/...">
+                    </div>
+                    <div class="form-field">
+                      <label for="socialInstagram"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</label>
+                      <input type="url" id="socialInstagram" name="social_instagram" placeholder="https://instagram.com/...">
+                    </div>
+                    <div class="form-field">
+                      <label for="socialTwitter"><i class="fab fa-x-twitter" aria-hidden="true"></i> X / Twitter</label>
+                      <input type="url" id="socialTwitter" name="social_twitter" placeholder="https://x.com/...">
+                    </div>
+                    <div class="form-field">
+                      <label for="socialLinkedin"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</label>
+                      <input type="url" id="socialLinkedin" name="social_linkedin" placeholder="https://linkedin.com/company/...">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions-bar">
+                  <button type="button" class="btn btn-ghost" id="websiteResetBtn">Reset</button>
+                  <button type="submit" class="btn btn-accent"><i class="fas fa-save"></i> Save Website Settings</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ===== SECURITY ===== -->
+          <section class="settings-panel" data-settings-panel="security">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Security</h3>
+                  <span class="card-sub">Password management, session information, and staff access</span>
+                </div>
+              </div>
+
+              <!-- Password management -->
+              <form id="passwordForm" novalidate>
+                <div class="form-section">
+                  <h4 class="form-section-title"><i class="fas fa-key"></i> Change Password</h4>
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label for="currentPassword">Current Password <span class="req">*</span></label>
+                      <input type="password" id="currentPassword" name="current_password" required autocomplete="current-password">
+                      <div class="form-error"></div>
+                    </div>
+                    <div class="form-field">
+                      <label for="newPassword">New Password <span class="req">*</span></label>
+                      <input type="password" id="newPassword" name="new_password" required autocomplete="new-password">
+                      <div class="password-strength" aria-live="polite">
+                        <div class="password-strength-bar"><span id="passwordStrengthBar"></span></div>
+                        <span class="password-strength-label" id="passwordStrengthLabel">Enter a password</span>
+                      </div>
+                      <div class="form-error"></div>
+                    </div>
+                    <div class="form-field">
+                      <label for="confirmPassword">Confirm New Password <span class="req">*</span></label>
+                      <input type="password" id="confirmPassword" name="confirm_password" required autocomplete="new-password">
+                      <div class="form-error"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions-bar">
+                  <button type="submit" class="btn btn-accent"><i class="fas fa-lock"></i> Update Password</button>
+                </div>
+              </form>
+
+              <!-- Session information -->
+              <div class="form-section">
+                <h4 class="form-section-title"><i class="fas fa-clock"></i> Session Information</h4>
+                <div class="settings-info-grid">
+                  <div class="settings-info-item">
+                    <span class="settings-info-label">Current Session</span>
+                    <span class="settings-info-value">Active · Started 12 minutes ago</span>
+                  </div>
+                  <div class="settings-info-item">
+                    <span class="settings-info-label">Last Login</span>
+                    <span class="settings-info-value">Today at 08:45 AM</span>
+                  </div>
+                  <div class="settings-info-item">
+                    <span class="settings-info-label">Browser</span>
+                    <span class="settings-info-value">Chrome on macOS</span>
+                  </div>
+                  <div class="settings-info-item">
+                    <span class="settings-info-label">IP Address</span>
+                    <span class="settings-info-value">[Placeholder]</span>
+                  </div>
+                </div>
+                <p class="settings-info-note">
+                  <i class="fas fa-info-circle"></i>
+                  Session data is a frontend demonstration only. Real session management is handled by the future Django backend.
+                </p>
+              </div>
+
+              <!-- Staff access -->
+              <div class="form-section">
+                <h4 class="form-section-title"><i class="fas fa-user-shield"></i> Staff Access Management</h4>
+                <p class="settings-info-note" style="margin-top:0;">
+                  Staff permissions, role assignments, and account status are managed in the
+                  <a href="staff.html" class="settings-inline-link">Staff &amp; Permissions</a> section.
+                </p>
+                <a href="staff.html" class="btn btn-ghost">
+                  <i class="fas fa-user-shield"></i> Open Staff Management
+                </a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="admin-footer">
+      <p>&copy; 2025 AUREX MOTORS Administration. Frontend demonstration only — no data is saved.</p>
+    </footer>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h3 id="confirmModalTitle">Confirm action</h3>
+      <p id="confirmModalMessage">Are you sure you want to continue?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/dashboard/assets/js/dashboard-base.js"></script>
+  <script src="/dashboard/assets/js/dashboard-settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Inventory — AUREX MOTORS</title>
+  <meta name="description" content="The AUREX MOTORS collection — a curated selection of exceptional automobiles." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/video-hero.css" />
+  <link rel="stylesheet" href="css/inventory.css" />
+</head>
+<body class="inv-page">
+
+  <!-- ===== NAV ===== -->
+  <header class="vh-nav" id="vhNav">
+    <a href="index.html#home" class="vh-brand" aria-label="AUREX MOTORS home">
+      <span class="vh-brand__name">AUREX</span>
+      <span class="vh-brand__sub">THE ART OF DRIVING</span>
+    </a>
+    <nav class="vh-nav__links" id="vhNavLinks" aria-label="Primary">
+      <a class="vh-nav__link" href="index2.html#home" data-nav="home">HOME</a>
+      <a class="vh-nav__link is-active" href="inventory.html" data-nav="inventory">INVENTORY</a>
+      <a class="vh-nav__link" href="index.html#about" data-nav="about">ABOUT</a>
+      <a class="vh-nav__link" href="contact.html" data-nav="contact">CONTACT</a>
+    </nav>
+    <div class="vh-nav__right">
+      <button class="vh-enquire" type="button" id="vhEnquireBtn" aria-haspopup="dialog" aria-controls="vhEnquiry">
+        <span>Enquire Now</span>
+      </button>
+      <button class="vh-nav__toggle" id="vhNavToggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="vhNavLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== INVENTORY HERO (dark, cinematic) ===== -->
+  <section class="inv-hero" aria-label="The collection">
+    <div class="inv-hero__media" aria-hidden="true">
+      <img src="assets/images/scenes/pexels-svjae-3849554.jpg"
+           alt="" width="2000" height="1200" decoding="async" />
+      <span class="inv-hero__overlay"></span>
+    </div>
+    <div class="inv-hero__inner">
+      <p class="inv-hero__eyebrow">THE COLLECTION</p>
+      <h1 class="inv-hero__title">Discover<br />Exceptional<br />Automobiles.</h1>
+      <p class="inv-hero__lede">
+        A curated selection of the world&rsquo;s finest automobiles. Every AUREX vehicle is
+        inspected, documented and presented to a standard worthy of the marque it carries.
+      </p>
+      <p class="inv-hero__count">
+        <span data-inventory-total aria-live="polite">8</span>
+        <span class="inv-hero__count-label">vehicles in the current collection</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== LIGHT COLLECTION ZONE ===== -->
+  <div class="inv-collection">
+
+    <!-- Category selector -->
+    <section class="inv-cats" aria-label="Vehicle categories">
+      <div class="inv-cats__inner">
+        <p class="inv-cats__eyebrow">BROWSE BY CATEGORY</p>
+        <div class="inv-cats__scroller" role="tablist" aria-label="Categories">
+          <!-- Category buttons are plain HTML — each has data-category.
+               Django can render these from a Category queryset later,
+               but the sample set works without any JS data array. -->
+          <button class="inv-cat is-active" type="button" role="tab" aria-selected="true" data-category="">All Vehicles</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="suv">SUVs</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="offroad">Jeeps / Off-Road</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="supercar">Supercars</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="sports">Sports Cars</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="sedan">Luxury Sedans</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="coupe">Coupes</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="ev">Electric Vehicles</button>
+          <button class="inv-cat" type="button" role="tab" aria-selected="false" data-category="pickup">Pickup Trucks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter bar -->
+    <section class="inv-bar" aria-label="Inventory controls">
+      <div class="inv-bar__inner">
+        <form class="inv-search" role="search" onsubmit="return false;">
+          <svg class="inv-search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <label class="visually-hidden" for="invSearchInput">Search by manufacturer, model or keyword</label>
+          <input id="invSearchInput" type="search" placeholder="Search by manufacturer, model or keyword…" autocomplete="off" />
+        </form>
+
+        <div class="inv-bar__actions">
+          <button class="inv-btn inv-btn--outline" type="button" id="invFiltersOpen"
+                  aria-haspopup="dialog" aria-controls="invFiltersPanel">
+            <span>Filters</span>
+            <span class="inv-btn__count" data-active-filter-count hidden>0</span>
+          </button>
+
+          <label class="inv-sort">
+            <span class="visually-hidden">Sort vehicles</span>
+            <select id="invSortSelect">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="inv-chips" id="invChips" aria-live="polite"></div>
+    </section>
+
+    <!-- Results -->
+    <main class="inv-main">
+      <div class="inv-results-head">
+        <p class="inv-results-count" id="invResultsCount" aria-live="polite">
+          Showing <strong>8</strong> vehicles
+        </p>
+      </div>
+
+      <!-- ==================================================================
+           UNIFIED VEHICLE GRID
+           Django loop target:
+             {% for vehicle in vehicles %}
+               <article class="veh-card" data-vehicle-id="{{ vehicle.id }}"
+                        data-brand="{{ vehicle.brand_slug }}"
+                        data-category="{{ vehicle.category_slug }}"
+                        data-price="{{ vehicle.price_int }}"
+                        data-year="{{ vehicle.year }}"
+                        data-mileage="{{ vehicle.mileage_int }}"
+                        data-transmission="{{ vehicle.transmission_slug }}"
+                        data-fuel="{{ vehicle.fuel_slug }}"
+                        data-condition="{{ vehicle.condition_slug }}"
+                        data-availability="{{ vehicle.availability_slug }}">
+                 …
+               </article>
+             {% endfor %}
+           ================================================================== -->
+      <div class="veh-grid" id="vehGrid" role="list">
+
+        <!-- ---------- 101 · Porsche 911 (Sports) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="101"
+                 data-brand="porsche"
+                 data-category="sports"
+                 data-price="185000"
+                 data-year="2023"
+                 data-mileage="4200"
+                 data-transmission="automatic"
+                 data-fuel="petrol"
+                 data-condition="brand-new"
+                 data-availability="available">
+          <a class="veh-card__media" href="vehicle-details.html?id=101" aria-label="View details: Porsche 911 Carrera S">
+            <img src="assets/images/scenes/performance.jpg"
+                 alt="Porsche 911 Carrera S, silver exterior, three-quarter view"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--available">Available</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">PORSCHE</span>
+              <span class="veh-card__year">2023</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=101">911 Carrera S</a></h2>
+            <p class="veh-card__price">$185,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">4,200 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Brand New</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=101">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="Porsche 911 Carrera S (2023)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- 102 · Ferrari Roma (Supercar/Coupe) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="102"
+                 data-brand="ferrari"
+                 data-category="supercar"
+                 data-price="342000"
+                 data-year="2022"
+                 data-mileage="8900"
+                 data-transmission="automatic"
+                 data-fuel="petrol"
+                 data-condition="foreign-used"
+                 data-availability="available">
+          <a class="veh-card__media" href="vehicle-details.html?id=102" aria-label="View details: Ferrari Roma">
+            <img src="assets/images/scenes/pexels-svjae-3849554.jpg"
+                 alt="Ferrari Roma, deep red exterior, front three-quarter view"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--available">Available</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">FERRARI</span>
+              <span class="veh-card__year">2022</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=102">Roma</a></h2>
+            <p class="veh-card__price">$342,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">8,900 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Foreign Used</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=102">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="Ferrari Roma (2022)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- 103 · Lamborghini Urus S (SUV) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="103"
+                 data-brand="lamborghini"
+                 data-category="suv"
+                 data-price="298000"
+                 data-year="2023"
+                 data-mileage="3200"
+                 data-transmission="automatic"
+                 data-fuel="petrol"
+                 data-condition="brand-new"
+                 data-availability="reserved">
+          <a class="veh-card__media" href="vehicle-details.html?id=103" aria-label="View details: Lamborghini Urus S">
+            <img src="assets/images/scenes/pexels-gmb-visuals-564876670-18238512.jpg"
+                 alt="Lamborghini Urus S, black exterior, side three-quarter view"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--reserved">Reserved</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">LAMBORGHINI</span>
+              <span class="veh-card__year">2023</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=103">Urus S</a></h2>
+            <p class="veh-card__price">$298,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">3,200 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Brand New</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=103">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="Lamborghini Urus S (2023)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- 104 · Mercedes G 63 (SUV / Off-Road) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="104"
+                 data-brand="mercedes-benz"
+                 data-category="offroad"
+                 data-price="145000"
+                 data-year="2021"
+                 data-mileage="24500"
+                 data-transmission="automatic"
+                 data-fuel="petrol"
+                 data-condition="foreign-used"
+                 data-availability="available">
+          <a class="veh-card__media" href="vehicle-details.html?id=104" aria-label="View details: Mercedes-Benz G 63 AMG">
+            <img src="assets/images/scenes/pexels-svjae-3849554.jpg"
+                 alt="Mercedes-Benz G 63 AMG, obsidian black exterior"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--available">Available</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">MERCEDES-BENZ</span>
+              <span class="veh-card__year">2021</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=104">G 63 AMG</a></h2>
+            <p class="veh-card__price">$145,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">24,500 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Foreign Used</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=104">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="Mercedes-Benz G 63 AMG (2021)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- 105 · Rolls-Royce Ghost (Luxury Sedan) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="105"
+                 data-brand="rolls-royce"
+                 data-category="sedan"
+                 data-price="410000"
+                 data-year="2020"
+                 data-mileage="18200"
+                 data-transmission="automatic"
+                 data-fuel="petrol"
+                 data-condition="foreign-used"
+                 data-availability="sold">
+          <a class="veh-card__media" href="vehicle-details.html?id=105" aria-label="View details: Rolls-Royce Ghost">
+            <img src="assets/images/scenes/pexels-svjae-3849554.jpg"
+                 alt="Rolls-Royce Ghost, arctic white exterior"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--sold">Sold</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">ROLLS-ROYCE</span>
+              <span class="veh-card__year">2020</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=105">Ghost</a></h2>
+            <p class="veh-card__price">$410,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">18,200 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Foreign Used</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=105">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="Rolls-Royce Ghost (2020)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- 106 · BMW 745Le (Luxury Sedan / Hybrid) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="106"
+                 data-brand="bmw"
+                 data-category="sedan"
+                 data-price="68000"
+                 data-year="2019"
+                 data-mileage="45000"
+                 data-transmission="automatic"
+                 data-fuel="hybrid"
+                 data-condition="nigerian-used"
+                 data-availability="available">
+          <a class="veh-card__media" href="vehicle-details.html?id=106" aria-label="View details: BMW 745Le xDrive">
+            <img src="assets/images/scenes/pexels-gmb-visuals-564876670-18238512.jpg"
+                 alt="BMW 7 Series 745Le, black sapphire exterior"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--available">Available</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">BMW</span>
+              <span class="veh-card__year">2019</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=106">745Le xDrive</a></h2>
+            <p class="veh-card__price">$68,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">45,000 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Nigerian Used</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=106">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="BMW 745Le xDrive (2019)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- 107 · Tesla Model S (Electric) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="107"
+                 data-brand="tesla"
+                 data-category="ev"
+                 data-price="98000"
+                 data-year="2023"
+                 data-mileage="6800"
+                 data-transmission="automatic"
+                 data-fuel="electric"
+                 data-condition="brand-new"
+                 data-availability="available">
+          <a class="veh-card__media" href="vehicle-details.html?id=107" aria-label="View details: Tesla Model S Plaid">
+            <img src="assets/images/scenes/performance.jpg"
+                 alt="Tesla Model S Plaid, pearl white exterior"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--available">Available</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">TESLA</span>
+              <span class="veh-card__year">2023</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=107">Model S Plaid</a></h2>
+            <p class="veh-card__price">$98,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">6,800 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Brand New</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=107">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="Tesla Model S Plaid (2023)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- 108 · Ford F-150 Raptor (Pickup) ---------- -->
+        <article class="veh-card" role="listitem"
+                 data-vehicle-id="108"
+                 data-brand="ford"
+                 data-category="pickup"
+                 data-price="78000"
+                 data-year="2022"
+                 data-mileage="15800"
+                 data-transmission="automatic"
+                 data-fuel="petrol"
+                 data-condition="foreign-used"
+                 data-availability="available">
+          <a class="veh-card__media" href="vehicle-details.html?id=108" aria-label="View details: Ford F-150 Raptor">
+            <img src="assets/images/scenes/pexels-gmb-visuals-564876670-18238512.jpg"
+                 alt="Ford F-150 Raptor, code orange exterior"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+            <span class="veh-badge veh-badge--available">Available</span>
+          </a>
+          <div class="veh-card__body">
+            <div class="veh-card__kicker">
+              <span class="veh-card__brand">FORD</span>
+              <span class="veh-card__year">2022</span>
+            </div>
+            <h2 class="veh-card__title"><a href="vehicle-details.html?id=108">F-150 Raptor</a></h2>
+            <p class="veh-card__price">$78,000</p>
+            <ul class="veh-card__specs">
+              <li><span class="veh-spec__label">Mileage</span><span class="veh-spec__value">15,800 km</span></li>
+              <li><span class="veh-spec__label">Transmission</span><span class="veh-spec__value">Automatic</span></li>
+              <li><span class="veh-spec__label">Condition</span><span class="veh-spec__value">Foreign Used</span></li>
+            </ul>
+            <div class="veh-card__actions">
+              <a class="veh-action veh-action--ghost" href="vehicle-details.html?id=108">View Details</a>
+              <button class="veh-action veh-action--primary" type="button"
+                      data-enquire-vehicle="Ford F-150 Raptor (2022)">Enquire</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="inv-empty" id="invEmpty" hidden>
+        <p class="inv-empty__title">No vehicles match your selection.</p>
+        <p class="inv-empty__text">Adjust your filters or clear them to see the full collection.</p>
+        <button class="inv-btn inv-btn--outline" type="button" id="invEmptyClear">Clear all filters</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== FILTER DRAWER (light theme) ===== -->
+  <aside class="inv-drawer" id="invFiltersPanel" role="dialog" aria-modal="true"
+         aria-labelledby="invDrawerTitle" aria-hidden="true">
+    <div class="inv-drawer__backdrop" data-drawer-close></div>
+
+    <div class="inv-drawer__panel">
+      <header class="inv-drawer__head">
+        <div>
+          <p class="inv-drawer__eyebrow">REFINE</p>
+          <h2 class="inv-drawer__title" id="invDrawerTitle">Filters</h2>
+        </div>
+        <button class="inv-drawer__close" type="button" aria-label="Close filters" data-drawer-close>
+          <span></span><span></span>
+        </button>
+      </header>
+
+      <form class="inv-drawer__body" id="invFiltersForm" onsubmit="return false;">
+
+        <fieldset class="inv-group">
+          <legend>Manufacturer</legend>
+          <div class="inv-options inv-options--wrap">
+            <label class="inv-check"><input type="checkbox" name="brand" value="porsche" /><span>Porsche</span></label>
+            <label class="inv-check"><input type="checkbox" name="brand" value="ferrari" /><span>Ferrari</span></label>
+            <label class="inv-check"><input type="checkbox" name="brand" value="lamborghini" /><span>Lamborghini</span></label>
+            <label class="inv-check"><input type="checkbox" name="brand" value="mercedes-benz" /><span>Mercedes-Benz</span></label>
+            <label class="inv-check"><input type="checkbox" name="brand" value="rolls-royce" /><span>Rolls-Royce</span></label>
+            <label class="inv-check"><input type="checkbox" name="brand" value="bmw" /><span>BMW</span></label>
+            <label class="inv-check"><input type="checkbox" name="brand" value="tesla" /><span>Tesla</span></label>
+            <label class="inv-check"><input type="checkbox" name="brand" value="ford" /><span>Ford</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Category</legend>
+          <div class="inv-options inv-options--wrap">
+            <label class="inv-check"><input type="checkbox" name="category" value="suv" /><span>SUVs</span></label>
+            <label class="inv-check"><input type="checkbox" name="category" value="offroad" /><span>Jeeps / Off-Road</span></label>
+            <label class="inv-check"><input type="checkbox" name="category" value="supercar" /><span>Supercars</span></label>
+            <label class="inv-check"><input type="checkbox" name="category" value="sports" /><span>Sports Cars</span></label>
+            <label class="inv-check"><input type="checkbox" name="category" value="sedan" /><span>Luxury Sedans</span></label>
+            <label class="inv-check"><input type="checkbox" name="category" value="coupe" /><span>Coupes</span></label>
+            <label class="inv-check"><input type="checkbox" name="category" value="ev" /><span>Electric Vehicles</span></label>
+            <label class="inv-check"><input type="checkbox" name="category" value="pickup" /><span>Pickup Trucks</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Price (USD)</legend>
+          <div class="inv-range">
+            <label>Min<input type="number" name="priceMin" inputmode="numeric" min="0" step="1000" placeholder="0" /></label>
+            <label>Max<input type="number" name="priceMax" inputmode="numeric" min="0" step="1000" placeholder="1000000" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Year</legend>
+          <div class="inv-range">
+            <label>From<input type="number" name="yearMin" inputmode="numeric" min="1990" max="2030" placeholder="1990" /></label>
+            <label>To<input type="number" name="yearMax" inputmode="numeric" min="1990" max="2030" placeholder="2030" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Mileage (km)</legend>
+          <div class="inv-range">
+            <label>Min<input type="number" name="mileageMin" inputmode="numeric" min="0" step="500" placeholder="0" /></label>
+            <label>Max<input type="number" name="mileageMax" inputmode="numeric" min="0" step="500" placeholder="200000" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Transmission</legend>
+          <div class="inv-options inv-options--wrap">
+            <label class="inv-check"><input type="checkbox" name="transmission" value="automatic" /><span>Automatic</span></label>
+            <label class="inv-check"><input type="checkbox" name="transmission" value="manual" /><span>Manual</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Fuel type</legend>
+          <div class="inv-options inv-options--wrap">
+            <label class="inv-check"><input type="checkbox" name="fuel" value="petrol" /><span>Petrol</span></label>
+            <label class="inv-check"><input type="checkbox" name="fuel" value="diesel" /><span>Diesel</span></label>
+            <label class="inv-check"><input type="checkbox" name="fuel" value="hybrid" /><span>Hybrid</span></label>
+            <label class="inv-check"><input type="checkbox" name="fuel" value="electric" /><span>Electric</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Condition</legend>
+          <div class="inv-options inv-options--wrap">
+            <label class="inv-check"><input type="checkbox" name="condition" value="brand-new" /><span>Brand New</span></label>
+            <label class="inv-check"><input type="checkbox" name="condition" value="foreign-used" /><span>Foreign Used</span></label>
+            <label class="inv-check"><input type="checkbox" name="condition" value="nigerian-used" /><span>Nigerian Used</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-group">
+          <legend>Availability</legend>
+          <div class="inv-options inv-options--wrap">
+            <label class="inv-check"><input type="checkbox" name="availability" value="available" /><span>Available</span></label>
+            <label class="inv-check"><input type="checkbox" name="availability" value="reserved" /><span>Reserved</span></label>
+            <label class="inv-check"><input type="checkbox" name="availability" value="sold" /><span>Sold</span></label>
+          </div>
+        </fieldset>
+
+      </form>
+
+      <footer class="inv-drawer__foot">
+        <button class="inv-btn inv-btn--ghost" type="button" id="invFiltersClear">Clear all</button>
+        <button class="inv-btn inv-btn--primary" type="button" id="invFiltersApply">Apply filters</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- ===== ENQUIRY MODAL (shared) ===== -->
+  <div class="vh-enquiry" id="vhEnquiry" role="dialog" aria-modal="true"
+       aria-labelledby="vhEnquiryTitle" aria-hidden="true">
+    <div class="vh-enquiry__backdrop" data-enquiry-close></div>
+    <div class="vh-enquiry__panel" role="document">
+      <button class="vh-enquiry__close" type="button" aria-label="Close enquiry" data-enquiry-close>
+        <span></span><span></span>
+      </button>
+      <header class="vh-enquiry__head">
+        <p class="vh-enquiry__eyebrow">AUREX MOTORS</p>
+        <h2 class="vh-enquiry__title" id="vhEnquiryTitle">Begin your enquiry.</h2>
+        <p class="vh-enquiry__lede">Share a few details and a member of our team will be in touch personally.</p>
+      </header>
+      <form class="vh-enquiry__form" id="vhEnquiryForm" novalidate>
+        <div class="vh-field"><label for="eq-name">Full name</label><input id="eq-name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="vh-field"><label for="eq-email">Email address</label><input id="eq-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="vh-field"><label for="eq-phone">Phone number</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+        <div class="vh-field"><label for="eq-vehicle">Vehicle of interest</label><input id="eq-vehicle" name="vehicle" type="text" placeholder="e.g. Porsche 911 Carrera S" /></div>
+        <div class="vh-field vh-field--full"><label for="eq-message">Message</label><textarea id="eq-message" name="message" rows="4"></textarea></div>
+        <div class="vh-enquiry__actions">
+          <button class="vh-btn vh-btn--primary" type="submit" id="vhEnquirySubmit"><span>Submit Enquiry</span></button>
+          <a class="vh-enquiry__wa"
+             href="https://wa.me/000000000000?text=Hello%20AUREX%20MOTORS%2C%20I%27d%20like%20to%20enquire%20about%20a%20vehicle."
+             target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp enquiry</span>
+          </a>
+        </div>
+        <p class="vh-enquiry__note" id="vhEnquiryNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="inv-footer">
+    <div class="inv-footer__inner">
+      <div class="inv-footer__brand">
+        <p class="inv-footer__wordmark">AUREX</p>
+        <p class="inv-footer__tag">THE ART OF DRIVING</p>
+        <p class="inv-footer__desc">
+          A private collection of exceptional automobiles, curated for those who
+          expect more from the drive.
+        </p>
+      </div>
+      <nav class="inv-footer__col" aria-label="Footer — quick links">
+        <p class="inv-footer__heading">Explore</p>
+        <a href="index.html#home">Home</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="index.html#about">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Contact</p>
+        <p>[PLACEHOLDER PHONE]</p>
+        <p>[PLACEHOLDER EMAIL]</p>
+        <p>[PLACEHOLDER SHOWROOM ADDRESS]</p>
+      </div>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Follow</p>
+        <p><a href="#" aria-disabled="true">Instagram</a></p>
+        <p><a href="#" aria-disabled="true">Facebook</a></p>
+        <p><a href="#" aria-disabled="true">YouTube</a></p>
+      </div>
+    </div>
+    <div class="inv-footer__legal">
+      <p>&copy; <span id="invFooterYear">2025</span> AUREX MOTORS. All rights reserved.</p>
+      <p>The Art of Driving.</p>
+    </div>
+  </footer>
+
+  <script src="js/video-hero.js" defer></script>
+  <script src="js/enquiry.js" defer></script>
+  <script src="js/inventory.js" defer></script>
+</body>
+</html>

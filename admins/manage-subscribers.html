@@ -1,0 +1,200 @@
+<!-- manage-subscribers.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Subscribers - Admin Panel</title>
+    <link rel="stylesheet" href="/assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-car-side"></i>
+            <span>CarRental Pro</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="manage-brands.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Brands</span>
+            </a>
+            <a href="manage-vehicles.html" class="nav-item">
+                <i class="fas fa-car"></i>
+                <span>Vehicles</span>
+            </a>
+            <a href="manage-bookings.html" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="manage-testimonials.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Testimonials</span>
+            </a>
+            <a href="manage-queries.html" class="nav-item">
+                <i class="fas fa-question-circle"></i>
+                <span>Queries</span>
+            </a>
+            <a href="manage-users.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="manage-subscribers.html" class="nav-item active">
+                <i class="fas fa-envelope"></i>
+                <span>Subscribers</span>
+            </a>
+            <div class="nav-section">Settings</div>
+            <a href="admin-change-password.html" class="nav-item">
+                <i class="fas fa-lock"></i>
+                <span>Change Password</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openLogoutModal(); return false;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="admin-wrapper">
+        <header class="admin-header">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="header-right">
+                <div class="header-user">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=1e3a8a&color=fff" alt="Admin">
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <h1 class="page-title">Manage Subscribers</h1>
+                <nav class="breadcrumb">
+                    <a href="admin-dashboard.html">Home</a>
+                    <span>/</span>
+                    <span>Subscribers</span>
+                </nav>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Newsletter Subscribers</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Newsletter
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email Address</th>
+                                <th>Subscription Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>subscriber1@email.com</strong></td>
+                                <td>2024-01-15 10:30 AM</td>
+                                <td><span class="badge badge-success">Subscribed</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <form method="POST" action="/admin/subscribers/1/delete/" style="display: inline;">
+                                            <!-- {% csrf_token %} -->
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Remove this subscriber?')">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>subscriber2@email.com</strong></td>
+                                <td>2024-01-14 02:15 PM</td>
+                                <td><span class="badge badge-success">Subscribed</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <form method="POST" action="/admin/subscribers/2/delete/" style="display: inline;">
+                                            <!-- {% csrf_token %} -->
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Remove this subscriber?')">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>subscriber3@email.com</strong></td>
+                                <td>2024-01-12 09:45 AM</td>
+                                <td><span class="badge badge-danger">Unsubscribed</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <form method="POST" action="/admin/subscribers/3/delete/" style="display: inline;">
+                                            <!-- {% csrf_token %} -->
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Remove this subscriber?')">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><strong>newsletter.user@email.com</strong></td>
+                                <td>2024-01-10 04:20 PM</td>
+                                <td><span class="badge badge-success">Subscribed</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <form method="POST" action="/admin/subscribers/4/delete/" style="display: inline;">
+                                            <!-- {% csrf_token %} -->
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Remove this subscriber?')">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Logout</h3>
+                <button class="modal-close" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout from the admin panel?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()">Cancel</button>
+                <form method="POST" action="/admin/logout/" style="display: inline;">
+                    <!-- {% csrf_token %} -->
+                    <button type="submit" class="btn btn-danger">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

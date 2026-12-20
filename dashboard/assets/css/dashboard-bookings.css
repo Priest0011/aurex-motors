@@ -1,0 +1,457 @@
+/* =========================================================
+   AUREX MOTORS — BOOKINGS + DETAILS PAGE ADDITIONS
+   Scoped additions only. Base dashboard styles remain unchanged.
+   ========================================================= */
+
+/* ---------- Summary strip (bookings.html) ---------- */
+.booking-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.booking-summary-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border-light);
+  border-radius: var(--a-radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  box-shadow: var(--a-shadow-sm);
+  transition: transform var(--t), box-shadow var(--t);
+}
+.booking-summary-card:hover { transform: translateY(-2px); box-shadow: var(--a-shadow); }
+.bs-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--a-text-muted);
+}
+.bs-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--a-text);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.bs-warn { color: var(--a-warn); }
+.bs-success { color: var(--a-success); }
+.bs-danger { color: var(--a-danger); }
+.bs-muted { color: var(--a-text-soft); }
+
+/* ---------- Bookings table tweaks ---------- */
+.bookings-table { min-width: 1040px; }
+.bookings-table td { vertical-align: top; }
+.bookings-toolbar .toolbar-date {
+  padding: 8px 12px;
+  border: 1px solid var(--a-border-light);
+  border-radius: var(--a-radius);
+  font-family: inherit;
+  font-size: 0.8rem;
+  background: var(--a-surface);
+  color: var(--a-text);
+  max-width: 170px;
+}
+.bookings-toolbar .toolbar-date:focus {
+  outline: none;
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px rgba(184,168,138,.16);
+}
+
+/* ---------- Booking details hero card ---------- */
+.booking-hero-card { margin-bottom: 20px; }
+.booking-hero-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 20px !important;
+}
+.booking-hero-label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--a-text-muted);
+  margin-bottom: 4px;
+}
+.booking-hero-ref {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--a-text);
+  letter-spacing: 0.5px;
+}
+.booking-hero-value {
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--a-text);
+}
+
+/* ---------- Booking details two-column layout ---------- */
+.booking-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.booking-col-left,
+.booking-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ---------- Definition lists ---------- */
+.booking-dl,
+.vehicle-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 16px;
+  font-size: 0.84rem;
+}
+.booking-dl dt,
+.vehicle-dl dt {
+  color: var(--a-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+.booking-dl dd,
+.vehicle-dl dd {
+  margin: 0;
+  color: var(--a-text);
+  font-weight: 400;
+}
+.booking-message {
+  font-style: italic;
+  color: var(--a-text-soft) !important;
+  font-weight: 300 !important;
+  line-height: 1.6;
+}
+
+/* ---------- Booking vehicle card ---------- */
+.booking-vehicle {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.booking-vehicle-img {
+  width: 96px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: var(--a-radius);
+  border: 1px solid var(--a-border-light);
+  flex-shrink: 0;
+  background: var(--a-surface-2);
+}
+.booking-vehicle-info { min-width: 0; }
+.booking-vehicle-info strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--a-text);
+  margin-bottom: 2px;
+}
+.booking-vehicle-meta {
+  font-size: 0.78rem;
+  color: var(--a-text-soft);
+  line-height: 1.5;
+}
+
+/* ---------- Booking actions grid ---------- */
+.booking-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.booking-actions-grid .btn {
+  justify-content: center;
+  padding: 11px 14px;
+  font-size: 0.8rem;
+}
+
+/* ---------- Internal notes ---------- */
+.booking-notes-area {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--a-border-light);
+  border-radius: var(--a-radius);
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: var(--a-text);
+  background: var(--a-surface);
+  resize: vertical;
+  min-height: 90px;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.booking-notes-area:focus {
+  outline: none;
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px rgba(184,168,138,.16);
+}
+
+/* ---------- Timeline ---------- */
+.booking-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.booking-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--a-border-light);
+}
+.timeline-item {
+  position: relative;
+  padding-left: 28px;
+  padding-bottom: 16px;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--a-surface);
+  border: 2px solid var(--a-border-light);
+  z-index: 1;
+}
+.timeline-done .timeline-dot {
+  border-color: var(--a-success);
+  background: var(--a-success);
+}
+.timeline-pending .timeline-dot {
+  border-color: var(--a-warn);
+  background: var(--a-surface);
+}
+.timeline-content strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--a-text);
+  margin-bottom: 2px;
+}
+.timeline-content span {
+  font-size: 0.74rem;
+  color: var(--a-text-muted);
+}
+
+/* ---------- Vehicle details page ---------- */
+.vehicle-hero-card { margin-bottom: 20px; }
+.vehicle-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px !important;
+}
+.vehicle-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.vehicle-hero-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--a-text-soft);
+}
+.vehicle-hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.vehicle-hero-meta i { color: var(--a-accent); font-size: 0.76rem; }
+
+.vehicle-details-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.vehicle-col-left,
+.vehicle-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Gallery */
+.vehicle-gallery-main {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--a-surface-2);
+  border-radius: var(--a-radius);
+  overflow: hidden;
+  border: 1px solid var(--a-border-light);
+  margin-bottom: 12px;
+  position: relative;
+}
+.vehicle-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform var(--t);
+}
+.vehicle-gallery-main img:hover { transform: scale(1.02); }
+
+.vehicle-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+.vg-thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--a-radius);
+  border: 2px solid transparent;
+  background: var(--a-surface-2);
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color var(--t), transform var(--t);
+}
+.vg-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.vg-thumb:hover { transform: translateY(-1px); }
+.vg-thumb.active { border-color: var(--a-accent); }
+.vg-thumb-video {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--a-charcoal);
+  color: var(--a-accent);
+  font-size: 1.4rem;
+}
+
+/* Description */
+.vehicle-description {
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: #444;
+  line-height: 1.75;
+  margin: 0 0 12px;
+}
+.vehicle-description:last-child { margin-bottom: 0; }
+
+/* Specs */
+.vehicle-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+.spec-group h4 {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--a-accent-deep);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--a-border-light);
+}
+.spec-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.spec-group li {
+  font-size: 0.82rem;
+  color: var(--a-text-soft);
+  padding: 4px 0 4px 14px;
+  position: relative;
+  line-height: 1.5;
+}
+.spec-group li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  background: var(--a-accent);
+  transform: rotate(45deg);
+}
+
+/* Action stack */
+.vehicle-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vehicle-actions-stack .btn { justify-content: flex-start; }
+
+/* Lightbox */
+.vehicle-lightbox {
+  background: rgba(10,12,16,.85);
+}
+.vehicle-lightbox-dialog {
+  position: relative;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vehicle-lightbox-dialog img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: var(--a-radius-lg);
+  box-shadow: var(--a-shadow-lg);
+}
+.lightbox-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--a-charcoal) !important;
+  color: #fff !important;
+  border: 1px solid var(--a-border) !important;
+  z-index: 2;
+}
+.lightbox-close:hover { background: var(--a-accent) !important; color: #1a1d23 !important; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1200px) {
+  .booking-summary-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vehicle-details-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1024px) {
+  .booking-details-grid { grid-template-columns: 1fr; }
+  .booking-hero-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .booking-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bs-value { font-size: 1.15rem; }
+  .booking-hero-inner { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px !important; }
+  .booking-dl,
+  .vehicle-dl { grid-template-columns: 1fr; gap: 2px 0; }
+  .booking-dl dt,
+  .vehicle-dl dt { padding-top: 10px; }
+  .booking-dl dt:first-child,
+  .vehicle-dl dt:first-child { padding-top: 0; }
+  .booking-actions-grid { grid-template-columns: 1fr; }
+  .vehicle-specs-grid { grid-template-columns: 1fr; gap: 16px; }
+  .vehicle-hero-meta { gap: 10px; font-size: 0.76rem; }
+  .booking-vehicle { align-items: flex-start; }
+  .booking-vehicle-img { width: 80px; height: 60px; }
+  .vehicle-gallery-thumbs { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .booking-summary-strip { grid-template-columns: 1fr; }
+  .vehicle-actions-stack .btn { width: 100%; justify-content: center; }
+}

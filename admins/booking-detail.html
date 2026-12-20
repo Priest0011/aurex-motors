@@ -1,0 +1,515 @@
+<!-- booking-detail.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Details - Admin Panel</title>
+    <link rel="stylesheet" href="/assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-car-side"></i>
+            <span>CarRental Pro</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="manage-brands.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Brands</span>
+            </a>
+            <a href="manage-vehicles.html" class="nav-item">
+                <i class="fas fa-car"></i>
+                <span>Vehicles</span>
+            </a>
+            <a href="manage-bookings.html" class="nav-item active">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="manage-testimonials.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Testimonials</span>
+            </a>
+            <a href="manage-queries.html" class="nav-item">
+                <i class="fas fa-question-circle"></i>
+                <span>Queries</span>
+            </a>
+            <a href="manage-users.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="manage-subscribers.html" class="nav-item">
+                <i class="fas fa-envelope"></i>
+                <span>Subscribers</span>
+            </a>
+            
+            <div class="nav-section">Settings</div>
+            <a href="admin-change-password.html" class="nav-item">
+                <i class="fas fa-lock"></i>
+                <span>Change Password</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openLogoutModal(); return false;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Wrapper -->
+    <div class="admin-wrapper">
+        <!-- Top Header -->
+        <header class="admin-header">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="header-right">
+                <div class="header-user">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=1e3a8a&color=fff" alt="Admin">
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Page Header with Back Button -->
+            <div class="page-header">
+                <div class="header-left">
+                    <a href="manage-bookings.html" class="btn btn-secondary btn-sm mb-2">
+                        <i class="fas fa-arrow-left"></i> Back to Bookings
+                    </a>
+                    <h1 class="page-title">Booking Details</h1>
+                    <nav class="breadcrumb">
+                        <a href="admin-dashboard.html">Home</a>
+                        <span>/</span>
+                        <a href="manage-bookings.html">Bookings</a>
+                        <span>/</span>
+                        <span>#BK-002</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <span class="badge badge-success" style="font-size: 1rem; padding: 0.5rem 1rem;">Confirmed</span>
+                </div>
+            </div>
+
+            <!-- Booking Info Grid -->
+            <div class="detail-grid">
+                <!-- Customer Information Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-user"></i> Customer Information</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="customer-profile">
+                            <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=1e3a8a&color=fff&size=128" alt="Customer" class="customer-avatar">
+                            <div class="customer-details">
+                                <h3>Jane Smith</h3>
+                                <p class="text-muted">Customer ID: #CUS-452</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-list">
+                            <div class="detail-item">
+                                <span class="detail-label">Email Address</span>
+                                <span class="detail-value">jane.smith@email.com</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Phone Number</span>
+                                <span class="detail-value">+1 987 654 321</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Date of Birth</span>
+                                <span class="detail-value">March 15, 1985</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Driver's License</span>
+                                <span class="detail-value">DL-9988776655</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Address</span>
+                                <span class="detail-value">123 Main Street, Apt 4B<br>New York, NY 10001</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Information Card -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-car"></i> Vehicle Details</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="vehicle-showcase">
+                            <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=400&h=250&fit=crop" alt="Audi A4" class="vehicle-image">
+                            <div class="vehicle-badge">Audi A4 Sedan 2024</div>
+                        </div>
+                        
+                        <div class="detail-list">
+                            <div class="detail-item">
+                                <span class="detail-label">Brand</span>
+                                <span class="detail-value">Audi</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Model</span>
+                                <span class="detail-value">A4 Premium Plus</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Year</span>
+                                <span class="detail-value">2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">License Plate</span>
+                                <span class="detail-value">NYC-A4-2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Fuel Type</span>
+                                <span class="detail-value"><i class="fas fa-gas-pump"></i> Petrol</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Transmission</span>
+                                <span class="detail-value"><i class="fas fa-cog"></i> Automatic</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Seating Capacity</span>
+                                <span class="detail-value"><i class="fas fa-users"></i> 5 Seats</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Color</span>
+                                <span class="detail-value"><span class="color-dot" style="background: #1a1a1a;"></span> Mythos Black</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Timeline & Payment -->
+            <div class="detail-grid">
+                <!-- Booking Timeline -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-clock"></i> Booking Timeline</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="booking-timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-icon">
+                                    <i class="fas fa-calendar-plus"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Booking Created</h4>
+                                    <p>January 10, 2024 at 2:30 PM</p>
+                                    <span class="timeline-meta">By: Jane Smith</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item completed">
+                                <div class="timeline-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Booking Confirmed</h4>
+                                    <p>January 11, 2024 at 9:15 AM</p>
+                                    <span class="timeline-meta">By: Admin (John Doe)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item active">
+                                <div class="timeline-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Rental Period Started</h4>
+                                    <p>January 18, 2024 at 10:00 AM</p>
+                                    <span class="timeline-meta">Pickup Location: Main Branch</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item pending">
+                                <div class="timeline-icon">
+                                    <i class="fas fa-flag-checkered"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Rental Period Ends</h4>
+                                    <p>January 25, 2024 at 10:00 AM</p>
+                                    <span class="timeline-meta">Drop-off Location: Main Branch</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-receipt"></i> Payment Summary</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="payment-breakdown">
+                            <div class="payment-row">
+                                <span>Daily Rate</span>
+                                <span>$120.00</span>
+                            </div>
+                            <div class="payment-row">
+                                <span>Rental Duration</span>
+                                <span>7 days</span>
+                            </div>
+                            <div class="payment-row">
+                                <span>Subtotal</span>
+                                <span>$840.00</span>
+                            </div>
+                            <div class="payment-row">
+                                <span>Insurance Coverage</span>
+                                <span>$150.00</span>
+                            </div>
+                            <div class="payment-row">
+                                <span>GPS Navigation</span>
+                                <span>$35.00</span>
+                            </div>
+                            <div class="payment-row">
+                                <span>Additional Driver</span>
+                                <span>$50.00</span>
+                            </div>
+                            <div class="payment-row discount">
+                                <span>Discount (10%)</span>
+                                <span>-$107.50</span>
+                            </div>
+                            <div class="payment-row">
+                                <span>Tax (8%)</span>
+                                <span>$77.40</span>
+                            </div>
+                            <div class="payment-divider"></div>
+                            <div class="payment-row total">
+                                <span>Total Amount</span>
+                                <span>$1,044.90</span>
+                            </div>
+                            <div class="payment-row paid">
+                                <span>Amount Paid</span>
+                                <span>$1,044.90</span>
+                            </div>
+                            <div class="payment-row balance">
+                                <span>Balance Due</span>
+                                <span>$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="payment-method">
+                            <h4>Payment Method</h4>
+                            <div class="payment-card">
+                                <i class="fab fa-cc-visa"></i>
+                                <div>
+                                    <p>Visa ending in 4242</p>
+                                    <small>Exp: 12/25</small>
+                                </div>
+                            </div>
+                            <p class="payment-date">Paid on January 11, 2024 at 9:20 AM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Services & Notes -->
+            <div class="detail-grid">
+                <!-- Additional Services -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-concierge-bell"></i> Additional Services</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="services-list">
+                            <div class="service-item active">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <h4>Full Insurance Coverage</h4>
+                                    <p>Comprehensive coverage with zero deductible</p>
+                                    <span class="service-price">$150.00</span>
+                                </div>
+                            </div>
+                            <div class="service-item active">
+                                <i class="fas fa-satellite-dish"></i>
+                                <div>
+                                    <h4>GPS Navigation System</h4>
+                                    <p>Latest maps with real-time traffic updates</p>
+                                    <span class="service-price">$35.00</span>
+                                </div>
+                            </div>
+                            <div class="service-item active">
+                                <i class="fas fa-user-plus"></i>
+                                <div>
+                                    <h4>Additional Driver</h4>
+                                    <p>John Smith (License: DL-1122334455)</p>
+                                    <span class="service-price">$50.00</span>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <i class="fas fa-baby-carriage"></i>
+                                <div>
+                                    <h4>Child Safety Seat</h4>
+                                    <p>Not requested</p>
+                                    <span class="service-price">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes & Actions -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-sticky-note"></i> Notes & Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="notes-section">
+                            <h4>Customer Notes</h4>
+                            <div class="note-box">
+                                <p>Customer requested early morning pickup at 8 AM. Confirmed availability.</p>
+                                <small>Added by: Admin John • Jan 11, 2024</small>
+                            </div>
+                            
+                            <h4>Internal Notes</h4>
+                            <div class="note-box">
+                                <p>VIP customer - previous rentals: 5. Offer complimentary upgrade if available.</p>
+                                <small>Added by: Manager Sarah • Jan 10, 2024</small>
+                            </div>
+                            
+                            <form method="POST" action="/admin/bookings/2/add-note/" class="mt-4">
+                                <!-- {% csrf_token %} -->
+                                <div class="form-group">
+                                    <label class="form-label">Add New Note</label>
+                                    <textarea name="note" class="form-control" rows="3" placeholder="Enter note..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-plus"></i> Add Note
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="action-buttons mt-4">
+                            <h4>Quick Actions</h4>
+                            <div class="btn-group-vertical">
+                                <form method="POST" action="/admin/bookings/2/extend/" style="display: inline;">
+                                    <!-- {% csrf_token %} -->
+                                    <button type="submit" class="btn btn-warning btn-block mb-2">
+                                        <i class="fas fa-calendar-plus"></i> Extend Rental Period
+                                    </button>
+                                </form>
+                                <form method="POST" action="/admin/bookings/2/modify/" style="display: inline;">
+                                    <!-- {% csrf_token %} -->
+                                    <button type="submit" class="btn btn-info btn-block mb-2">
+                                        <i class="fas fa-edit"></i> Modify Booking
+                                    </button>
+                                </form>
+                                <form method="POST" action="/admin/bookings/2/invoice/" style="display: inline;">
+                                    <!-- {% csrf_token %} -->
+                                    <button type="submit" class="btn btn-secondary btn-block mb-2">
+                                        <i class="fas fa-file-invoice"></i> Download Invoice
+                                    </button>
+                                </form>
+                                <form method="POST" action="/admin/bookings/2/cancel/" style="display: inline;">
+                                    <!-- {% csrf_token %} -->
+                                    <button type="submit" class="btn btn-danger btn-block" onclick="return confirm('Are you sure you want to cancel this booking?')">
+                                        <i class="fas fa-times-circle"></i> Cancel Booking
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pickup & Return Details -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-map-marker-alt"></i> Pickup & Return Information</h2>
+                </div>
+                <div class="card-body">
+                    <div class="location-grid">
+                        <div class="location-card pickup">
+                            <div class="location-header">
+                                <i class="fas fa-arrow-up"></i>
+                                <h3>Pickup Details</h3>
+                            </div>
+                            <div class="location-body">
+                                <p class="location-name"><i class="fas fa-building"></i> Main Branch - Downtown</p>
+                                <p class="location-address">
+                                    456 Rental Avenue<br>
+                                    New York, NY 10001<br>
+                                    <i class="fas fa-phone"></i> +1 555-0123
+                                </p>
+                                <div class="location-time">
+                                    <p><strong>Date:</strong> January 18, 2024</p>
+                                    <p><strong>Time:</strong> 10:00 AM (Early pickup approved: 8:00 AM)</p>
+                                </div>
+                                <div class="location-staff">
+                                    <p><strong>Assigned Staff:</strong> Michael Johnson</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="location-divider">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>7 Days</span>
+                        </div>
+
+                        <div class="location-card return">
+                            <div class="location-header">
+                                <i class="fas fa-arrow-down"></i>
+                                <h3>Return Details</h3>
+                            </div>
+                            <div class="location-body">
+                                <p class="location-name"><i class="fas fa-building"></i> Main Branch - Downtown</p>
+                                <p class="location-address">
+                                    456 Rental Avenue<br>
+                                    New York, NY 10001<br>
+                                    <i class="fas fa-phone"></i> +1 555-0123
+                                </p>
+                                <div class="location-time">
+                                    <p><strong>Date:</strong> January 25, 2024</p>
+                                    <p><strong>Time:</strong> 10:00 AM</p>
+                                </div>
+                                <div class="location-staff">
+                                    <p><strong>Assigned Staff:</strong> TBD</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Logout Modal -->
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Logout</h3>
+                <button class="modal-close" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout from the admin panel?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()">Cancel</button>
+                <form method="POST" action="/admin/logout/" style="display: inline;">
+                    <!-- {% csrf_token %} -->
+                    <button type="submit" class="btn btn-danger">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

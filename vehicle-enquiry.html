@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vehicle Enquiry | AUREX MOTORS</title>
+  <meta name="description" content="Enquire about a vehicle from the AUREX MOTORS collection." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/video-hero.css" />
+  <link rel="stylesheet" href="css/inventory.css" />
+  <link rel="stylesheet" href="css/vehicle-enquiry.css" />
+</head>
+<body class="vehicle-enquiry-page">
+
+  <!-- ===== NAV ===== -->
+  <header class="vh-nav" id="vhNav">
+    <a href="index.html#home" class="vh-brand" aria-label="AUREX MOTORS home">
+      <span class="vh-brand__name">AUREX</span>
+      <span class="vh-brand__sub">THE ART OF DRIVING</span>
+    </a>
+    <nav class="vh-nav__links" id="vhNavLinks" aria-label="Primary">
+      <a class="vh-nav__link" href="index.html#home" data-nav="home">HOME</a>
+      <a class="vh-nav__link is-active" href="inventory.html" data-nav="inventory">INVENTORY</a>
+      <a class="vh-nav__link" href="about.html" data-nav="about">ABOUT</a>
+      <a class="vh-nav__link" href="contact.html" data-nav="contact">CONTACT</a>
+    </nav>
+    <div class="vh-nav__right">
+      <button class="vh-enquire" type="button" id="vhEnquireBtn" aria-haspopup="dialog" aria-controls="vhEnquiry">
+        <span>Enquire Now</span>
+      </button>
+      <button class="vh-nav__toggle" id="vhNavToggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="vhNavLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="venq-main">
+
+    <!-- ============================================================
+         BREADCRUMB
+         ============================================================ -->
+    <nav class="venq-crumb" aria-label="Breadcrumb">
+      <a href="index.html#home">Home</a>
+      <span class="venq-crumb__sep" aria-hidden="true">/</span>
+      <a href="inventory.html">Inventory</a>
+      <span class="venq-crumb__sep" aria-hidden="true">/</span>
+      <a href="vehicle-details.html" id="venqCrumbVehicle">Vehicle</a>
+      <span class="venq-crumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Enquiry</span>
+    </nav>
+
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header class="venq-head">
+      <p class="venq-eyebrow">VEHICLE ENQUIRY</p>
+      <h1 class="venq-title">Let's talk about<br />your next drive.</h1>
+      <p class="venq-lede">
+        Interested in this vehicle? Tell us a little about yourself and what
+        you&rsquo;d like to know. Our team will connect you with the seller.
+      </p>
+    </header>
+
+    <!-- ============================================================
+         MAIN GRID
+         Left: vehicle summary + seller info
+         Right: enquiry form
+         ============================================================ -->
+    <div class="venq-grid">
+
+      <!-- -------- LEFT COLUMN -------- -->
+      <aside class="venq-aside" aria-label="Vehicle and seller information">
+
+        <!-- Vehicle summary -->
+        <section class="venq-vehicle" id="venqVehicle" aria-labelledby="venqVehicleTitle">
+          <div class="venq-vehicle__media">
+            <img id="venqVehicleImage"
+                 src="assets/images/vehicles/hero-showroom.jpg"
+                 alt="Selected vehicle"
+                 width="1200" height="800" loading="eager" decoding="async" />
+            <span class="venq-vehicle__status" id="venqVehicleStatus">Available</span>
+          </div>
+
+          <div class="venq-vehicle__body">
+            <p class="venq-vehicle__kicker" id="venqVehicleKicker">AUREX MOTORS</p>
+            <h2 class="venq-vehicle__title" id="venqVehicleTitle">
+              <span id="venqVehicleName">Select a vehicle</span>
+            </h2>
+
+            <p class="venq-vehicle__price" id="venqVehiclePrice" hidden></p>
+
+            <dl class="venq-vehicle__specs">
+              <div><dt>Year</dt><dd id="venqVehicleYear">—</dd></div>
+              <div><dt>Mileage</dt><dd id="venqVehicleMileage">—</dd></div>
+              <div><dt>Transmission</dt><dd id="venqVehicleTransmission">—</dd></div>
+              <div><dt>Fuel</dt><dd id="venqVehicleFuel">—</dd></div>
+              <div><dt>Condition</dt><dd id="venqVehicleCondition">—</dd></div>
+              <div><dt>Reference</dt><dd id="venqVehicleId">—</dd></div>
+            </dl>
+
+            <div class="venq-vehicle__actions">
+              <a class="venq-link" id="venqBackToVehicle" href="inventory.html">
+                &larr; Return to vehicle
+              </a>
+              <a class="venq-link venq-link--muted" href="inventory.html">
+                Browse full inventory
+              </a>
+            </div>
+
+            <!-- Shown when no vehicle is identified -->
+            <div class="venq-vehicle__empty" id="venqVehicleEmpty" hidden>
+              <p class="venq-vehicle__empty-title">No vehicle selected.</p>
+              <p class="venq-vehicle__empty-text">
+                Choose a vehicle from the inventory to start an enquiry, or
+                return to a specific vehicle to try again.
+              </p>
+              <a class="venq-link" href="inventory.html">Go to inventory &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seller communication -->
+        <section class="venq-seller" aria-labelledby="venqSellerTitle">
+          <p class="venq-eyebrow venq-eyebrow--dark">SELLER</p>
+          <h2 class="venq-seller__title" id="venqSellerTitle">Your enquiry reaches the seller</h2>
+          <p class="venq-seller__desc">
+            Your message is forwarded directly to the seller responsible for
+            this vehicle. They&rsquo;ll reply using your preferred contact method.
+          </p>
+
+          <!-- Seller contact block. Populated from data-* attributes on
+               the <div class="venq-seller__contacts"> element. When
+               real details are supplied (via Django), these links
+               become clickable. Until then, they are shown as
+               placeholders. -->
+          <div class="venq-seller__contacts"
+               data-seller-name=""
+               data-seller-whatsapp=""
+               data-seller-phone=""
+               data-seller-email="">
+
+            <p class="venq-seller__name" id="venqSellerName">AUREX MOTORS</p>
+
+            <a class="venq-contact" data-seller-contact="whatsapp" href="#" aria-disabled="true">
+              <span class="venq-contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M20.5 3.5A11.9 11.9 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.09.55 4.13 1.6 5.93L0 24l6.36-1.66a11.85 11.85 0 0 0 5.69 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.44-8.41zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.77.99 1.01-3.68-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.44-4.43 9.9-9.84 9.9z"/>
+                </svg>
+              </span>
+              <span class="venq-contact__body">
+                <span class="venq-contact__label">WhatsApp</span>
+                <span class="venq-contact__value" data-seller-value>Not yet configured</span>
+              </span>
+            </a>
+
+            <a class="venq-contact" data-seller-contact="phone" href="#" aria-disabled="true">
+              <span class="venq-contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M4 5c0-1 1-2 2-2h2.5c.6 0 1.1.4 1.3 1l1.2 3.3c.2.5 0 1.1-.4 1.4L9 10c.9 2 2.1 3.2 4.1 4.1l1.3-1.6c.3-.4.9-.6 1.4-.4l3.3 1.2c.6.2 1 .7 1 1.3V17c0 1-1 2-2 2-8 0-14-6-14-14z" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="venq-contact__body">
+                <span class="venq-contact__label">Phone</span>
+                <span class="venq-contact__value" data-seller-value>Not yet configured</span>
+              </span>
+            </a>
+
+            <a class="venq-contact" data-seller-contact="email" href="#" aria-disabled="true">
+              <span class="venq-contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+              </span>
+              <span class="venq-contact__body">
+                <span class="venq-contact__label">Email</span>
+                <span class="venq-contact__value" data-seller-value>Not yet configured</span>
+              </span>
+            </a>
+
+          </div>
+
+          <p class="venq-seller__note">
+            Prefer to reach out first? Use the enquiry form to include your
+            preferred contact method — the seller will reply through it.
+          </p>
+        </section>
+
+      </aside>
+
+      <!-- -------- RIGHT COLUMN: FORM -------- -->
+      <section class="venq-form-sec" aria-labelledby="venqFormTitle">
+        <header class="venq-form-head">
+          <p class="venq-eyebrow venq-eyebrow--dark">ENQUIRY</p>
+          <h2 class="venq-form-title" id="venqFormTitle">Your details</h2>
+          <p class="venq-form-lede">
+            Fill in the form below. Fields marked with an asterisk are required.
+          </p>
+        </header>
+
+        <!-- The form is disabled until a vehicle is identified. -->
+        <form class="venq-form" id="venqForm" novalidate>
+
+          <!-- ---------- ABOUT YOU ---------- -->
+          <fieldset class="venq-group">
+            <legend class="venq-group__title">About you</legend>
+
+            <div class="venq-fields">
+              <div class="venq-field">
+                <label for="venq-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="venq-name" name="name" type="text" autocomplete="name" required
+                       aria-describedby="venq-name-error" />
+                <p class="venq-field__error" id="venq-name-error" role="alert" hidden></p>
+              </div>
+
+              <div class="venq-field">
+                <label for="venq-email">Email address <span aria-hidden="true">*</span></label>
+                <input id="venq-email" name="email" type="email" autocomplete="email" required
+                       aria-describedby="venq-email-error" />
+                <p class="venq-field__error" id="venq-email-error" role="alert" hidden></p>
+              </div>
+
+              <div class="venq-field">
+                <label for="venq-phone">Phone number <span aria-hidden="true">*</span></label>
+                <input id="venq-phone" name="phone" type="tel" autocomplete="tel" required
+                       aria-describedby="venq-phone-error" />
+                <p class="venq-field__error" id="venq-phone-error" role="alert" hidden></p>
+              </div>
+
+              <div class="venq-field">
+                <label for="venq-country">Country <span aria-hidden="true">*</span></label>
+                <input id="venq-country" name="country" type="text" autocomplete="country-name" required
+                       aria-describedby="venq-country-error" />
+                <p class="venq-field__error" id="venq-country-error" role="alert" hidden></p>
+              </div>
+
+              <div class="venq-field">
+                <label for="venq-city">City <span aria-hidden="true">*</span></label>
+                <input id="venq-city" name="city" type="text" autocomplete="address-level2" required
+                       aria-describedby="venq-city-error" />
+                <p class="venq-field__error" id="venq-city-error" role="alert" hidden></p>
+              </div>
+
+              <div class="venq-field">
+                <label for="venq-contact-method">Preferred contact method <span aria-hidden="true">*</span></label>
+                <div class="venq-select">
+                  <select id="venq-contact-method" name="contact_method" required
+                          aria-describedby="venq-contact-method-error">
+                    <option value="">Select a method</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="phone">Phone call</option>
+                    <option value="email">Email</option>
+                  </select>
+                </div>
+                <p class="venq-field__error" id="venq-contact-method-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ---------- WHAT WOULD YOU LIKE TO KNOW ---------- -->
+          <fieldset class="venq-group">
+            <legend class="venq-group__title">What would you like to know?</legend>
+
+            <div class="venq-fields">
+              <div class="venq-field venq-field--full">
+                <label for="venq-enquiry-type">Enquiry type <span aria-hidden="true">*</span></label>
+                <div class="venq-select">
+                  <select id="venq-enquiry-type" name="enquiry_type" required
+                          aria-describedby="venq-enquiry-type-error">
+                    <option value="">Select an enquiry type</option>
+                    <option value="purchase">Purchase enquiry</option>
+                    <option value="negotiation">Price negotiation</option>
+                    <option value="availability">Vehicle availability</option>
+                    <option value="inspection">Book a vehicle inspection</option>
+                    <option value="media">Request photographs or videos</option>
+                    <option value="general">General question</option>
+                  </select>
+                </div>
+                <p class="venq-field__error" id="venq-enquiry-type-error" role="alert" hidden></p>
+              </div>
+
+              <div class="venq-field venq-field--full">
+                <label for="venq-message">Message to the seller <span aria-hidden="true">*</span></label>
+                <textarea id="venq-message" name="message" rows="6" required
+                          placeholder="Tell the seller what you'd like to know — condition, history, viewing arrangements, or your intentions."
+                          aria-describedby="venq-message-error"></textarea>
+                <p class="venq-field__error" id="venq-message-error" role="alert" hidden></p>
+              </div>
+
+              <div class="venq-field">
+                <label for="venq-inspection">
+                  Preferred inspection date <span class="venq-field__optional">(optional)</span>
+                </label>
+                <input id="venq-inspection" name="inspection_date" type="date" />
+              </div>
+
+              <div class="venq-field">
+                <label for="venq-extra">
+                  Additional requests <span class="venq-field__optional">(optional)</span>
+                </label>
+                <input id="venq-extra" name="additional" type="text"
+                       placeholder="Anything else the seller should know" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ---------- ACTIONS ---------- -->
+          <div class="venq-actions">
+            <button class="venq-btn venq-btn--primary" type="submit" id="venqSubmit">
+              <span class="venq-btn__label">Send Enquiry</span>
+              <span class="venq-btn__spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="venq-disclaimer">
+              By submitting, you agree to be contacted by AUREX MOTORS and the
+              seller about this enquiry. Your information is used only to
+              respond to this enquiry.
+            </p>
+          </div>
+
+          <p class="venq-status" id="venqStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ TOAST ============ -->
+  <div class="venq-toast" id="venqToast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <!-- ============ SHARED ENQUIRY MODAL (unchanged) ============ -->
+  <div class="vh-enquiry" id="vhEnquiry" role="dialog" aria-modal="true"
+       aria-labelledby="vhEnquiryTitle" aria-hidden="true">
+    <div class="vh-enquiry__backdrop" data-enquiry-close></div>
+    <div class="vh-enquiry__panel" role="document">
+      <button class="vh-enquiry__close" type="button" aria-label="Close enquiry" data-enquiry-close>
+        <span></span><span></span>
+      </button>
+      <header class="vh-enquiry__head">
+        <p class="vh-enquiry__eyebrow">AUREX MOTORS</p>
+        <h2 class="vh-enquiry__title" id="vhEnquiryTitle">Begin your enquiry.</h2>
+        <p class="vh-enquiry__lede">Share a few details and a member of our team will be in touch personally.</p>
+      </header>
+      <form class="vh-enquiry__form" id="vhEnquiryForm" novalidate>
+        <div class="vh-field"><label for="eq-name">Full name</label><input id="eq-name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="vh-field"><label for="eq-email">Email address</label><input id="eq-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="vh-field"><label for="eq-phone">Phone number</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+        <div class="vh-field"><label for="eq-vehicle">Vehicle of interest</label><input id="eq-vehicle" name="vehicle" type="text" /></div>
+        <div class="vh-field vh-field--full"><label for="eq-message">Message</label><textarea id="eq-message" name="message" rows="4"></textarea></div>
+        <div class="vh-enquiry__actions">
+          <button class="vh-btn vh-btn--primary" type="submit" id="vhEnquirySubmit"><span>Submit Enquiry</span></button>
+          <a class="vh-enquiry__wa" href="https://wa.me/000000000000?text=Hello%20AUREX%20MOTORS" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp enquiry</span>
+          </a>
+        </div>
+        <p class="vh-enquiry__note" id="vhEnquiryNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="inv-footer">
+    <div class="inv-footer__inner">
+      <div class="inv-footer__brand">
+        <p class="inv-footer__wordmark">AUREX</p>
+        <p class="inv-footer__tag">THE ART OF DRIVING</p>
+        <p class="inv-footer__desc">A private collection of exceptional automobiles, curated for those who expect more from the drive.</p>
+      </div>
+      <nav class="inv-footer__col" aria-label="Footer — quick links">
+        <p class="inv-footer__heading">Explore</p>
+        <a href="index.html#home">Home</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Contact</p>
+        <p>[PLACEHOLDER PHONE]</p>
+        <p>[PLACEHOLDER EMAIL]</p>
+        <p>[PLACEHOLDER SHOWROOM ADDRESS]</p>
+      </div>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Follow</p>
+        <p><a href="#" aria-disabled="true">[PLACEHOLDER INSTAGRAM]</a></p>
+        <p><a href="#" aria-disabled="true">[PLACEHOLDER FACEBOOK]</a></p>
+        <p><a href="#" aria-disabled="true">[PLACEHOLDER YOUTUBE]</a></p>
+      </div>
+    </div>
+    <div class="inv-footer__legal">
+      <p>&copy; <span id="invFooterYear">2025</span> AUREX MOTORS. All rights reserved.</p>
+      <p>The Art of Driving.</p>
+    </div>
+  </footer>
+
+  <script src="js/video-hero.js" defer></script>
+  <script src="js/enquiry.js" defer></script>
+  <script src="js/vehicle-enquiry.js" defer></script>
+</body>
+</html>

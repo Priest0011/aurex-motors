@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUREX MOTORS — The Art of Driving</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js import map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===== HERO SECTION (only section for this stage) ===== -->
+  <section class="hero" id="hero">
+
+    <!-- 3D canvas container -->
+    <div class="hero-canvas-wrap" id="canvasWrap">
+      <canvas id="heroCanvas"></canvas>
+    </div>
+
+    <!-- Loading indicator -->
+    <div class="loader" id="loader">
+      <div class="loader-bar"><span></span></div>
+      <p class="loader-text">ENGINEERED FOR EXCELLENCE</p>
+    </div>
+
+    <!-- WebGL / model failure fallback -->
+    <div class="fallback" id="fallback" hidden>
+      <div class="fallback-inner">
+        <p class="fallback-label">THE ART OF DRIVING</p>
+        <h1 class="fallback-title">DISCOVER A DIFFERENT<br />KIND OF DRIVE.</h1>
+        <p class="fallback-desc">Exceptional vehicles. Uncompromising quality. A driving experience beyond expectations.</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="hero-nav" id="heroNav">
+      <a href="#" class="brand" aria-label="AUREX MOTORS">
+        <span class="brand-name">AUREX</span>
+        <span class="brand-sub">MOTORS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#">HOME</a>
+        <a href="#">INVENTORY</a>
+        <a href="#">CATEGORIES</a>
+        <a href="#">ABOUT</a>
+        <a href="#">CONTACT</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Hero text (revealed after car brakes) -->
+    <div class="hero-copy" id="heroCopy">
+      <p class="hero-eyebrow" id="copyEyebrow">THE ART OF DRIVING</p>
+      <h1 class="hero-title" id="copyTitle">
+        DISCOVER A DIFFERENT<br />KIND OF DRIVE.
+      </h1>
+      <p class="hero-desc" id="copyDesc">
+        Exceptional vehicles. Uncompromising quality. A driving experience beyond expectations.
+      </p>
+      <div class="hero-actions" id="copyActions">
+        <a href="#" class="btn btn-solid">EXPLORE COLLECTION</a>
+        <a href="#" class="btn btn-outline">DISCOVER OUR STORY</a>
+      </div>
+    </div>
+
+    <!-- Cinematic bottom label -->
+    <div class="hero-cinematic" id="heroCinematic">
+      <span class="cinematic-line"></span>
+      <span class="cinematic-text">ENGINEERED FOR EXCELLENCE</span>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint" id="scrollHint">
+      <span class="scroll-hint-line"></span>
+      <span>SCROLL</span>
+    </div>
+
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

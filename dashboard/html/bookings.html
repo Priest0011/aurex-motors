@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookings — AUREX MOTORS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-base.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-responsive.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-bookings.css">
+</head>
+<body class="aurex-admin" data-page="bookings">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand">
+      <a href="dashboard.html" class="sidebar-logo">AUREX<span>MOTORS</span></a>
+      <span class="sidebar-sublabel">ADMINISTRATION</span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Main Menu</span>
+        <a href="dashboard.html" class="sidebar-link" data-nav="overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+        <a href="vehicles.html" class="sidebar-link" data-nav="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+        <a href="enquiries.html" class="sidebar-link" data-nav="enquiries"><i class="fas fa-envelope"></i><span>Enquiries</span><span class="sidebar-badge">12</span></a>
+        <a href="bookings.html" class="sidebar-link" data-nav="bookings"><i class="fas fa-calendar-check"></i><span>Inspection Bookings</span><span class="sidebar-badge">7</span></a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers"><i class="fas fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials"><i class="fas fa-quote-left"></i><span>Testimonials</span></a>
+        <a href="faqs.html" class="sidebar-link" data-nav="faqs"><i class="fas fa-question-circle"></i><span>FAQ Management</span></a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content"><i class="fas fa-edit"></i><span>Website Content</span></a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media"><i class="fas fa-photo-video"></i><span>Media Library</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff"><i class="fas fa-user-shield"></i><span>Staff &amp; Permissions</span></a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications"><i class="fas fa-bell"></i><span>Notifications</span><span class="sidebar-badge">5</span></a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div class="sidebar-profile-info"><strong>Administrator</strong><span>Super Administrator</span></div>
+      </div>
+      <a href="#" class="sidebar-logout" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- ============ SHELL ============ -->
+  <div class="admin-shell">
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminSidebar"><i class="fas fa-bars"></i></button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Bookings</h1>
+        <nav class="header-breadcrumb" aria-label="Breadcrumb"><span>Administration</span><span aria-hidden="true">/</span><span aria-current="page">Bookings</span></nav>
+      </div>
+      <div class="header-search"><i class="fas fa-search"></i><input type="search" placeholder="Search dashboard..." aria-label="Search dashboard"></div>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications"><i class="fas fa-bell"></i><span class="notif-dot"></span></a>
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false"><span class="avatar">AD</span><span class="profile-trigger-name">Administrator</span><i class="fas fa-chevron-down"></i></button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key"></i> Change Password</a>
+            <hr>
+            <a href="#" role="menuitem" class="danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h2>Inspection &amp; Test-Drive Bookings</h2>
+          <p>Manage all vehicle inspection and test-drive requests submitted through the website.</p>
+        </div>
+      </div>
+
+      <!-- Summary strip -->
+      <div class="booking-summary-strip" role="list" aria-label="Booking summary">
+        <div class="booking-summary-card" role="listitem">
+          <span class="bs-label">Total Bookings</span>
+          <span class="bs-value">47</span>
+        </div>
+        <div class="booking-summary-card" role="listitem">
+          <span class="bs-label">Pending</span>
+          <span class="bs-value bs-warn">7</span>
+        </div>
+        <div class="booking-summary-card" role="listitem">
+          <span class="bs-label">Approved</span>
+          <span class="bs-value bs-success">18</span>
+        </div>
+        <div class="booking-summary-card" role="listitem">
+          <span class="bs-label">Completed</span>
+          <span class="bs-value bs-muted">19</span>
+        </div>
+        <div class="booking-summary-card" role="listitem">
+          <span class="bs-label">Rejected</span>
+          <span class="bs-value bs-danger">3</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- Filters -->
+        <div class="toolbar bookings-toolbar">
+          <div class="toolbar-search">
+            <i class="fas fa-search"></i>
+            <input type="search" id="bookingSearch" placeholder="Search bookings..." aria-label="Search bookings">
+          </div>
+          <select id="bookingStatusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rescheduled">Rescheduled</option>
+            <option value="completed">Completed</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <select id="bookingTypeFilter" aria-label="Filter by booking type">
+            <option value="all">All Types</option>
+            <option value="inspection">Vehicle Inspection</option>
+            <option value="test-drive">Test Drive</option>
+            <option value="detailed">Detailed Vehicle Inspection</option>
+          </select>
+          <input type="date" id="bookingDateFilter" class="toolbar-date" aria-label="Filter by preferred date">
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table class="data-table bookings-table" id="bookingsTable" aria-label="Bookings">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Vehicle</th>
+                <th>Type</th>
+                <th>Preferred Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="pending" data-type="inspection" data-date="2025-03-20">
+                <td class="cell-strong">BK-0142</td>
+                <td class="cell-strong">Tunde Bakare</td>
+                <td class="cell-muted">tunde.b@example.com<br>+234 801 111 2222</td>
+                <td>Porsche 911 Carrera</td>
+                <td>Vehicle Inspection</td>
+                <td class="cell-muted">2025-03-20</td>
+                <td class="cell-muted">10:00 AM</td>
+                <td><span class="status-pill status-pending">Pending</span></td>
+                <td class="cell-muted">2025-03-15</td>
+                <td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View booking details"><i class="fas fa-eye"></i></a></div></td>
+              </tr>
+              <tr data-status="approved" data-type="test-drive" data-date="2025-03-21">
+                <td class="cell-strong">Ngozi Umeh</td>
+                <td class="cell-strong">Ngozi Umeh</td>
+                <td class="cell-muted">ngozi.u@example.com<br>+234 802 333 4444</td>
+                <td>Audi RS7 Sportback</td>
+                <td>Test Drive</td>
+                <td class="cell-muted">2025-03-21</td>
+                <td class="cell-muted">02:00 PM</td>
+                <td><span class="status-pill status-approved">Approved</span></td>
+                <td class="cell-muted">2025-03-14</td>
+                <td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View booking details"><i class="fas fa-eye"></i></a></div></td>
+              </tr>
+              <tr data-status="pending" data-type="detailed" data-date="2025-03-22">
+                <td class="cell-strong">Emeka Obi</td>
+                <td class="cell-strong">Emeka Obi</td>
+                <td class="cell-muted">emeka.o@example.com<br>+234 803 555 6666</td>
+                <td>BMW M4 Competition</td>
+                <td>Detailed Vehicle Inspection</td>
+                <td class="cell-muted">2025-03-22</td>
+                <td class="cell-muted">11:00 AM</td>
+                <td><span class="status-pill status-pending">Pending</span></td>
+                <td class="cell-muted">2025-03-15</td>
+                <td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View booking details"><i class="fas fa-eye"></i></a></div></td>
+              </tr>
+              <tr data-status="rescheduled" data-type="inspection" data-date="2025-03-24">
+                <td class="cell-strong">BK-0139</td>
+                <td class="cell-strong">Funmi Adeyemi</td>
+                <td class="cell-muted">funmi.a@example.com<br>+234 804 777 8888</td>
+                <td>Mercedes-AMG GT</td>
+                <td>Vehicle Inspection</td>
+                <td class="cell-muted">2025-03-24</td>
+                <td class="cell-muted">03:00 PM</td>
+                <td><span class="status-pill status-rescheduled">Rescheduled</span></td>
+                <td class="cell-muted">2025-03-12</td>
+                <td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View booking details"><i class="fas fa-eye"></i></a></div></td>
+              </tr>
+              <tr data-status="completed" data-type="inspection" data-date="2025-03-10">
+                <td class="cell-strong">BK-0135</td>
+                <td class="cell-strong">Chinedu Eze</td>
+                <td class="cell-muted">c.eze@example.com<br>+234 805 999 0000</td>
+                <td>Range Rover Sport</td>
+                <td>Vehicle Inspection</td>
+                <td class="cell-muted">2025-03-10</td>
+                <td class="cell-muted">09:00 AM</td>
+                <td><span class="status-pill status-completed">Completed</span></td>
+                <td class="cell-muted">2025-03-08</td>
+                <td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View booking details"><i class="fas fa-eye"></i></a></div></td>
+              </tr>
+              <tr data-status="rejected" data-type="test-drive" data-date="2025-03-09">
+                <td class="cell-strong">BK-0134</td>
+                <td class="cell-strong">Bola Ade</td>
+                <td class="cell-muted">bola.a@example.com<br>+234 806 123 4567</td>
+                <td>Porsche 911 Carrera</td>
+                <td>Test Drive</td>
+                <td class="cell-muted">2025-03-09</td>
+                <td class="cell-muted">04:00 PM</td>
+                <td><span class="status-pill status-cancelled">Rejected</span></td>
+                <td class="cell-muted">2025-03-07</td>
+                <td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View booking details"><i class="fas fa-eye"></i></a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="bookingEmpty" hidden>
+          <i class="fas fa-calendar-times"></i>
+          <h4>No bookings match your filters</h4>
+          <p>Try adjusting the search term, status, or date.</p>
+        </div>
+
+        <div class="pagination">
+          <span>Showing 6 of 47 bookings</span>
+          <div class="pagination-controls">
+            <button disabled><i class="fas fa-chevron-left"></i></button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="admin-footer"><p>&copy; 2025 AUREX MOTORS Administration. Frontend demonstration only — no data is saved.</p></footer>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h3 id="confirmModalTitle">Confirm action</h3>
+      <p id="confirmModalMessage">Are you sure you want to continue?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/dashboard/assets/js/dashboard-base.js"></script>
+  <script src="/dashboard/assets/js/dashboard-bookings.js"></script>
+</body>
+</html>

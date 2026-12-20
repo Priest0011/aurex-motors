@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUREX MOTORS — Frequently Asked Questions</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/faq.css">
+</head>
+<body class="aurex-faq-page">
+
+  <!-- ========== EXISTING NAVBAR ========== -->
+  <header class="aurex-header">
+    <div class="aurex-container">
+      <div class="aurex-logo">
+        <a href="index.html">AUREX<span>MOTORS</span></a>
+      </div>
+      <nav class="aurex-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="inventory.html">Inventory</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="enquire.html">Enquire</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="inspection.html">Inspection</a></li>
+          <li class="active"><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+      <button class="aurex-menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION A — FAQ HERO -->
+    <section class="faq-hero" style="background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=80');">
+      <div class="faq-hero-overlay"></div>
+      <div class="aurex-container faq-hero-content">
+        <span class="faq-hero-eyebrow">AUREX MOTORS SUPPORT</span>
+        <h1 class="faq-hero-title">HAVE QUESTIONS? WE HAVE ANSWERS.</h1>
+        <p class="faq-hero-subtitle">Everything you need to know about exploring our collection, purchasing your next vehicle, and experiencing the AUREX MOTORS difference.</p>
+
+        <!-- Search field -->
+        <div class="faq-search-wrapper">
+          <i class="fas fa-search faq-search-icon"></i>
+          <input
+            type="text"
+            id="faqSearch"
+            class="faq-search-input"
+            placeholder="Search for a question..."
+            aria-label="Search frequently asked questions"
+            autocomplete="off"
+          >
+          <button type="button" id="faqSearchClear" class="faq-search-clear" aria-label="Clear search" hidden>
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B — CATEGORY NAVIGATION -->
+    <section class="faq-categories aurex-section light-bg">
+      <div class="aurex-container">
+        <div class="faq-categories-scroll" role="tablist" aria-label="FAQ categories">
+          <button type="button" class="faq-cat-btn active" data-category="all" role="tab" aria-selected="true">
+            <i class="fas fa-layer-group"></i>
+            <span>All Questions</span>
+          </button>
+          <button type="button" class="faq-cat-btn" data-category="general" role="tab" aria-selected="false">
+            <i class="fas fa-info-circle"></i>
+            <span>General Questions</span>
+          </button>
+          <button type="button" class="faq-cat-btn" data-category="inventory" role="tab" aria-selected="false">
+            <i class="fas fa-car"></i>
+            <span>Vehicle Inventory</span>
+          </button>
+          <button type="button" class="faq-cat-btn" data-category="inspection" role="tab" aria-selected="false">
+            <i class="fas fa-clipboard-check"></i>
+            <span>Vehicle Inspection</span>
+          </button>
+          <button type="button" class="faq-cat-btn" data-category="purchasing" role="tab" aria-selected="false">
+            <i class="fas fa-credit-card"></i>
+            <span>Purchasing &amp; Payments</span>
+          </button>
+          <button type="button" class="faq-cat-btn" data-category="documentation" role="tab" aria-selected="false">
+            <i class="fas fa-file-contract"></i>
+            <span>Documentation &amp; Delivery</span>
+          </button>
+          <button type="button" class="faq-cat-btn" data-category="support" role="tab" aria-selected="false">
+            <i class="fas fa-headset"></i>
+            <span>Enquiries &amp; Support</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C — FREQUENTLY ASKED QUESTIONS -->
+    <section class="faq-list-section aurex-section light-bg">
+      <div class="aurex-container">
+        <div class="faq-results-info" id="faqResultsInfo" aria-live="polite"></div>
+
+        <div class="faq-list" id="faqList">
+
+          <!-- ===== GENERAL QUESTIONS ===== -->
+          <!-- Each item uses data-category for filtering and data-faq-id for stable identification.
+               Django: loop through faq_items and render these blocks. -->
+
+          <article class="faq-item" data-category="general" data-faq-id="q1">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q1" id="faq-btn-q1">
+              <span class="faq-question-text">What is AUREX MOTORS?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q1" role="region" aria-labelledby="faq-btn-q1">
+              <div class="faq-answer-inner">
+                <p>AUREX MOTORS is a premium automotive dealership focused on helping customers explore and discover vehicles that suit their preferences and needs.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="general" data-faq-id="q2">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q2" id="faq-btn-q2">
+              <span class="faq-question-text">How can I contact AUREX MOTORS?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q2" role="region" aria-labelledby="faq-btn-q2">
+              <div class="faq-answer-inner">
+                <p>You can reach our team through the Contact page, submit an enquiry through the website, or use the contact information provided on our website.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="general" data-faq-id="q3">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q3" id="faq-btn-q3">
+              <span class="faq-question-text">Can I visit the dealership in person?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q3" role="region" aria-labelledby="faq-btn-q3">
+              <div class="faq-answer-inner">
+                <p>Yes, customers can request an appointment to visit and view vehicles. Please arrange an inspection appointment before visiting so our team can confirm availability and scheduling.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== VEHICLE INVENTORY ===== -->
+          <article class="faq-item" data-category="inventory" data-faq-id="q4">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q4" id="faq-btn-q4">
+              <span class="faq-question-text">How do I browse available vehicles?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q4" role="region" aria-labelledby="faq-btn-q4">
+              <div class="faq-answer-inner">
+                <p>Visit our Inventory page to explore available vehicles. You can browse different categories and open individual vehicle listings to view specifications, images, and pricing information.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="inventory" data-faq-id="q5">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q5" id="faq-btn-q5">
+              <span class="faq-question-text">Are all vehicles displayed on the website available?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q5" role="region" aria-labelledby="faq-btn-q5">
+              <div class="faq-answer-inner">
+                <p>Vehicle availability may change as vehicles are reserved or sold. Please contact our team to verify the current availability of a particular vehicle.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="inventory" data-faq-id="q6">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q6" id="faq-btn-q6">
+              <span class="faq-question-text">Can I request more pictures or information about a vehicle?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q6" role="region" aria-labelledby="faq-btn-q6">
+              <div class="faq-answer-inner">
+                <p>Yes. Use the enquiry form on the vehicle's detail page to request additional photographs, specifications, or clarification about the vehicle.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== VEHICLE INSPECTION ===== -->
+          <article class="faq-item" data-category="inspection" data-faq-id="q7">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q7" id="faq-btn-q7">
+              <span class="faq-question-text">Can I physically inspect a vehicle before purchasing?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q7" role="region" aria-labelledby="faq-btn-q7">
+              <div class="faq-answer-inner">
+                <p>Yes. You can submit an inspection request through our Vehicle Inspection / Booking page.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="inspection" data-faq-id="q8">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q8" id="faq-btn-q8">
+              <span class="faq-question-text">How do I schedule a vehicle inspection?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q8" role="region" aria-labelledby="faq-btn-q8">
+              <div class="faq-answer-inner">
+                <p>Select your preferred vehicle, provide your contact details, and choose your preferred appointment date and time through our inspection booking form. Our team will review your request and contact you regarding confirmation.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="inspection" data-faq-id="q9">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q9" id="faq-btn-q9">
+              <span class="faq-question-text">Can I request a test drive?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q9" role="region" aria-labelledby="faq-btn-q9">
+              <div class="faq-answer-inner">
+                <p>You can request a test drive as part of your inspection appointment. Test drives are subject to vehicle availability, dealership approval, and applicable requirements.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="inspection" data-faq-id="q10">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q10" id="faq-btn-q10">
+              <span class="faq-question-text">What should I check during a vehicle inspection?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q10" role="region" aria-labelledby="faq-btn-q10">
+              <div class="faq-answer-inner">
+                <p>You may review the vehicle's exterior, interior, features, specifications, and visible condition. You can also ask our team questions about the vehicle.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== PURCHASING & PAYMENTS ===== -->
+          <article class="faq-item" data-category="purchasing" data-faq-id="q11">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q11" id="faq-btn-q11">
+              <span class="faq-question-text">How do I purchase a vehicle?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q11" role="region" aria-labelledby="faq-btn-q11">
+              <div class="faq-answer-inner">
+                <p>Start by selecting a vehicle from our inventory. Contact our team through the enquiry page or arrange an inspection. Our representatives can guide you through the next steps.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="purchasing" data-faq-id="q12">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q12" id="faq-btn-q12">
+              <span class="faq-question-text">Can I negotiate the listed vehicle price?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q12" role="region" aria-labelledby="faq-btn-q12">
+              <div class="faq-answer-inner">
+                <p>For pricing discussions, please contact our sales team directly. Any agreed pricing arrangements must be confirmed by the dealership.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="purchasing" data-faq-id="q13">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q13" id="faq-btn-q13">
+              <span class="faq-question-text">What payment methods are accepted?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q13" role="region" aria-labelledby="faq-btn-q13">
+              <div class="faq-answer-inner">
+                <p>Accepted payment methods and payment instructions should be confirmed directly with our sales team before making any payment.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="purchasing" data-faq-id="q14">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q14" id="faq-btn-q14">
+              <span class="faq-question-text">Do you offer vehicle financing?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q14" role="region" aria-labelledby="faq-btn-q14">
+              <div class="faq-answer-inner">
+                <p>Contact our dealership to confirm whether financing options are currently available and what requirements may apply.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== DOCUMENTATION & DELIVERY ===== -->
+          <article class="faq-item" data-category="documentation" data-faq-id="q15">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q15" id="faq-btn-q15">
+              <span class="faq-question-text">What documents are required when purchasing a vehicle?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q15" role="region" aria-labelledby="faq-btn-q15">
+              <div class="faq-answer-inner">
+                <p>Documentation requirements depend on the vehicle and the nature of the transaction. Our team will explain the applicable requirements during the purchasing process.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="documentation" data-faq-id="q16">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q16" id="faq-btn-q16">
+              <span class="faq-question-text">Can a vehicle be delivered to my location?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q16" role="region" aria-labelledby="faq-btn-q16">
+              <div class="faq-answer-inner">
+                <p>Delivery availability, location coverage, and associated costs should be discussed with our dealership before completing a purchase.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="documentation" data-faq-id="q17">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q17" id="faq-btn-q17">
+              <span class="faq-question-text">How do I verify vehicle documentation?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q17" role="region" aria-labelledby="faq-btn-q17">
+              <div class="faq-answer-inner">
+                <p>You can request information about the available vehicle documentation from our sales team before proceeding with a purchase.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ===== ENQUIRIES & SUPPORT ===== -->
+          <article class="faq-item" data-category="support" data-faq-id="q18">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q18" id="faq-btn-q18">
+              <span class="faq-question-text">How long does it take to receive a response to an enquiry?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q18" role="region" aria-labelledby="faq-btn-q18">
+              <div class="faq-answer-inner">
+                <p>Response times may vary depending on enquiry volume and business hours. Our team will respond as soon as reasonably possible.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="support" data-faq-id="q19">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q19" id="faq-btn-q19">
+              <span class="faq-question-text">Can I enquire about multiple vehicles?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q19" role="region" aria-labelledby="faq-btn-q19">
+              <div class="faq-answer-inner">
+                <p>Yes. You can submit enquiries about multiple vehicles through their respective vehicle detail pages.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item" data-category="support" data-faq-id="q20">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-q20" id="faq-btn-q20">
+              <span class="faq-question-text">What if I cannot find the answer to my question?</span>
+              <span class="faq-indicator" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-answer-q20" role="region" aria-labelledby="faq-btn-q20">
+              <div class="faq-answer-inner">
+                <p>You can contact our team through the Contact page or submit a direct enquiry. We will be happy to assist.</p>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /#faqList -->
+
+        <!-- Empty state -->
+        <div class="faq-empty" id="faqEmpty" hidden>
+          <i class="fas fa-search faq-empty-icon"></i>
+          <h3>WE COULDN'T FIND AN ANSWER.</h3>
+          <p>Try another search term or contact our team for assistance.</p>
+          <a href="contact.html" class="aurex-btn aurex-btn-primary">CONTACT OUR TEAM</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION D — STILL NEED HELP? -->
+    <section class="faq-still-help aurex-section dark-bg">
+      <div class="aurex-container faq-still-help-grid">
+        <div class="faq-still-help-text">
+          <h2 class="section-title light" style="text-align:left;">STILL HAVE QUESTIONS?</h2>
+          <p>Sometimes the best answers come from a conversation. Our team is available to help you find the information you need.</p>
+        </div>
+        <div class="faq-still-help-ctas">
+          <a href="contact.html" class="aurex-btn aurex-btn-primary">CONTACT OUR TEAM</a>
+          <a href="enquire.html" class="aurex-btn aurex-btn-outline">MAKE AN ENQUIRY</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E — INSPECTION BOOKING CTA -->
+    <section class="faq-inspection-cta aurex-section light-bg">
+      <div class="aurex-container faq-inspection-cta-inner">
+        <div>
+          <h2 class="faq-inspection-heading">SEE IT. EXPERIENCE IT. DRIVE IT.</h2>
+          <p>Explore your preferred vehicle in person and take the next step with confidence.</p>
+        </div>
+        <a href="inspection.html" class="aurex-btn aurex-btn-primary aurex-btn-large">BOOK AN INSPECTION</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== EXISTING FOOTER ========== -->
+  <footer class="aurex-footer">
+    <div class="aurex-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">AUREX<span>MOTORS</span></a>
+          <p>THE ART OF DRIVING</p>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="inventory.html">Inventory</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="inspection.html">Inspection</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fas fa-phone"></i> [Phone Placeholder]</p>
+          <p><i class="fas fa-envelope"></i> [Email Placeholder]</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 AUREX MOTORS. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page-specific JS -->
+  <script src="js/faq.js"></script>
+</body>
+</html>

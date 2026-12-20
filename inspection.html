@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUREX MOTORS — Vehicle Inspection & Booking</title>
+
+  <!-- Google Fonts: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/inspection.css">
+</head>
+<body class="aurex-inspection-page">
+
+  <!-- ========== EXISTING NAVBAR (placeholder – same as other pages) ========== -->
+  <header class="aurex-header">
+    <div class="aurex-container">
+      <div class="aurex-logo">
+        <a href="index.html">AUREX<span>MOTORS</span></a>
+      </div>
+      <nav class="aurex-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="inventory.html">Inventory</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="enquire.html">Enquire</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="active"><a href="inspection.html">Inspection</a></li>
+        </ul>
+      </nav>
+      <button class="aurex-menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+
+
+    <!-- SECTION B — WHY BOOK AN INSPECTION? -->
+    <section class="inspection-benefits aurex-section light-bg">
+      <div class="aurex-container">
+        <h2 class="section-title">WHY BOOK AN INSPECTION?</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <i class="fas fa-car-side"></i>
+            <h3>PERSONAL VEHICLE EXPERIENCE</h3>
+            <p>Explore the vehicle's interior, exterior, and features in person.</p>
+          </div>
+          <div class="benefit-card">
+            <i class="fas fa-user-tie"></i>
+            <h3>PROFESSIONAL GUIDANCE</h3>
+            <p>Get assistance from the dealership team and ask questions.</p>
+          </div>
+          <div class="benefit-card">
+            <i class="fas fa-clipboard-check"></i>
+            <h3>CONDITION VERIFICATION</h3>
+            <p>Examine the vehicle's visible condition and important features.</p>
+          </div>
+          <div class="benefit-card">
+            <i class="fas fa-check-double"></i>
+            <h3>CONFIDENT DECISIONS</h3>
+            <p>Make a more informed purchasing decision before proceeding.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- SECTION D — VEHICLE INSPECTION BOOKING FORM -->
+    <section id="booking-form" class="inspection-booking aurex-section light-bg">
+      <div class="aurex-container">
+        <h2 class="section-title">BOOK YOUR INSPECTION</h2>
+
+        <!-- Django-ready form -->
+        <form id="inspectionForm" class="booking-form" method="post" action="#" novalidate>
+          <!-- Placeholder for Django CSRF token -->
+          <!-- {% csrf_token %} -->
+
+          <!-- STEP 1 — SELECT YOUR VEHICLE -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="step-badge">1</span>
+              <h3>SELECT YOUR VEHICLE</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="vehicleSelect">Vehicle <span class="required">*</span></label>
+                <!-- 
+                  DJANGO: vehicle_options will be rendered server-side.
+                  Example: <option value="{{ vehicle.id }}" data-make="{{ vehicle.make }}" data-model="{{ vehicle.model }}" data-year="{{ vehicle.year }}" data-stock="{{ vehicle.stock_number }}">{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</option>
+                  The data attributes are used for summary updates.
+                -->
+                <select id="vehicleSelect" name="vehicle_id" required>
+                  <option value="" disabled selected>— Select a vehicle —</option>
+                  <!-- Sample server-rendered options (replace with Django template tags) -->
+                  <option value="porsche-911" data-make="Porsche" data-model="911 Carrera" data-year="2023" data-stock="AX-911-01">2023 Porsche 911 Carrera</option>
+                  <option value="mercedes-amg" data-make="Mercedes-AMG" data-model="GT" data-year="2022" data-stock="AX-AMG-02">2022 Mercedes-AMG GT</option>
+                  <option value="bmw-m4" data-make="BMW" data-model="M4 Competition" data-year="2023" data-stock="AX-BMW-03">2023 BMW M4 Competition</option>
+                  <option value="audi-rs7" data-make="Audi" data-model="RS7 Sportback" data-year="2021" data-stock="AX-AUD-04">2021 Audi RS7 Sportback</option>
+                </select>
+                <small class="form-hint">Don't see your vehicle? <a href="inventory.html">Browse inventory</a>.</small>
+                <div class="error-message" id="vehicleError"></div>
+              </div>
+              <div class="form-group">
+                <label for="vehicleMake">Make</label>
+                <input type="text" id="vehicleMake" name="vehicle_make" readonly placeholder="Auto-filled">
+              </div>
+              <div class="form-group">
+                <label for="vehicleModel">Model</label>
+                <input type="text" id="vehicleModel" name="vehicle_model" readonly placeholder="Auto-filled">
+              </div>
+              <div class="form-group">
+                <label for="vehicleYear">Year</label>
+                <input type="text" id="vehicleYear" name="vehicle_year" readonly placeholder="Auto-filled">
+              </div>
+              <div class="form-group">
+                <label for="stockNumber">Stock / Reference</label>
+                <input type="text" id="stockNumber" name="stock_number" readonly placeholder="Auto-filled">
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2 — CUSTOMER INFORMATION -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="step-badge">2</span>
+              <h3>CUSTOMER INFORMATION</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" name="full_name" required placeholder="John Doe">
+                <div class="error-message" id="nameError"></div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                <div class="error-message" id="emailError"></div>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="+1 234 567 8900">
+                <div class="error-message" id="phoneError"></div>
+              </div>
+              <div class="form-group full-width">
+                <label>Preferred Contact Method</label>
+                <div class="contact-methods">
+                  <label class="radio-label"><input type="radio" name="contact_method" value="phone" checked> Phone</label>
+                  <label class="radio-label"><input type="radio" name="contact_method" value="email"> Email</label>
+                  <label class="radio-label"><input type="radio" name="contact_method" value="whatsapp"> WhatsApp</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3 — APPOINTMENT DETAILS -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="step-badge">3</span>
+              <h3>APPOINTMENT DETAILS</h3>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inspectionDate">Preferred Date <span class="required">*</span></label>
+                <input type="date" id="inspectionDate" name="inspection_date" required>
+                <div class="error-message" id="dateError"></div>
+              </div>
+              <div class="form-group">
+                <label for="altDate">Alternative Date (optional)</label>
+                <input type="date" id="altDate" name="alternative_date">
+              </div>
+              <div class="form-group">
+                <label for="inspectionTime">Preferred Time <span class="required">*</span></label>
+                <select id="inspectionTime" name="inspection_time" required>
+                  <option value="" disabled selected>— Select a time —</option>
+                  <option value="09:00">09:00 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="13:00">01:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="15:00">03:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                </select>
+                <small class="form-hint">Times are indicative; final availability confirmed by our team.</small>
+                <div class="error-message" id="timeError"></div>
+              </div>
+              <div class="form-group full-width">
+                <label for="inspectionType">Inspection Type <span class="required">*</span></label>
+                <select id="inspectionType" name="inspection_type" required>
+                  <option value="" disabled selected>— Select type —</option>
+                  <option value="standard">Standard Vehicle Viewing</option>
+                  <option value="detailed">Detailed Vehicle Inspection</option>
+                  <option value="test-drive">Test Drive Appointment (subject to approval)</option>
+                </select>
+                <div class="error-message" id="typeError"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4 — ADDITIONAL INFORMATION -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <span class="step-badge">4</span>
+              <h3>ADDITIONAL INFORMATION</h3>
+            </div>
+            <div class="form-group full-width">
+              <label for="message">Special Requests / Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Any specific requests or questions..."></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="confirmCheck" name="understand_confirmation" required>
+              <label for="confirmCheck">I understand this is a request and the appointment is subject to confirmation by AUREX MOTORS. <span class="required">*</span></label>
+            </div>
+            <div class="error-message" id="checkError"></div>
+            <div class="form-check">
+              <input type="checkbox" id="privacyCheck" name="privacy_consent" required>
+              <label for="privacyCheck">I agree to the <a href="privacy.html">Privacy Policy</a>. <span class="required">*</span></label>
+            </div>
+            <div class="error-message" id="privacyError"></div>
+          </div>
+
+          <!-- STEP 5 — BOOKING SUMMARY -->
+          <div class="form-section summary-section">
+            <div class="form-section-header">
+              <span class="step-badge">5</span>
+              <h3>BOOKING SUMMARY</h3>
+            </div>
+            <div class="booking-summary" id="bookingSummary">
+              <div class="summary-row"><span>Vehicle:</span> <strong id="summaryVehicle">—</strong></div>
+              <div class="summary-row"><span>Customer:</span> <strong id="summaryCustomer">—</strong></div>
+              <div class="summary-row"><span>Inspection Type:</span> <strong id="summaryType">—</strong></div>
+              <div class="summary-row"><span>Preferred Date:</span> <strong id="summaryDate">—</strong></div>
+              <div class="summary-row"><span>Preferred Time:</span> <strong id="summaryTime">—</strong></div>
+              <div class="summary-row"><span>Contact:</span> <strong id="summaryContact">—</strong></div>
+            </div>
+            <p class="summary-note">Review your details before submitting. This is a request — our team will contact you to confirm.</p>
+          </div>
+
+          <!-- SUBMIT -->
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="aurex-btn aurex-btn-primary aurex-btn-large">SUBMIT INSPECTION REQUEST</button>
+          </div>
+        </form>
+
+        <!-- Demonstration toast -->
+        <div id="toast" class="aurex-toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    
+  </main>
+
+
+
+  <!-- Page-specific JS -->
+  <script src="js/inspection.js"></script>
+</body>
+</html>

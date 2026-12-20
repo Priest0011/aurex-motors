@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — AUREX MOTORS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-base.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-responsive.css">
+</head>
+<body class="aurex-admin" data-page="overview">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand">
+      <a href="dashboard.html" class="sidebar-logo">AUREX<span>MOTORS</span></a>
+      <span class="sidebar-sublabel">ADMINISTRATION</span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Main Menu</span>
+        <a href="dashboard.html" class="sidebar-link" data-nav="overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+        <a href="vehicles.html" class="sidebar-link" data-nav="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+        <a href="enquiries.html" class="sidebar-link" data-nav="enquiries"><i class="fas fa-envelope"></i><span>Enquiries</span><span class="sidebar-badge">12</span></a>
+        <a href="bookings.html" class="sidebar-link" data-nav="bookings"><i class="fas fa-calendar-check"></i><span>Inspection Bookings</span><span class="sidebar-badge">7</span></a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers"><i class="fas fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials"><i class="fas fa-quote-left"></i><span>Testimonials</span></a>
+        <a href="faqs.html" class="sidebar-link" data-nav="faqs"><i class="fas fa-question-circle"></i><span>FAQ Management</span></a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content"><i class="fas fa-edit"></i><span>Website Content</span></a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media"><i class="fas fa-photo-video"></i><span>Media Library</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff"><i class="fas fa-user-shield"></i><span>Staff &amp; Permissions</span></a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications"><i class="fas fa-bell"></i><span>Notifications</span><span class="sidebar-badge">5</span></a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div class="sidebar-profile-info">
+          <strong>Administrator</strong>
+          <span>Super Administrator</span>
+        </div>
+      </div>
+      <a href="#" class="sidebar-logout" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- Shell -->
+  <div class="admin-shell">
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Overview</h1>
+        <nav class="header-breadcrumb" aria-label="Breadcrumb">
+          <span>Administration</span><span aria-hidden="true">/</span><span aria-current="page">Overview</span>
+        </nav>
+      </div>
+      <div class="header-search">
+        <i class="fas fa-search"></i>
+        <input type="search" placeholder="Search dashboard..." aria-label="Search dashboard">
+      </div>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i><span class="notif-dot"></span>
+        </a>
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar">AD</span>
+            <span class="profile-trigger-name">Administrator</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key"></i> Change Password</a>
+            <hr>
+            <a href="#" role="menuitem" class="danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="welcome-head">
+        <div>
+          <h2>Good morning, Administrator</h2>
+          <p>Here's what's happening with AUREX MOTORS today.</p>
+        </div>
+        <div class="welcome-date">
+          <i class="fas fa-calendar-alt"></i>
+          <span id="currentDate"></span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-icon"><i class="fas fa-car"></i></span><span class="stat-trend"><i class="fas fa-arrow-up"></i> 4.2%</span></div>
+          <span class="stat-label">Total Vehicles</span><span class="stat-value">142</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-icon"><i class="fas fa-check-circle"></i></span><span class="stat-trend"><i class="fas fa-arrow-up"></i> 2.1%</span></div>
+          <span class="stat-label">Available Vehicles</span><span class="stat-value">98</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-icon"><i class="fas fa-tag"></i></span><span class="stat-trend down"><i class="fas fa-arrow-down"></i> 1.4%</span></div>
+          <span class="stat-label">Sold Vehicles</span><span class="stat-value">44</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-icon"><i class="fas fa-envelope-open-text"></i></span><span class="stat-trend"><i class="fas fa-arrow-up"></i> 8.7%</span></div>
+          <span class="stat-label">Pending Enquiries</span><span class="stat-value">12</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-icon"><i class="fas fa-calendar-check"></i></span><span class="stat-trend"><i class="fas fa-arrow-up"></i> 5.3%</span></div>
+          <span class="stat-label">Inspection Bookings</span><span class="stat-value">27</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span class="stat-icon"><i class="fas fa-users"></i></span><span class="stat-trend"><i class="fas fa-arrow-up"></i> 6.0%</span></div>
+          <span class="stat-label">Total Customers</span><span class="stat-value">318</span>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Vehicle Inventory Overview</h3><span class="card-sub">Distribution by current status</span></div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap"><canvas id="inventoryChart" role="img" aria-label="Vehicle inventory distribution"></canvas></div>
+            <div class="chart-legend">
+              <span><i style="background:#b8a88a"></i> Available (98)</span>
+              <span><i style="background:#3a6ea5"></i> Reserved (10)</span>
+              <span><i style="background:#2e7d5b"></i> Sold (44)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Enquiry Analytics</h3><span class="card-sub">Enquiries received over time</span></div>
+            <div class="period-tabs" id="periodTabs" role="tablist" aria-label="Chart period">
+              <button type="button" role="tab" data-period="7d" class="active">7d</button>
+              <button type="button" role="tab" data-period="30d">30d</button>
+              <button type="button" role="tab" data-period="90d">90d</button>
+              <button type="button" role="tab" data-period="year">Year</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap"><canvas id="enquiryChart" role="img" aria-label="Enquiries over time"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Enquiries -->
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-head">
+          <div><h3>Recent Enquiries</h3><span class="card-sub">Latest customer enquiries</span></div>
+          <a href="enquiries.html" class="btn btn-ghost btn-sm">View All</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Recent enquiries">
+            <thead><tr><th>Customer</th><th>Vehicle</th><th>Contact</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-strong">Daniel Okafor</td><td>Porsche 911 Carrera</td><td class="cell-muted">daniel.o@example.com</td><td class="cell-muted">2025-03-12</td><td><span class="status-pill status-new">New</span></td><td><div class="row-actions"><a href="enquiry-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a></div></td></tr>
+              <tr><td class="cell-strong">Aisha Bello</td><td>Mercedes-AMG GT</td><td class="cell-muted">aisha.b@example.com</td><td class="cell-muted">2025-03-11</td><td><span class="status-pill status-progress">In Progress</span></td><td><div class="row-actions"><a href="enquiry-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a></div></td></tr>
+              <tr><td class="cell-strong">Chinedu Eze</td><td>BMW M4 Competition</td><td class="cell-muted">c.eze@example.com</td><td class="cell-muted">2025-03-10</td><td><span class="status-pill status-resolved">Resolved</span></td><td><div class="row-actions"><a href="enquiry-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Vehicles -->
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-head">
+          <div><h3>Recently Added Vehicles</h3><span class="card-sub">Latest inventory additions</span></div>
+          <a href="vehicle-add.html" class="btn btn-accent btn-sm"><i class="fas fa-plus"></i> Add New Vehicle</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Recently added vehicles">
+            <thead><tr><th>Vehicle</th><th>Year</th><th>Price</th><th>Listed</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=200&q=60" alt=""><span class="cell-strong">Porsche 911 Carrera</span></div></td>
+                <td>2023</td><td class="cell-strong">$128,500</td><td class="cell-muted">2025-03-08</td><td><span class="status-pill status-available">Available</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=200&q=60" alt=""><span class="cell-strong">Mercedes-AMG GT</span></div></td>
+                <td>2022</td><td class="cell-strong">$142,000</td><td class="cell-muted">2025-03-05</td><td><span class="status-pill status-reserved">Reserved</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a></div></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><img class="vehicle-thumb" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=200&q=60" alt=""><span class="cell-strong">BMW M4 Competition</span></div></td>
+                <td>2023</td><td class="cell-strong">$98,900</td><td class="cell-muted">2025-03-01</td><td><span class="status-pill status-available">Available</span></td>
+                <td><div class="row-actions"><a href="vehicle-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a><a href="vehicle-edit.html" class="icon-btn" aria-label="Edit"><i class="fas fa-pen"></i></a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Bookings -->
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-head">
+          <div><h3>Upcoming Inspection Bookings</h3><span class="card-sub">Scheduled appointments</span></div>
+          <a href="bookings.html" class="btn btn-ghost btn-sm">View All</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Upcoming bookings">
+            <thead><tr><th>Customer</th><th>Vehicle</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="cell-strong">Tunde Bakare</td><td>Porsche 911 Carrera</td><td class="cell-muted">2025-03-15</td><td class="cell-muted">10:00 AM</td><td><span class="status-pill status-approved">Approved</span></td><td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a></div></td></tr>
+              <tr><td class="cell-strong">Ngozi Umeh</td><td>Audi RS7 Sportback</td><td class="cell-muted">2025-03-16</td><td class="cell-muted">02:00 PM</td><td><span class="status-pill status-pending">Pending</span></td><td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a></div></td></tr>
+              <tr><td class="cell-strong">Emeka Obi</td><td>BMW M4 Competition</td><td class="cell-muted">2025-03-17</td><td class="cell-muted">11:00 AM</td><td><span class="status-pill status-pending">Pending</span></td><td><div class="row-actions"><a href="booking-details.html" class="icon-btn" aria-label="View"><i class="fas fa-eye"></i></a></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card">
+        <div class="card-head"><div><h3>Quick Actions</h3><span class="card-sub">Shortcuts to common tasks</span></div></div>
+        <div class="card-body">
+          <div class="quick-actions">
+            <a href="vehicle-add.html" class="quick-action"><i class="fas fa-plus"></i><strong>Add New Vehicle</strong><span>Create a new inventory listing</span></a>
+            <a href="enquiries.html" class="quick-action"><i class="fas fa-envelope"></i><strong>View Enquiries</strong><span>Review pending customer enquiries</span></a>
+            <a href="bookings.html" class="quick-action"><i class="fas fa-calendar-check"></i><strong>Manage Bookings</strong><span>Approve or reschedule inspections</span></a>
+            <a href="testimonials.html" class="quick-action"><i class="fas fa-quote-left"></i><strong>Add Testimonial</strong><span>Publish a new customer review</span></a>
+            <a href="faqs.html" class="quick-action"><i class="fas fa-question-circle"></i><strong>Manage FAQ</strong><span>Update frequently asked questions</span></a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="admin-footer">
+      <p>&copy; 2025 AUREX MOTORS Administration. Frontend demonstration only — no data is saved.</p>
+    </footer>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h3 id="confirmModalTitle">Confirm action</h3>
+      <p id="confirmModalMessage">Are you sure you want to continue?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/dashboard/assets/js/dashboard-base.js"></script>
+  <script src="/dashboard/assets/js/dashboard-overview.js"></script>
+</body>
+</html>

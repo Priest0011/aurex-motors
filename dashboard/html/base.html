@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AUREX MOTORS — Administration{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="aurex-admin" data-page="{% block page_id %}overview{% endblock %}">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand">
+      <a href="overview.html" class="sidebar-logo">AUREX<span>MOTORS</span></a>
+      <span class="sidebar-sublabel">ADMINISTRATION</span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Main Menu</span>
+        <a href="overview.html" class="sidebar-link" data-nav="overview">
+          <i class="fas fa-chart-line" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Overview</span>
+        </a>
+        <a href="vehicles/vehicles.html" class="sidebar-link" data-nav="vehicles">
+          <i class="fas fa-car" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Vehicles</span>
+        </a>
+        <a href="enquiries/enquiries.html" class="sidebar-link" data-nav="enquiries">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Enquiries</span>
+          <span class="sidebar-badge">12</span>
+        </a>
+        <a href="bookings/bookings.html" class="sidebar-link" data-nav="bookings">
+          <i class="fas fa-calendar-check" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Inspection Bookings</span>
+          <span class="sidebar-badge">7</span>
+        </a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Customers</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials">
+          <i class="fas fa-quote-left" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Testimonials</span>
+        </a>
+        <a href="faq-management.html" class="sidebar-link" data-nav="faq">
+          <i class="fas fa-question-circle" aria-hidden="true"></i>
+          <span class="sidebar-link-text">FAQ Management</span>
+        </a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content">
+          <i class="fas fa-edit" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Website Content</span>
+        </a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media">
+          <i class="fas fa-photo-video" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Media Library</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff">
+          <i class="fas fa-user-shield" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Staff &amp; Permissions</span>
+        </a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Notifications</span>
+          <span class="sidebar-badge">5</span>
+        </a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings">
+          <i class="fas fa-cog" aria-hidden="true"></i>
+          <span class="sidebar-link-text">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-profile">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div class="sidebar-profile-info">
+          <strong>Administrator</strong>
+          <span>Super Administrator</span>
+        </div>
+      </div>
+      <a href="login.html" class="sidebar-logout">
+        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+        <span class="sidebar-link-text">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="admin-shell">
+
+    <!-- ============ TOP HEADER ============ -->
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminSidebar">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="header-title-wrap">
+        <h1 class="header-title">{% block page_title %}Overview{% endblock %}</h1>
+        <nav class="header-breadcrumb" aria-label="Breadcrumb">
+          {% block breadcrumb %}
+          <span>Administration</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Overview</span>
+          {% endblock %}
+        </nav>
+      </div>
+
+      <div class="header-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input type="search" id="globalSearch" placeholder="Search dashboard..." aria-label="Search dashboard">
+      </div>
+
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </a>
+
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar">AD</span>
+            <span class="profile-trigger-name">Administrator</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user" aria-hidden="true"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h" aria-hidden="true"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key" aria-hidden="true"></i> Change Password</a>
+            <hr>
+            <a href="login.html" role="menuitem" class="danger"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="admin-main" id="mainContent">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="admin-footer">
+      <p>&copy; 2025 AUREX MOTORS Administration. <span>Django backend integration pending.</span></p>
+    </footer>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <!-- ================= CONFIRM MODAL ================= -->
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h3 id="confirmModalTitle">Confirm action</h3>
+      <p id="confirmModalMessage">Are you sure you want to continue?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

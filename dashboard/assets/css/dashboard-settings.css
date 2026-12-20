@@ -1,0 +1,283 @@
+/* =========================================================
+   AUREX MOTORS — SETTINGS PAGE ADDITIONS
+   Scoped additions only. Base dashboard styles remain unchanged.
+   ========================================================= */
+
+/* ---------- Settings layout ---------- */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* ---------- Settings nav ---------- */
+.settings-nav {
+  padding: 8px;
+  position: sticky;
+  top: calc(var(--a-header-h) + 16px);
+}
+.settings-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.settings-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: var(--a-radius);
+  color: var(--a-text-soft);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--t), color var(--t);
+  position: relative;
+}
+.settings-nav-btn i {
+  width: 16px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--a-text-muted);
+  transition: color var(--t);
+}
+.settings-nav-btn:hover {
+  background: var(--a-surface-2);
+  color: var(--a-text);
+}
+.settings-nav-btn:hover i { color: var(--a-accent); }
+.settings-nav-btn.active {
+  background: var(--a-charcoal);
+  color: #fff;
+  font-weight: 600;
+}
+.settings-nav-btn.active i { color: var(--a-accent); }
+.settings-nav-btn:focus-visible {
+  outline: 2px solid var(--a-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Settings panels ---------- */
+.settings-panels { min-width: 0; }
+.settings-panel { display: none; }
+.settings-panel.active { display: block; animation: settingsFade .22s ease both; }
+@keyframes settingsFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Avatar block ---------- */
+.settings-avatar-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.settings-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--a-accent);
+  color: #1a1d23;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid var(--a-surface);
+  box-shadow: var(--a-shadow-sm);
+}
+.settings-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.settings-avatar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.settings-avatar-actions .form-hint {
+  flex-basis: 100%;
+  margin-top: 2px;
+}
+
+/* ---------- Logo block ---------- */
+.settings-logo-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.settings-logo-preview {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 14px 22px;
+  border: 1px solid var(--a-border-light);
+  border-radius: var(--a-radius);
+  background: var(--a-charcoal);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.settings-logo-preview span:last-child {
+  color: var(--a-accent);
+  font-weight: 300;
+}
+.settings-logo-preview img {
+  max-height: 40px;
+  display: block;
+}
+
+/* ---------- Password strength ---------- */
+.password-strength {
+  margin-top: 8px;
+}
+.password-strength-bar {
+  height: 5px;
+  background: var(--a-border-light);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.password-strength-bar > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--a-danger);
+  border-radius: 3px;
+  transition: width var(--t), background var(--t);
+}
+.password-strength-bar > span.weak   { background: var(--a-danger); }
+.password-strength-bar > span.fair   { background: var(--a-warn); }
+.password-strength-bar > span.good   { background: #3a6ea5; }
+.password-strength-bar > span.strong { background: var(--a-success); }
+.password-strength-label {
+  font-size: 0.72rem;
+  color: var(--a-text-muted);
+}
+
+/* ---------- Session info grid ---------- */
+.settings-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.settings-info-item {
+  background: var(--a-surface-2);
+  border: 1px solid var(--a-border-light);
+  border-radius: var(--a-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.settings-info-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--a-text-muted);
+}
+.settings-info-value {
+  font-size: 0.86rem;
+  color: var(--a-text);
+  font-weight: 500;
+  word-break: break-word;
+}
+.settings-info-note {
+  font-size: 0.8rem;
+  color: var(--a-text-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.55;
+  margin: 0;
+}
+.settings-info-note i {
+  color: var(--a-accent);
+  font-size: 0.82rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.settings-inline-link {
+  color: var(--a-accent-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.settings-inline-link:hover { color: var(--a-black); }
+
+/* ---------- Social labels ---------- */
+.form-field label i[class*="fa-"] {
+  margin-right: 6px;
+  color: var(--a-accent);
+  font-size: 0.8rem;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+  .settings-nav {
+    position: static;
+    padding: 8px;
+  }
+  .settings-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .settings-nav-btn {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .settings-layout { gap: 12px; }
+  .settings-nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .settings-nav ul::-webkit-scrollbar { display: none; }
+  .settings-nav-btn { white-space: nowrap; }
+
+  .settings-avatar-block { gap: 14px; }
+  .settings-avatar { width: 68px; height: 68px; font-size: 1.25rem; }
+  .settings-logo-preview { font-size: 1.15rem; padding: 10px 16px; }
+
+  .settings-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .settings-panel .form-section { padding: 16px 14px; }
+}
+
+@media (max-width: 420px) {
+  .settings-avatar-actions { gap: 6px; }
+  .settings-avatar-actions .btn { padding: 7px 11px; font-size: 0.76rem; }
+  .settings-info-item { padding: 10px 12px; }
+  .settings-info-value { font-size: 0.8rem; }
+}

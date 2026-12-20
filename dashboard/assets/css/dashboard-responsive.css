@@ -1,0 +1,104 @@
+/* =========================================================
+   AUREX MOTORS — DASHBOARD RESPONSIVE
+   ========================================================= */
+
+/* ---------- LAPTOP ---------- */
+@media (max-width: 1200px) {
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .header-search { max-width: 240px; }
+}
+
+/* ---------- TABLET ---------- */
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    width: var(--a-sidebar-w);
+    box-shadow: var(--a-shadow-lg);
+  }
+  body.sidebar-open .admin-sidebar { transform: translateX(0); }
+  .admin-shell { margin-left: 0; }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,12,16,.5);
+    z-index: 55;
+    animation: fadeIn .2s ease both;
+  }
+  .sidebar-backdrop[hidden] { display: none; }
+
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .header-search { display: none; }
+  .profile-trigger-name { display: none; }
+  .profile-trigger { padding: 4px; }
+  .profile-trigger i { display: none; }
+  .form-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 640px) {
+  :root { --a-header-h: 58px; }
+
+  .admin-main { padding: 16px; }
+  .admin-header { padding: 0 12px; gap: 8px; }
+  .header-title { font-size: 0.9rem; }
+  .header-breadcrumb { display: none; }
+
+  .page-head { flex-direction: column; align-items: stretch; }
+  .page-head-actions { justify-content: flex-start; }
+  .page-head-text h2 { font-size: 1.4rem; }
+
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-card { padding: 14px; gap: 8px; }
+  .stat-value { font-size: 1.35rem; }
+  .stat-label { font-size: 0.62rem; letter-spacing: 0.8px; }
+  .stat-icon { width: 32px; height: 32px; font-size: 0.8rem; }
+
+  .form-grid,
+  .form-grid.cols-3 { grid-template-columns: 1fr; }
+  .card-head { padding: 12px 14px; }
+  .card-body { padding: 14px; }
+  .form-section { padding: 16px 14px; }
+  .toolbar { padding: 12px 14px; }
+  .pagination { padding: 12px 14px; }
+  .form-actions-bar { padding: 14px; }
+
+  /* Tables become scrollable; tight padding */
+  .data-table { min-width: 560px; }
+  .data-table th, .data-table td { padding: 9px 11px; }
+  .row-actions .icon-btn { width: 28px; height: 28px; font-size: 0.76rem; }
+
+  .admin-toast { bottom: 14px; right: 14px; left: 14px; max-width: none; }
+  .admin-modal { padding: 12px; }
+  .admin-modal-dialog { padding: 18px; }
+
+  .media-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding: 14px; }
+
+  .tabs { padding: 0 14px; }
+  .tab { padding: 10px 11px; font-size: 0.78rem; }
+}
+
+@media (max-width: 420px) {
+  .admin-main { padding: 12px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-value { font-size: 1.25rem; }
+  .btn { padding: 8px 12px; font-size: 0.78rem; }
+  .page-head-text h2 { font-size: 1.25rem; }
+  .card-head h3 { font-size: 0.86rem; }
+  .media-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+@media (max-width: 340px) {
+  .stat-value { font-size: 1.1rem; }
+  .header-title { font-size: 0.82rem; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}

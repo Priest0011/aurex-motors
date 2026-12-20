@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquiry Details — AUREX MOTORS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-base.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-responsive.css">
+</head>
+<body class="aurex-admin" data-page="enquiries">
+
+  <!-- Sidebar + header identical -->
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand">
+      <a href="dashboard.html" class="sidebar-logo">AUREX<span>MOTORS</span></a>
+      <span class="sidebar-sublabel">ADMINISTRATION</span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Main Menu</span>
+        <a href="dashboard.html" class="sidebar-link" data-nav="overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+        <a href="vehicles.html" class="sidebar-link" data-nav="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+        <a href="enquiries.html" class="sidebar-link" data-nav="enquiries"><i class="fas fa-envelope"></i><span>Enquiries</span><span class="sidebar-badge">12</span></a>
+        <a href="bookings.html" class="sidebar-link" data-nav="bookings"><i class="fas fa-calendar-check"></i><span>Inspection Bookings</span><span class="sidebar-badge">7</span></a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers"><i class="fas fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials"><i class="fas fa-quote-left"></i><span>Testimonials</span></a>
+        <a href="faqs.html" class="sidebar-link" data-nav="faqs"><i class="fas fa-question-circle"></i><span>FAQ Management</span></a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content"><i class="fas fa-edit"></i><span>Website Content</span></a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media"><i class="fas fa-photo-video"></i><span>Media Library</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff"><i class="fas fa-user-shield"></i><span>Staff &amp; Permissions</span></a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications"><i class="fas fa-bell"></i><span>Notifications</span><span class="sidebar-badge">5</span></a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile"><div class="avatar">AD</div><div class="sidebar-profile-info"><strong>Administrator</strong><span>Super Administrator</span></div></div>
+      <a href="#" class="sidebar-logout" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+   <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Enquiry Details</h1>
+        <nav class="header-breadcrumb"><span>Administration</span><span>/</span><span>Enquiries</span><span>/</span><span aria-current="page">Details</span></nav>
+      </div>
+      <div class="header-search"><i class="fas fa-search"></i><input type="search" placeholder="Search dashboard..." aria-label="Search dashboard"></div>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications"><i class="fas fa-bell"></i><span class="notif-dot"></span></a>
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false"><span class="avatar">AD</span><span class="profile-trigger-name">Administrator</span><i class="fas fa-chevron-down"></i></button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key"></i> Change Password</a>
+            <hr>
+            <a href="#" role="menuitem" class="danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h2>Enquiry #ENQ-2025-0142</h2>
+          <p>Submitted on 12 March 2025 at 09:42 AM</p>
+        </div>
+        <div class="page-head-actions">
+          <a href="enquiries.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> Back to Enquiries</a>
+        </div>
+      </div>
+
+      <div class="analytics-grid" style="grid-template-columns:1fr 1.2fr;">
+        <!-- Customer + vehicle -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="card-head"><h3>Customer Information</h3></div>
+            <div class="card-body">
+              <p style="margin:0 0 8px;"><strong>Daniel Okafor</strong></p>
+              <p style="margin:0 0 4px;" class="cell-muted"><i class="fas fa-envelope"></i> daniel.o@example.com</p>
+              <p style="margin:0 0 4px;" class="cell-muted"><i class="fas fa-phone"></i> +234 801 234 5678</p>
+              <p style="margin:0;" class="cell-muted"><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Vehicle of Interest</h3></div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img class="vehicle-thumb" style="width:80px;height:56px;" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=200&q=60" alt="">
+                <div>
+                  <strong>Porsche 911 Carrera</strong>
+                  <div class="cell-muted">2023 · $128,500</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message + status -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="card-head"><h3>Customer Message</h3></div>
+            <div class="card-body">
+              <p style="margin:0 0 12px; font-weight:300; color:#444;">"Hello, I'm interested in the 2023 Porsche 911 Carrera. Could you provide more details about its service history and whether a test drive is possible this week?"</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Update Status</h3></div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="statusSelect">Enquiry Status</label>
+                  <select id="statusSelect">
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="progress" selected>In Progress</option>
+                    <option value="resolved">Resolved</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="assigned">Assigned To</label>
+                  <select id="assigned">
+                    <option>Unassigned</option>
+                    <option>Sales Representative</option>
+                    <option>Sales Manager</option>
+                  </select>
+                </div>
+                <div class="form-field full">
+                  <label for="internalNote">Internal Note</label>
+                  <textarea id="internalNote" rows="3" placeholder="Add an internal note..."></textarea>
+                </div>
+                <div class="form-field full">
+                  <label for="reply">Reply to Customer</label>
+                  <textarea id="reply" rows="4" placeholder="Type a reply..."></textarea>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+                <button type="button" class="btn btn-ghost" id="saveNoteBtn">Save Note</button>
+                <button type="button" class="btn btn-accent" id="sendReplyBtn"><i class="fas fa-paper-plane"></i> Send Reply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="admin-footer"><p>&copy; 2025 AUREX MOTORS Administration. Frontend demonstration only.</p></footer>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true">
+      <h3>Confirm action</h3><p id="confirmModalMessage">Are you sure?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/dashboard/assets/js/dashboard-base.js"></script>
+  <script>
+    document.getElementById('saveNoteBtn').addEventListener('click', () => window.showToast('Note saved (demo only).'));
+    document.getElementById('sendReplyBtn').addEventListener('click', () => window.showToast('Reply sent (demo only — no email was actually sent).'));
+    document.getElementById('statusSelect').addEventListener('change', (e) => {
+      window.showToast('Status set to "' + e.target.options[e.target.selectedIndex].text + '" (demo only).');
+    });
+    document.querySelectorAll('[data-action="logout"]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.confirmAction('Log out of the administration dashboard?', () => window.showToast('Logged out (demo only).'));
+      });
+    });
+  </script>
+</body>
+</html>

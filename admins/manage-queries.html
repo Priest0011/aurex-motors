@@ -1,0 +1,198 @@
+<!-- manage-queries.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Queries - Admin Panel</title>
+    <link rel="stylesheet" href="/assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-car-side"></i>
+            <span>CarRental Pro</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="manage-brands.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Brands</span>
+            </a>
+            <a href="manage-vehicles.html" class="nav-item">
+                <i class="fas fa-car"></i>
+                <span>Vehicles</span>
+            </a>
+            <a href="manage-bookings.html" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="manage-testimonials.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Testimonials</span>
+            </a>
+            <a href="manage-queries.html" class="nav-item active">
+                <i class="fas fa-question-circle"></i>
+                <span>Queries</span>
+            </a>
+            <a href="manage-users.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="manage-subscribers.html" class="nav-item">
+                <i class="fas fa-envelope"></i>
+                <span>Subscribers</span>
+            </a>
+            <div class="nav-section">Settings</div>
+            <a href="admin-change-password.html" class="nav-item">
+                <i class="fas fa-lock"></i>
+                <span>Change Password</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openLogoutModal(); return false;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="admin-wrapper">
+        <header class="admin-header">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="header-right">
+                <div class="header-user">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=1e3a8a&color=fff" alt="Admin">
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <h1 class="page-title">Manage Queries</h1>
+                <nav class="breadcrumb">
+                    <a href="admin-dashboard.html">Home</a>
+                    <span>/</span>
+                    <span>Queries</span>
+                </nav>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Contact Queries</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Contact Info</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Robert Chen</strong></td>
+                                <td>
+                                    robert@email.com<br>
+                                    <small>+1 234 567 890</small>
+                                </td>
+                                <td style="max-width: 250px;">I am interested in long term rental options for corporate use. Could you provide a quote for 3 months?</td>
+                                <td>2024-01-15</td>
+                                <td><span class="badge badge-warning">New</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-primary btn-sm" onclick="alert('Reply functionality')">
+                                            <i class="fas fa-reply"></i> Reply
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this query?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>Emma Watson</strong></td>
+                                <td>
+                                    emma@email.com<br>
+                                    <small>+1 987 654 321</small>
+                                </td>
+                                <td style="max-width: 250px;">Need information about insurance coverage for the rental vehicles. What is included?</td>
+                                <td>2024-01-14</td>
+                                <td><span class="badge badge-info">Replied</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-secondary btn-sm">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this query?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>David Miller</strong></td>
+                                <td>
+                                    david@email.com<br>
+                                    <small>+1 555 123 456</small>
+                                </td>
+                                <td style="max-width: 250px;">Question about vehicle availability for next week. Looking for a SUV for 5 days.</td>
+                                <td>2024-01-13</td>
+                                <td><span class="badge badge-success">Resolved</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-secondary btn-sm">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this query?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Logout</h3>
+                <button class="modal-close" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout from the admin panel?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()">Cancel</button>
+                <form method="POST" action="/admin/logout/" style="display: inline;">
+                    <!-- {% csrf_token %} -->
+                    <button type="submit" class="btn btn-danger">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

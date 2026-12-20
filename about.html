@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About — AUREX MOTORS</title>
+  <meta name="description" content="AUREX MOTORS — an appreciation for exceptional automobiles and a commitment to an exceptional experience." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/video-hero.css" />
+  <link rel="stylesheet" href="css/inventory.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body class="about-page">
+
+  <!-- ===== NAV ===== -->
+  <header class="vh-nav" id="vhNav">
+    <a href="index.html#home" class="vh-brand" aria-label="AUREX MOTORS home">
+      <span class="vh-brand__name">AUREX</span>
+      <span class="vh-brand__sub">THE ART OF DRIVING</span>
+    </a>
+    <nav class="vh-nav__links" id="vhNavLinks" aria-label="Primary">
+      <a class="vh-nav__link" href="index.html#home" data-nav="home">HOME</a>
+      <a class="vh-nav__link" href="inventory.html" data-nav="inventory">INVENTORY</a>
+      <a class="vh-nav__link is-active" href="about.html" data-nav="about">ABOUT</a>
+      <a class="vh-nav__link" href="contact.html" data-nav="contact">CONTACT</a>
+    </nav>
+    <div class="vh-nav__right">
+      <button class="vh-enquire" type="button" id="vhEnquireBtn" aria-haspopup="dialog" aria-controls="vhEnquiry">
+        <span>Enquire Now</span>
+      </button>
+      <button class="vh-nav__toggle" id="vhNavToggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="vhNavLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="about-main">
+
+    <!-- ============ 1. CINEMATIC HERO ============ -->
+    <section class="about-hero" aria-label="AUREX MOTORS introduction">
+      <div class="about-hero__media" aria-hidden="true">
+        <img src="assets/images/scenes/pexels-svjae-3849554.jpg"
+             alt="" width="2000" height="1250" decoding="async" fetchpriority="high" />
+        <span class="about-hero__overlay"></span>
+        <span class="about-hero__vignette"></span>
+      </div>
+
+      <div class="about-hero__inner">
+        <p class="about-hero__eyebrow">AUREX MOTORS</p>
+        <h1 class="about-hero__title">Beyond<br />the drive.</h1>
+        <p class="about-hero__lede">
+          An appreciation for exceptional automobiles. A commitment
+          to an exceptional experience.
+        </p>
+      </div>
+
+      <a class="about-hero__scroll" href="#story" aria-label="Scroll to our story">
+        <span class="about-hero__scroll-label">SCROLL</span>
+        <span class="about-hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ 2. OUR STORY ============ -->
+    <section class="about-story" id="story" aria-labelledby="about-story-title">
+      <div class="about-story__inner">
+        <figure class="about-story__media" data-reveal>
+          <img src="assets/images/scenes/interior-detail.jpg"
+               alt="A luxury automobile photographed in soft, directional light"
+               width="1400" height="1000" loading="lazy" decoding="async" />
+          <figcaption class="about-story__caption">The art of the automobile, considered.</figcaption>
+        </figure>
+
+        <div class="about-story__copy" data-reveal>
+          <p class="about-eyebrow">OUR STORY</p>
+          <h2 class="about-h2" id="about-story-title">A passion<br />that moves us.</h2>
+          <p>
+            AUREX MOTORS is built around a simple idea: that exceptional
+            automobiles deserve an exceptional setting in which to be
+            discovered. Every vehicle in our collection is chosen for the
+            quality of its design, the care in its ownership, and the
+            character it brings to the road.
+          </p>
+          <p>
+            We present each car with the information that matters, in an
+            environment that respects it. That means honest details, careful
+            photography, and a direct line to the people who know the
+            vehicle best — without the noise that so often surrounds the
+            process.
+          </p>
+          <p>
+            The result is a buying experience that feels considered from
+            the first glance to the final handover.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. OUR PHILOSOPHY ============ -->
+    <section class="about-philosophy" aria-labelledby="about-philosophy-title">
+      <div class="about-philosophy__inner">
+        <header class="about-philosophy__head" data-reveal>
+          <p class="about-eyebrow">OUR PHILOSOPHY</p>
+          <h2 class="about-h2" id="about-philosophy-title">Three principles,<br />held without compromise.</h2>
+        </header>
+
+        <ol class="about-principles" role="list">
+          <li class="about-principle" data-reveal>
+            <span class="about-principle__num" aria-hidden="true">01</span>
+            <h3 class="about-principle__title">Excellence</h3>
+            <p class="about-principle__text">
+              We value quality, craftsmanship and exceptional automotive
+              standards — in the vehicles we choose to present, and in the
+              care with which we present them.
+            </p>
+          </li>
+
+          <li class="about-principle" data-reveal>
+            <span class="about-principle__num" aria-hidden="true">02</span>
+            <h3 class="about-principle__title">Trust</h3>
+            <p class="about-principle__text">
+              Transparency and confidence are central to every interaction.
+              Accurate information and clear communication come before
+              everything else.
+            </p>
+          </li>
+
+          <li class="about-principle" data-reveal>
+            <span class="about-principle__num" aria-hidden="true">03</span>
+            <h3 class="about-principle__title">Experience</h3>
+            <p class="about-principle__text">
+              Every step of discovering and purchasing a vehicle should
+              feel considered and personal — from first enquiry to the
+              moment the keys change hands.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 4. THE AUREX DIFFERENCE ============ -->
+    <section class="about-diff" aria-labelledby="about-diff-title">
+      <div class="about-diff__inner">
+        <header class="about-diff__head" data-reveal>
+          <p class="about-eyebrow">THE AUREX DIFFERENCE</p>
+          <h2 class="about-h2" id="about-diff-title">A more deliberate<br />way to buy.</h2>
+          <p class="about-diff__lede">
+            Five things we do, done well — the essentials of a buying
+            experience built around the automobile.
+          </p>
+        </header>
+
+        <div class="about-diff__grid">
+          <article class="about-diff__item" data-reveal>
+            <span class="about-diff__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <h3 class="about-diff__title">A considered selection</h3>
+            <p class="about-diff__text">
+              Each vehicle in the AUREX collection is presented because it
+              represents the standards the marque carries — never as a
+              volume listing.
+            </p>
+          </article>
+
+          <article class="about-diff__item" data-reveal>
+            <span class="about-diff__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+                <path d="M3 9h18M7 5v14"/>
+              </svg>
+            </span>
+            <h3 class="about-diff__title">Detail, presented well</h3>
+            <p class="about-diff__text">
+              Specifications, photography and description are given the
+              space they deserve — so what you see matches what you can
+              expect.
+            </p>
+          </article>
+
+          <article class="about-diff__item" data-reveal>
+            <span class="about-diff__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M4 6h16v10H7l-3 3z"/>
+                <path d="M8 10h8M8 13h5"/>
+              </svg>
+            </span>
+            <h3 class="about-diff__title">Direct communication</h3>
+            <p class="about-diff__text">
+              Speak with the people who know the vehicle. Enquiries reach
+              the seller directly, through the website or by WhatsApp.
+            </p>
+          </article>
+
+          <article class="about-diff__item" data-reveal>
+            <span class="about-diff__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M4 12l4 4 12-12"/>
+              </svg>
+            </span>
+            <h3 class="about-diff__title">A straightforward process</h3>
+            <p class="about-diff__text">
+              Enquire, discuss, arrange. The purchase journey is kept free
+              of friction, and every step is explained before it begins.
+            </p>
+          </article>
+
+          <article class="about-diff__item" data-reveal>
+            <span class="about-diff__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>
+              </svg>
+            </span>
+            <h3 class="about-diff__title">A customer-focused approach</h3>
+            <p class="about-diff__text">
+              We work at the pace of the buyer, not the seller. Questions
+              are welcome, and time is given to the decision.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. A CLOSER LOOK (gallery) ============ -->
+    <section class="about-gallery" aria-labelledby="about-gallery-title">
+      <header class="about-gallery__head" data-reveal>
+        <p class="about-eyebrow">A CLOSER LOOK</p>
+        <h2 class="about-h2" id="about-gallery-title">The details<br />that define the whole.</h2>
+      </header>
+
+      <div class="about-gallery__grid">
+        <figure class="about-tile about-tile--tall" data-reveal>
+          <img src="assets/images/scenes/performance.jpg"
+               alt="Front three-quarter view of a luxury grand tourer"
+               width="1200" height="1600" loading="lazy" decoding="async" />
+        </figure>
+
+        <figure class="about-tile" data-reveal>
+          <img src="assets/images/scenes/pexels-svjae-3849554.jpg"
+               alt="Detail of hand-finished interior stitching"
+               width="1200" height="800" loading="lazy" decoding="async" />
+        </figure>
+
+        <figure class="about-tile" data-reveal>
+          <img src="assets/images/scenes/aurex-hero-poster.jpg"
+               alt="Close-up of a machined wheel and brake assembly"
+               width="1200" height="800" loading="lazy" decoding="async" />
+        </figure>
+
+        <figure class="about-tile about-tile--wide" data-reveal>
+          <img src="assets/images/scenes/performance.jpg"
+               alt="Interior cabin photographed in natural light"
+               width="1600" height="900" loading="lazy" decoding="async" />
+        </figure>
+
+        <figure class="about-tile about-tile--tall" data-reveal>
+          <img src="assets/images/scenes/interior-detail.jpg"
+               alt="Rear three-quarter view of a sports coupe at dusk"
+               width="1200" height="800" loading="lazy" decoding="async" />
+        </figure>
+
+        <figure class="about-tile" data-reveal>
+          <img src="assets/images/scenes/pexels-svjae-3849554.jpg"
+               alt="Detail of a chassis-mounted badge and trim"
+               width="1200" height="800" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 6. OUR COMMITMENT ============ -->
+    <section class="about-commit" aria-labelledby="about-commit-title">
+      <div class="about-commit__inner" data-reveal>
+        <p class="about-eyebrow">OUR COMMITMENT</p>
+        <h2 class="about-commit__title" id="about-commit-title">
+          Confidence in<br />every detail.
+        </h2>
+        <p class="about-commit__text">
+          We believe the discovery of a great automobile should feel as
+          considered as the automobile itself. Every listing is presented
+          clearly, every question is answered directly, and every
+          decision is left where it belongs — with you.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 7. FINAL CTA ============ -->
+    <section class="about-cta" aria-label="Explore the collection">
+      <div class="about-cta__media" aria-hidden="true">
+        <img src="assets/images/scenes/performance.jpg "
+             alt="" width="2000" height="1100" loading="lazy" decoding="async" />
+        <span class="about-cta__overlay"></span>
+      </div>
+
+      <div class="about-cta__inner" data-reveal>
+        <p class="about-eyebrow">AUREX MOTORS</p>
+        <h2 class="about-cta__title">Your next drive<br />starts here.</h2>
+        <p class="about-cta__lede">
+          Discover a collection of exceptional automobiles and find the one
+          that speaks to you.
+        </p>
+        <div class="about-cta__actions">
+          <a class="about-btn about-btn--primary" href="inventory.html">Explore Inventory</a>
+          <a class="about-btn about-btn--ghost" href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ENQUIRY MODAL (shared) ============ -->
+  <div class="vh-enquiry" id="vhEnquiry" role="dialog" aria-modal="true"
+       aria-labelledby="vhEnquiryTitle" aria-hidden="true">
+    <div class="vh-enquiry__backdrop" data-enquiry-close></div>
+    <div class="vh-enquiry__panel" role="document">
+      <button class="vh-enquiry__close" type="button" aria-label="Close enquiry" data-enquiry-close>
+        <span></span><span></span>
+      </button>
+      <header class="vh-enquiry__head">
+        <p class="vh-enquiry__eyebrow">AUREX MOTORS</p>
+        <h2 class="vh-enquiry__title" id="vhEnquiryTitle">Begin your enquiry.</h2>
+        <p class="vh-enquiry__lede">Share a few details and a member of our team will be in touch personally.</p>
+      </header>
+      <form class="vh-enquiry__form" id="vhEnquiryForm" novalidate>
+        <div class="vh-field"><label for="eq-name">Full name</label><input id="eq-name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="vh-field"><label for="eq-email">Email address</label><input id="eq-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="vh-field"><label for="eq-phone">Phone number</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+        <div class="vh-field"><label for="eq-vehicle">Vehicle of interest</label><input id="eq-vehicle" name="vehicle" type="text" /></div>
+        <div class="vh-field vh-field--full"><label for="eq-message">Message</label><textarea id="eq-message" name="message" rows="4"></textarea></div>
+        <div class="vh-enquiry__actions">
+          <button class="vh-btn vh-btn--primary" type="submit" id="vhEnquirySubmit"><span>Submit Enquiry</span></button>
+          <a class="vh-enquiry__wa" href="https://wa.me/000000000000?text=Hello%20AUREX%20MOTORS" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp enquiry</span>
+          </a>
+        </div>
+        <p class="vh-enquiry__note" id="vhEnquiryNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="inv-footer">
+    <div class="inv-footer__inner">
+      <div class="inv-footer__brand">
+        <p class="inv-footer__wordmark">AUREX</p>
+        <p class="inv-footer__tag">THE ART OF DRIVING</p>
+        <p class="inv-footer__desc">A private collection of exceptional automobiles, curated for those who expect more from the drive.</p>
+      </div>
+      <nav class="inv-footer__col" aria-label="Footer — quick links">
+        <p class="inv-footer__heading">Explore</p>
+        <a href="index.html#home">Home</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Contact</p>
+        <p>[PLACEHOLDER PHONE]</p>
+        <p>[PLACEHOLDER EMAIL]</p>
+        <p>[PLACEHOLDER SHOWROOM ADDRESS]</p>
+      </div>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Follow</p>
+        <p><a href="#" aria-disabled="true">Instagram</a></p>
+        <p><a href="#" aria-disabled="true">Facebook</a></p>
+        <p><a href="#" aria-disabled="true">YouTube</a></p>
+      </div>
+    </div>
+    <div class="inv-footer__legal">
+      <p>&copy; <span id="invFooterYear">2025</span> AUREX MOTORS. All rights reserved.</p>
+      <p>The Art of Driving.</p>
+    </div>
+  </footer>
+
+  <script src="js/video-hero.js" defer></script>
+  <script src="js/enquiry.js" defer></script>
+  <script src="js/about.js" defer></script>
+</body>
+</html>

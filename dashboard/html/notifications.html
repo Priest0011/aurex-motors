@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — AUREX MOTORS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-base.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-responsive.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-notifications.css">
+</head>
+<body class="aurex-admin" data-page="notifications">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand">
+      <a href="dashboard.html" class="sidebar-logo">AUREX<span>MOTORS</span></a>
+      <span class="sidebar-sublabel">ADMINISTRATION</span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Main Menu</span>
+        <a href="dashboard.html" class="sidebar-link" data-nav="overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+        <a href="vehicles.html" class="sidebar-link" data-nav="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+        <a href="enquiries.html" class="sidebar-link" data-nav="enquiries"><i class="fas fa-envelope"></i><span>Enquiries</span><span class="sidebar-badge">12</span></a>
+        <a href="bookings.html" class="sidebar-link" data-nav="bookings"><i class="fas fa-calendar-check"></i><span>Inspection Bookings</span><span class="sidebar-badge">7</span></a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers"><i class="fas fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials"><i class="fas fa-quote-left"></i><span>Testimonials</span></a>
+        <a href="faqs.html" class="sidebar-link" data-nav="faqs"><i class="fas fa-question-circle"></i><span>FAQ Management</span></a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content"><i class="fas fa-edit"></i><span>Website Content</span></a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media"><i class="fas fa-photo-video"></i><span>Media Library</span></a>
+      </div>
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff"><i class="fas fa-user-shield"></i><span>Staff &amp; Permissions</span></a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications"><i class="fas fa-bell"></i><span>Notifications</span><span class="sidebar-badge" id="sidebarNotifBadge">5</span></a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div class="sidebar-profile-info">
+          <strong>Administrator</strong>
+          <span>Super Administrator</span>
+        </div>
+      </div>
+      <a href="#" class="sidebar-logout" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- ============ SHELL ============ -->
+  <div class="admin-shell">
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminSidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Notifications</h1>
+        <nav class="header-breadcrumb" aria-label="Breadcrumb">
+          <span>Administration</span><span aria-hidden="true">/</span><span aria-current="page">Notifications</span>
+        </nav>
+      </div>
+      <div class="header-search">
+        <i class="fas fa-search"></i>
+        <input type="search" placeholder="Search dashboard..." aria-label="Search dashboard">
+      </div>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i><span class="notif-dot" id="headerNotifDot"></span>
+        </a>
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar">AD</span>
+            <span class="profile-trigger-name">Administrator</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key"></i> Change Password</a>
+            <hr>
+            <a href="#" role="menuitem" class="danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h2>Notifications</h2>
+          <p>Stay up to date with new enquiries, bookings, and system activity.</p>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="btn btn-ghost" id="markAllReadBtn">
+            <i class="fas fa-check-double"></i> Mark All as Read
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary strip -->
+      <div class="notif-summary-strip" role="list" aria-label="Notification summary">
+        <div class="notif-summary-card" role="listitem">
+          <span class="ns-label">Total Notifications</span>
+          <span class="ns-value" id="totalNotifCount">24</span>
+        </div>
+        <div class="notif-summary-card" role="listitem">
+          <span class="ns-label">Unread</span>
+          <span class="ns-value ns-accent" id="unreadNotifCount">5</span>
+        </div>
+        <div class="notif-summary-card" role="listitem">
+          <span class="ns-label">Enquiries</span>
+          <span class="ns-value">9</span>
+        </div>
+        <div class="notif-summary-card" role="listitem">
+          <span class="ns-label">Bookings</span>
+          <span class="ns-value">7</span>
+        </div>
+        <div class="notif-summary-card" role="listitem">
+          <span class="ns-label">System</span>
+          <span class="ns-value">8</span>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card">
+        <div class="tabs notif-tabs" role="tablist" aria-label="Notification filters">
+          <button type="button" class="tab active" role="tab" data-notif-filter="all" aria-selected="true">All</button>
+          <button type="button" class="tab" role="tab" data-notif-filter="unread" aria-selected="false">Unread</button>
+          <button type="button" class="tab" role="tab" data-notif-filter="enquiries" aria-selected="false">Enquiries</button>
+          <button type="button" class="tab" role="tab" data-notif-filter="bookings" aria-selected="false">Bookings</button>
+          <button type="button" class="tab" role="tab" data-notif-filter="system" aria-selected="false">System</button>
+        </div>
+
+        <ul class="notif-list" id="notifList" aria-label="Notifications">
+          <!-- Each notification has data-category + data-read attribute -->
+          <li class="notif-item unread" data-category="enquiries" data-read="false">
+            <span class="notif-icon notif-icon-enquiry" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">New enquiry received</div>
+              <p class="notif-text">Daniel Okafor enquired about the <strong>Porsche 911 Carrera</strong>.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 12 minutes ago</span>
+                <a href="enquiry-details.html" class="notif-link">View Enquiry <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as read">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item unread" data-category="bookings" data-read="false">
+            <span class="notif-icon notif-icon-booking" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">New inspection booking</div>
+              <p class="notif-text">Tunde Bakare requested an inspection of the <strong>Porsche 911 Carrera</strong> on 20 March at 10:00 AM.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 48 minutes ago</span>
+                <a href="booking-details.html" class="notif-link">View Booking <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as read">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item unread" data-category="enquiries" data-read="false">
+            <span class="notif-icon notif-icon-enquiry" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">New enquiry received</div>
+              <p class="notif-text">Aisha Bello enquired about the <strong>Mercedes-AMG GT</strong>.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 2 hours ago</span>
+                <a href="enquiry-details.html" class="notif-link">View Enquiry <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as read">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item unread" data-category="bookings" data-read="false">
+            <span class="notif-icon notif-icon-booking" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">Booking rescheduled</div>
+              <p class="notif-text">Funmi Adeyemi rescheduled her inspection to <strong>24 March 2025 at 03:00 PM</strong>.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 4 hours ago</span>
+                <a href="booking-details.html" class="notif-link">View Booking <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as read">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item unread" data-category="system" data-read="false">
+            <span class="notif-icon notif-icon-system" aria-hidden="true"><i class="fas fa-cog"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">Dashboard settings updated</div>
+              <p class="notif-text">Business contact information was updated by <strong>Administrator</strong>.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 6 hours ago</span>
+                <a href="settings.html" class="notif-link">View Settings <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as read">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <!-- Read notifications -->
+          <li class="notif-item" data-category="bookings" data-read="true">
+            <span class="notif-icon notif-icon-booking" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">Booking approved</div>
+              <p class="notif-text">Ngozi Umeh's test-drive request was approved.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> Yesterday at 3:42 PM</span>
+                <a href="booking-details.html" class="notif-link">View Booking <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as unread">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item" data-category="enquiries" data-read="true">
+            <span class="notif-icon notif-icon-enquiry" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">Enquiry resolved</div>
+              <p class="notif-text">Chinedu Eze's enquiry about the BMW M4 Competition was marked as resolved.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> Yesterday at 11:08 AM</span>
+                <a href="enquiry-details.html" class="notif-link">View Enquiry <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as unread">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item" data-category="system" data-read="true">
+            <span class="notif-icon notif-icon-vehicle" aria-hidden="true"><i class="fas fa-car"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">Vehicle listing published</div>
+              <p class="notif-text">The <strong>Porsche 911 Carrera</strong> listing was published to the public website.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 12 March 2025 at 5:15 PM</span>
+                <a href="vehicle-details.html" class="notif-link">View Vehicle <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as unread">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item" data-category="bookings" data-read="true">
+            <span class="notif-icon notif-icon-booking" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">Booking rejected</div>
+              <p class="notif-text">Bola Ade's test-drive request for the Porsche 911 Carrera was rejected.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 10 March 2025 at 9:30 AM</span>
+                <a href="booking-details.html" class="notif-link">View Booking <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as unread">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+
+          <li class="notif-item" data-category="enquiries" data-read="true">
+            <span class="notif-icon notif-icon-enquiry" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+            <div class="notif-body">
+              <div class="notif-title">New enquiry received</div>
+              <p class="notif-text">Funmi Adeyemi enquired about the <strong>Audi RS7 Sportback</strong>.</p>
+              <div class="notif-meta">
+                <span><i class="fas fa-clock"></i> 09 March 2025 at 1:20 PM</span>
+                <a href="enquiry-details.html" class="notif-link">View Enquiry <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <button type="button" class="icon-btn notif-toggle-read" data-action="toggle-read" aria-label="Mark as unread">
+              <i class="fas fa-circle"></i>
+            </button>
+          </li>
+        </ul>
+
+        <div class="empty-state" id="notifEmpty" hidden>
+          <i class="fas fa-bell-slash"></i>
+          <h4>No notifications to show</h4>
+          <p>There are no notifications matching this filter.</p>
+        </div>
+
+        <div class="pagination">
+          <span>Showing 10 of 24 notifications</span>
+          <div class="pagination-controls">
+            <button disabled><i class="fas fa-chevron-left"></i></button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="admin-footer">
+      <p>&copy; 2025 AUREX MOTORS Administration. Frontend demonstration only — no data is saved.</p>
+    </footer>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h3 id="confirmModalTitle">Confirm action</h3>
+      <p id="confirmModalMessage">Are you sure you want to continue?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/dashboard/assets/js/dashboard-base.js"></script>
+  <script src="/dashboard/assets/js/dashboard-notifications.js"></script>
+</body>
+</html>

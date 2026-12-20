@@ -1,0 +1,253 @@
+<!-- manage-vehicles.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Vehicles - Admin Panel</title>
+    <link rel="stylesheet" href="/assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-car-side"></i>
+            <span>CarRental Pro</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="manage-brands.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Brands</span>
+            </a>
+            <a href="manage-vehicles.html" class="nav-item active">
+                <i class="fas fa-car"></i>
+                <span>Vehicles</span>
+            </a>
+            <a href="manage-bookings.html" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="manage-testimonials.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Testimonials</span>
+            </a>
+            <a href="manage-queries.html" class="nav-item">
+                <i class="fas fa-question-circle"></i>
+                <span>Queries</span>
+            </a>
+            <a href="manage-users.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="manage-subscribers.html" class="nav-item">
+                <i class="fas fa-envelope"></i>
+                <span>Subscribers</span>
+            </a>
+            <div class="nav-section">Settings</div>
+            <a href="admin-change-password.html" class="nav-item">
+                <i class="fas fa-lock"></i>
+                <span>Change Password</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openLogoutModal(); return false;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="admin-wrapper">
+        <header class="admin-header">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="header-right">
+                <div class="header-user">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=1e3a8a&color=fff" alt="Admin">
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <h1 class="page-title">Manage Vehicles</h1>
+                <nav class="breadcrumb">
+                    <a href="admin-dashboard.html">Home</a>
+                    <span>/</span>
+                    <span>Vehicles</span>
+                </nav>
+            </div>
+
+            <!-- Add Vehicle Form -->
+            <div class="content-card mb-4">
+                <div class="card-header">
+                    <h2 class="card-title">Add New Vehicle</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/admin/vehicles/add/" class="form-grid">
+                        <!-- {% csrf_token %} -->
+                        <div class="form-group">
+                            <label class="form-label">Vehicle Title</label>
+                            <input type="text" name="vehicle_title" class="form-control" placeholder="e.g., BMW X5 2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Brand</label>
+                            <select name="brand" class="form-control" required>
+                                <option value="">Select Brand</option>
+                                <option value="1">BMW</option>
+                                <option value="2">Audi</option>
+                                <option value="3">Mercedes-Benz</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Price Per Day ($)</label>
+                            <input type="number" name="price_per_day" class="form-control" placeholder="150" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Fuel Type</label>
+                            <select name="fuel_type" class="form-control" required>
+                                <option value="petrol">Petrol</option>
+                                <option value="diesel">Diesel</option>
+                                <option value="electric">Electric</option>
+                                <option value="hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Model Year</label>
+                            <input type="number" name="model_year" class="form-control" placeholder="2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Seating Capacity</label>
+                            <input type="number" name="seating_capacity" class="form-control" placeholder="5" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Vehicle Images</label>
+                            <input type="file" name="vehicle_images" class="form-control" accept="image/*" multiple>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="4" placeholder="Vehicle description..."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Vehicle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Vehicles Table -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Vehicle List</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Vehicle Title</th>
+                                <th>Brand</th>
+                                <th>Price/Day</th>
+                                <th>Fuel Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><img src="https://via.placeholder.com/60x40" alt="Vehicle" class="vehicle-thumb"></td>
+                                <td><strong>BMW X5 2024</strong></td>
+                                <td>BMW</td>
+                                <td>$150</td>
+                                <td>Diesel</td>
+                                <td><span class="badge badge-success">Available</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-warning btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this vehicle?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><img src="https://via.placeholder.com/60x40" alt="Vehicle" class="vehicle-thumb"></td>
+                                <td><strong>Audi A4 Sedan</strong></td>
+                                <td>Audi</td>
+                                <td>$120</td>
+                                <td>Petrol</td>
+                                <td><span class="badge badge-warning">Booked</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-warning btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this vehicle?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><img src="https://via.placeholder.com/60x40" alt="Vehicle" class="vehicle-thumb"></td>
+                                <td><strong>Mercedes C-Class</strong></td>
+                                <td>Mercedes</td>
+                                <td>$180</td>
+                                <td>Hybrid</td>
+                                <td><span class="badge badge-success">Available</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-warning btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this vehicle?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Logout</h3>
+                <button class="modal-close" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout from the admin panel?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeLogoutModal()">Cancel</button>
+                <form method="POST" action="/admin/logout/" style="display: inline;">
+                    <!-- {% csrf_token %} -->
+                    <button type="submit" class="btn btn-danger">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

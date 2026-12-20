@@ -1,0 +1,488 @@
+/* AUREX MOTORS — Vehicle Enquiry page.
+   Scoped under .vehicle-enquiry-page so nothing leaks into other pages. */
+
+.vehicle-enquiry-page {
+  --ve-ivory:     #f5f1ea;
+  --ve-ivory-2:   #ece7de;
+  --ve-paper:     #ffffff;
+  --ve-stone:     #e2ddd3;
+  --ve-stone-2:   #cfc8bb;
+  --ve-ink:       #14130f;
+  --ve-ink-soft:  #2b2823;
+  --ve-grey:      #6f6a60;
+  --ve-grey-soft: #8a8478;
+  --ve-champagne: #c8a96a;
+  --ve-bronze:    #9b7b3f;
+  --ve-dark:      #0d0d0e;
+  --ve-danger:    #a24a3d;
+  --ve-ease:      cubic-bezier(.22, 1, .36, 1);
+
+  background: var(--ve-ivory);
+  color: var(--ve-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.venq-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8rem var(--vh-gutter) 5rem;
+}
+
+/* ============ Breadcrumb ============ */
+.venq-crumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ve-grey);
+  margin-bottom: 2rem;
+}
+.venq-crumb a {
+  color: inherit; text-decoration: none;
+  transition: color .3s ease;
+}
+.venq-crumb a:hover { color: var(--ve-ink); }
+.venq-crumb__sep { color: var(--ve-stone-2); }
+.venq-crumb [aria-current="page"] { color: var(--ve-ink); }
+
+/* ============ Header ============ */
+.venq-head {
+  max-width: 780px;
+  margin-bottom: 3rem;
+}
+.venq-eyebrow {
+  margin: 0 0 1rem;
+  font-size: .66rem; font-weight: 600; letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--ve-bronze);
+}
+.venq-eyebrow--dark { color: var(--ve-bronze); }
+.venq-title {
+  margin: 0 0 1.2rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  color: var(--ve-ink);
+}
+.venq-lede {
+  margin: 0;
+  font-size: 1rem; line-height: 1.75; font-weight: 300;
+  color: var(--ve-grey);
+  max-width: 46rem;
+}
+
+/* ============ Two-column grid ============ */
+.venq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+.venq-aside {
+  display: flex; flex-direction: column; gap: 1.5rem;
+  position: sticky;
+  top: 6rem;
+}
+
+/* ============ Vehicle summary ============ */
+.venq-vehicle {
+  background: var(--ve-paper);
+  border: 1px solid var(--ve-stone);
+  overflow: hidden;
+}
+.venq-vehicle__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #0a0a0b;
+}
+.venq-vehicle__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+.venq-vehicle__status {
+  position: absolute; top: .9rem; left: .9rem;
+  padding: .4rem .75rem;
+  font-size: .6rem; font-weight: 600; letter-spacing: .24em;
+  text-transform: uppercase;
+  background: rgba(10,10,11,.72);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+}
+.venq-vehicle__body {
+  padding: 1.5rem 1.5rem 1.4rem;
+}
+.venq-vehicle__kicker {
+  margin: 0 0 .5rem;
+  font-size: .64rem; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--ve-grey);
+}
+.venq-vehicle__title {
+  margin: 0 0 .6rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  color: var(--ve-ink);
+}
+.venq-vehicle__price {
+  margin: 0 0 1.2rem;
+  font-size: 1.05rem; font-weight: 500; letter-spacing: .06em;
+  color: var(--ve-ink);
+}
+.venq-vehicle__specs {
+  margin: 0 0 1.2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--ve-stone);
+  border-bottom: 1px solid var(--ve-stone);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .8rem 1rem;
+}
+.venq-vehicle__specs > div {
+  display: flex; flex-direction: column; gap: .15rem;
+}
+.venq-vehicle__specs dt {
+  margin: 0;
+  font-size: .58rem; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--ve-grey-soft);
+}
+.venq-vehicle__specs dd {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--ve-ink-soft);
+}
+.venq-vehicle__actions {
+  display: flex; flex-direction: column; gap: .35rem;
+}
+.venq-link {
+  font-size: .72rem; font-weight: 600; letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ve-ink); text-decoration: none;
+  transition: color .3s ease;
+}
+.venq-link:hover { color: var(--ve-bronze); }
+.venq-link--muted { color: var(--ve-grey); }
+.venq-link--muted:hover { color: var(--ve-ink); }
+
+.venq-vehicle__empty {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px dashed var(--ve-stone-2);
+  background: var(--ve-ivory-2);
+}
+.venq-vehicle__empty-title {
+  margin: 0 0 .35rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500; font-size: 1.15rem;
+  color: var(--ve-ink);
+}
+.venq-vehicle__empty-text {
+  margin: 0 0 .8rem;
+  font-size: .85rem; line-height: 1.65;
+  color: var(--ve-grey);
+}
+
+/* ============ Seller communication ============ */
+.venq-seller {
+  background: var(--ve-paper);
+  border: 1px solid var(--ve-stone);
+  padding: 1.5rem 1.5rem 1.4rem;
+}
+.venq-seller__title {
+  margin: 0 0 .6rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--ve-ink);
+}
+.venq-seller__desc {
+  margin: 0 0 1rem;
+  font-size: .85rem; line-height: 1.65;
+  color: var(--ve-grey);
+}
+.venq-seller__name {
+  margin: 0 0 .7rem;
+  font-size: .72rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--ve-ink-soft);
+  font-weight: 600;
+}
+.venq-seller__contacts {
+  display: flex; flex-direction: column; gap: .35rem;
+  padding: .9rem 0 0;
+  border-top: 1px solid var(--ve-stone);
+}
+.venq-contact {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .7rem .8rem;
+  color: var(--ve-ink-soft);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: border-color .3s var(--ve-ease), background-color .3s var(--ve-ease);
+}
+.venq-contact:hover {
+  border-color: var(--ve-stone-2);
+  background: var(--ve-ivory-2);
+}
+.venq-contact[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .65;
+  pointer-events: none;
+}
+.venq-contact__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: var(--ve-ivory-2);
+  border: 1px solid var(--ve-stone-2);
+  color: var(--ve-bronze);
+}
+.venq-contact__body {
+  display: flex; flex-direction: column; gap: .15rem;
+  min-width: 0;
+}
+.venq-contact__label {
+  font-size: .58rem; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--ve-grey);
+}
+.venq-contact__value {
+  font-size: .88rem;
+  color: var(--ve-ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.venq-seller__note {
+  margin: 1rem 0 0;
+  font-size: .78rem; line-height: 1.55;
+  color: var(--ve-grey-soft);
+}
+
+/* ============ Form ============ */
+.venq-form-sec {
+  background: var(--ve-paper);
+  border: 1px solid var(--ve-stone);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.venq-form-head {
+  margin-bottom: 2rem;
+}
+.venq-form-title {
+  margin: 0 0 .5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--ve-ink);
+}
+.venq-form-lede {
+  margin: 0;
+  font-size: .92rem; line-height: 1.7;
+  color: var(--ve-grey);
+}
+
+.venq-group {
+  border: 0;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+.venq-group:last-of-type { margin-bottom: 1rem; }
+.venq-group__title {
+  padding: 0;
+  margin-bottom: 1.2rem;
+  font-size: .68rem; font-weight: 600; letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ve-ink);
+}
+
+.venq-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.2rem;
+}
+.venq-field { display: flex; flex-direction: column; gap: .4rem; }
+.venq-field--full { grid-column: 1 / -1; }
+.venq-field label {
+  font-size: .62rem; font-weight: 600; letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ve-grey);
+}
+.venq-field label span[aria-hidden] { color: var(--ve-bronze); }
+.venq-field__optional {
+  margin-left: .35rem;
+  text-transform: none;
+  letter-spacing: .04em;
+  font-weight: 400;
+  color: var(--ve-grey-soft);
+}
+
+.venq-field input,
+.venq-field textarea,
+.venq-field select {
+  font-family: inherit;
+  font-size: .94rem; font-weight: 400;
+  color: var(--ve-ink);
+  background: var(--ve-ivory);
+  border: 1px solid var(--ve-stone-2);
+  padding: .8rem .9rem;
+  width: 100%;
+  transition: border-color .3s var(--ve-ease), box-shadow .3s var(--ve-ease);
+}
+.venq-field textarea { resize: vertical; min-height: 130px; }
+.venq-field input::placeholder,
+.venq-field textarea::placeholder { color: var(--ve-grey-soft); }
+.venq-field input:focus,
+.venq-field textarea:focus,
+.venq-field select:focus {
+  outline: none;
+  border-color: var(--ve-ink-soft);
+  box-shadow: 0 0 0 3px rgba(155,123,63,.14);
+}
+.venq-field input.is-invalid,
+.venq-field textarea.is-invalid,
+.venq-field select.is-invalid {
+  border-color: var(--ve-danger);
+}
+
+.venq-select { position: relative; }
+.venq-select select {
+  appearance: none;
+  padding-right: 2.4rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ve-ink-soft) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--ve-ink-soft) 50%);
+  background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.venq-field__error {
+  margin: .25rem 0 0;
+  font-size: .76rem;
+  color: var(--ve-danger);
+  line-height: 1.5;
+}
+
+/* ---------- Actions ---------- */
+.venq-actions {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ve-stone);
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.venq-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: 1rem 2rem;
+  font-family: inherit;
+  font-size: .72rem; font-weight: 600; letter-spacing: .24em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  position: relative;
+  align-self: flex-start;
+  min-width: 200px;
+  transition: background-color .35s var(--ve-ease),
+              color .35s var(--ve-ease),
+              border-color .35s var(--ve-ease),
+              transform .25s var(--ve-ease);
+}
+.venq-btn--primary {
+  background: var(--ve-ink); color: #fff; border-color: var(--ve-ink);
+}
+.venq-btn--primary:hover:not(:disabled) {
+  background: transparent; color: var(--ve-ink);
+}
+.venq-btn:disabled {
+  opacity: .6; cursor: not-allowed; transform: none;
+}
+.venq-btn:focus-visible {
+  outline: 2px solid var(--ve-champagne); outline-offset: 3px;
+}
+.venq-btn__spinner {
+  display: none;
+  width: 14px; height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: venq-spin .8s linear infinite;
+}
+.venq-btn.is-loading .venq-btn__spinner { display: inline-block; }
+.venq-btn.is-loading .venq-btn__label { opacity: .6; }
+@keyframes venq-spin { to { transform: rotate(360deg); } }
+
+.venq-disclaimer {
+  margin: 0;
+  font-size: .76rem; line-height: 1.6;
+  color: var(--ve-grey-soft);
+  max-width: 40rem;
+}
+
+.venq-status {
+  margin: 1.2rem 0 0;
+  padding: .9rem 1rem;
+  font-size: .88rem;
+  border: 1px solid transparent;
+  display: none;
+}
+.venq-status.is-visible { display: block; }
+.venq-status.is-error {
+  background: rgba(162,74,61,.08);
+  border-color: rgba(162,74,61,.35);
+  color: #7c3a30;
+}
+.venq-status.is-info {
+  background: rgba(155,123,63,.08);
+  border-color: rgba(155,123,63,.35);
+  color: #6f5628;
+}
+.venq-status.is-success {
+  background: rgba(64, 126, 64, .08);
+  border-color: rgba(64, 126, 64, .35);
+  color: #2f5f2f;
+}
+
+/* Form disabled state */
+.venq-form.is-disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* ============ Toast ============ */
+.venq-toast {
+  position: fixed;
+  bottom: 1.5rem; right: 1.5rem;
+  z-index: 350;
+  max-width: min(380px, calc(100vw - 3rem));
+  padding: 1rem 1.2rem;
+  background: var(--ve-ink);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.16);
+  font-size: .9rem; line-height: 1.55;
+  box-shadow: 0 24px 60px -20px rgba(0,0,0,.6);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .35s var(--ve-ease), transform .35s var(--ve-ease);
+}
+.venq-toast.is-visible { opacity: 1; transform: none; }
+.venq-toast[hidden] { display: none; }
+
+/* ============ Responsive ============ */
+@media (max-width: 1000px) {
+  .venq-grid { grid-template-columns: 1fr; }
+  .venq-aside { position: static; }
+  .venq-vehicle,
+  .venq-seller { max-width: 640px; }
+}
+@media (max-width: 600px) {
+  .venq-main { padding-top: 7rem; }
+  .venq-fields { grid-template-columns: 1fr; }
+  .venq-btn--primary { width: 100%; }
+  .venq-toast { left: 1rem; right: 1rem; bottom: 1rem; max-width: none; }
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  .venq-btn, .venq-contact, .venq-field input,
+  .venq-field textarea, .venq-field select,
+  .venq-toast { transition: none; }
+  .venq-btn__spinner { animation: none; }
+}

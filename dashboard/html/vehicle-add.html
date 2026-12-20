@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Vehicle — AUREX MOTORS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-base.css">
+  <link rel="stylesheet" href="/dashboard/assets/css/dashboard-responsive.css">
+</head>
+<body class="aurex-admin" data-page="vehicles">
+
+  <!-- (Sidebar identical to vehicles.html — omitted here for brevity but must be pasted in.) -->
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Administration navigation">
+    <div class="sidebar-brand"><a href="dashboard.html" class="sidebar-logo">AUREX<span>MOTORS</span></a><span class="sidebar-sublabel">ADMINISTRATION</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-group"><span class="sidebar-group-label">Main Menu</span>
+        <a href="dashboard.html" class="sidebar-link" data-nav="overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+        <a href="vehicles.html" class="sidebar-link" data-nav="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+        <a href="enquiries.html" class="sidebar-link" data-nav="enquiries"><i class="fas fa-envelope"></i><span>Enquiries</span><span class="sidebar-badge">12</span></a>
+        <a href="bookings.html" class="sidebar-link" data-nav="bookings"><i class="fas fa-calendar-check"></i><span>Inspection Bookings</span><span class="sidebar-badge">7</span></a>
+        <a href="customers.html" class="sidebar-link" data-nav="customers"><i class="fas fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="sidebar-group"><span class="sidebar-group-label">Website Management</span>
+        <a href="testimonials.html" class="sidebar-link" data-nav="testimonials"><i class="fas fa-quote-left"></i><span>Testimonials</span></a>
+        <a href="faqs.html" class="sidebar-link" data-nav="faqs"><i class="fas fa-question-circle"></i><span>FAQ Management</span></a>
+        <a href="website-content.html" class="sidebar-link" data-nav="content"><i class="fas fa-edit"></i><span>Website Content</span></a>
+        <a href="media-library.html" class="sidebar-link" data-nav="media"><i class="fas fa-photo-video"></i><span>Media Library</span></a>
+      </div>
+      <div class="sidebar-group"><span class="sidebar-group-label">System</span>
+        <a href="staff.html" class="sidebar-link" data-nav="staff"><i class="fas fa-user-shield"></i><span>Staff &amp; Permissions</span></a>
+        <a href="notifications.html" class="sidebar-link" data-nav="notifications"><i class="fas fa-bell"></i><span>Notifications</span><span class="sidebar-badge">5</span></a>
+        <a href="settings.html" class="sidebar-link" data-nav="settings"><i class="fas fa-cog"></i><span>Settings</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-profile"><div class="avatar">AD</div><div class="sidebar-profile-info"><strong>Administrator</strong><span>Super Administrator</span></div></div>
+      <a href="#" class="sidebar-logout" data-action="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="admin-shell">
+    <header class="admin-header">
+      <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
+      <div class="header-title-wrap">
+        <h1 class="header-title">Add Vehicle</h1>
+        <nav class="header-breadcrumb"><span>Administration</span><span>/</span><span>Vehicles</span><span>/</span><span aria-current="page">Add New</span></nav>
+      </div>
+      <div class="header-search"><i class="fas fa-search"></i><input type="search" placeholder="Search dashboard..." aria-label="Search dashboard"></div>
+      <div class="header-actions">
+        <a href="notifications.html" class="icon-btn" aria-label="Notifications"><i class="fas fa-bell"></i><span class="notif-dot"></span></a>
+        <div class="profile-menu-wrap">
+          <button type="button" class="profile-trigger" id="profileTrigger" aria-haspopup="true" aria-expanded="false"><span class="avatar">AD</span><span class="profile-trigger-name">Administrator</span><i class="fas fa-chevron-down"></i></button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="settings.html" role="menuitem"><i class="fas fa-user"></i> My Profile</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-sliders-h"></i> Account Settings</a>
+            <a href="settings.html" role="menuitem"><i class="fas fa-key"></i> Change Password</a>
+            <hr>
+            <a href="#" role="menuitem" class="danger" data-action="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-head">
+        <div class="page-head-text">
+          <h2>Add New Vehicle</h2>
+          <p>Create a new listing. Fields marked with <span style="color:#b23a3a">*</span> are required.</p>
+        </div>
+        <div class="page-head-actions">
+          <a href="vehicles.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> Back to Vehicles</a>
+        </div>
+      </div>
+
+      <form class="card" id="vehicleForm" novalidate>
+        <!-- Vehicle Information -->
+        <div class="form-section">
+          <h3 class="form-section-title"><i class="fas fa-car"></i> Vehicle Information</h3>
+          <div class="form-grid">
+            <div class="form-field"><label for="make">Make <span class="req">*</span></label><input type="text" id="make" name="make" required><div class="form-error"></div></div>
+            <div class="form-field"><label for="model">Model <span class="req">*</span></label><input type="text" id="model" name="model" required><div class="form-error"></div></div>
+            <div class="form-field"><label for="year">Year <span class="req">*</span></label><input type="number" id="year" name="year" min="1980" max="2030" required><div class="form-error"></div></div>
+            <div class="form-field"><label for="category">Category</label><select id="category" name="category"><option>Sports</option><option>Sedan</option><option>SUV</option><option>Coupe</option><option>Convertible</option></select></div>
+            <div class="form-field"><label for="condition">Condition</label><select id="condition" name="condition"><option>New</option><option>Used</option><option>Certified Pre-Owned</option></select></div>
+            <div class="form-field"><label for="stock">Stock Number</label><input type="text" id="stock" name="stock_number" placeholder="e.g. AX-911-01"></div>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="form-section">
+          <h3 class="form-section-title"><i class="fas fa-tag"></i> Pricing</h3>
+          <div class="form-grid cols-3">
+            <div class="form-field"><label for="price">Price <span class="req">*</span></label><input type="number" id="price" name="price" min="0" required><div class="form-error"></div></div>
+            <div class="form-field"><label for="prevPrice">Previous Price</label><input type="number" id="prevPrice" name="previous_price" min="0"></div>
+            <div class="form-field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option></select></div>
+          </div>
+        </div>
+
+        <!-- Specifications -->
+        <div class="form-section">
+          <h3 class="form-section-title"><i class="fas fa-cogs"></i> Specifications</h3>
+          <div class="form-grid cols-3">
+            <div class="form-field"><label for="mileage">Mileage</label><input type="number" id="mileage" name="mileage" min="0"></div>
+            <div class="form-field"><label for="transmission">Transmission</label><select id="transmission" name="transmission"><option>Automatic</option><option>Manual</option><option>Dual-Clutch</option></select></div>
+            <div class="form-field"><label for="fuel">Fuel Type</label><select id="fuel" name="fuel_type"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></div>
+            <div class="form-field"><label for="engine">Engine</label><input type="text" id="engine" name="engine" placeholder="e.g. 3.0L Turbo"></div>
+            <div class="form-field"><label for="extColor">Exterior Colour</label><input type="text" id="extColor" name="exterior_color"></div>
+            <div class="form-field"><label for="intColor">Interior Colour</label><input type="text" id="intColor" name="interior_color"></div>
+            <div class="form-field"><label for="drivetrain">Drivetrain</label><select id="drivetrain" name="drivetrain"><option>RWD</option><option>AWD</option><option>FWD</option><option>4WD</option></select></div>
+            <div class="form-field"><label for="bodyType">Body Type</label><input type="text" id="bodyType" name="body_type"></div>
+            <div class="form-field"><label for="doors">Doors</label><input type="number" id="doors" name="doors" min="2" max="6" value="4"></div>
+            <div class="form-field"><label for="seats">Seats</label><input type="number" id="seats" name="seats" min="2" max="9" value="4"></div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-section">
+          <h3 class="form-section-title"><i class="fas fa-align-left"></i> Description</h3>
+          <div class="form-grid">
+            <div class="form-field full"><label for="shortDesc">Short Description</label><input type="text" id="shortDesc" name="short_description" maxlength="160" placeholder="One-line summary"></div>
+            <div class="form-field full"><label for="fullDesc">Full Description</label><textarea id="fullDesc" name="description" rows="4" placeholder="Detailed vehicle description"></textarea></div>
+            <div class="form-field full"><label for="features">Features &amp; Specifications</label><textarea id="features" name="features" rows="3" placeholder="Comma-separated or one per line"></textarea></div>
+          </div>
+        </div>
+
+        <!-- Media -->
+        <div class="form-section">
+          <h3 class="form-section-title"><i class="fas fa-images"></i> Media</h3>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="mainImage">Main Vehicle Image</label>
+              <input type="file" id="mainImage" name="main_image" accept="image/*">
+              <div class="form-hint">JPEG or PNG. Recommended 1200×800px.</div>
+              <div id="mainImagePreview" style="margin-top:12px;"></div>
+            </div>
+            <div class="form-field full">
+              <label for="galleryImages">Gallery Images</label>
+              <input type="file" id="galleryImages" name="gallery_images" accept="image/*" multiple>
+              <div class="form-hint">Select multiple images. Previews appear below.</div>
+              <div id="galleryPreview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"></div>
+            </div>
+            <div class="form-field full">
+              <label for="videoUpload">Video (optional)</label>
+              <input type="file" id="videoUpload" name="video" accept="video/*">
+              <div id="videoPreview" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listing Settings -->
+        <div class="form-section">
+          <h3 class="form-section-title"><i class="fas fa-sliders-h"></i> Listing Settings</h3>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="availability">Availability Status</label>
+              <select id="availability" name="availability"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select>
+            </div>
+            <div class="form-field">
+              <label for="visibility">Listing Visibility</label>
+              <select id="visibility" name="visibility"><option value="published">Published</option><option value="draft">Draft</option><option value="hidden">Hidden</option></select>
+            </div>
+            <div class="form-field full">
+              <div class="checkbox-row"><input type="checkbox" id="featured" name="featured"><label for="featured">Feature this vehicle on the homepage</label></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions-bar">
+          <button type="button" class="btn btn-ghost" id="saveDraftBtn">Save as Draft</button>
+          <button type="button" class="btn btn-ghost" id="previewBtn">Preview Listing</button>
+          <button type="submit" class="btn btn-accent"><i class="fas fa-check"></i> Publish Vehicle</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="admin-footer"><p>&copy; 2025 AUREX MOTORS Administration. Frontend demonstration only — no data is saved.</p></footer>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <div class="admin-modal" id="confirmModal" hidden>
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true">
+      <h3>Confirm action</h3><p id="confirmModalMessage">Are you sure?</p>
+      <div class="admin-modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/dashboard-base.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ---- Image preview ----
+      const mainInput = document.getElementById('mainImage');
+      const mainPreview = document.getElementById('mainImagePreview');
+      if (mainInput && mainPreview) {
+        mainInput.addEventListener('change', () => {
+          mainPreview.innerHTML = '';
+          const file = mainInput.files[0];
+          if (!file) return;
+          const img = document.createElement('img');
+          img.src = URL.createObjectURL(file);
+          img.alt = 'Main vehicle preview';
+          img.style.cssText = 'max-width:240px;border-radius:6px;border:1px solid #e6e8ec;';
+          mainPreview.appendChild(img);
+        });
+      }
+
+      const galleryInput = document.getElementById('galleryImages');
+      const galleryPreview = document.getElementById('galleryPreview');
+      if (galleryInput && galleryPreview) {
+        galleryInput.addEventListener('change', () => {
+          galleryPreview.innerHTML = '';
+          Array.from(galleryInput.files).forEach((file) => {
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.alt = file.name;
+            img.style.cssText = 'width:90px;height:64px;object-fit:cover;border-radius:4px;border:1px solid #e6e8ec;';
+            galleryPreview.appendChild(img);
+          });
+        });
+      }
+
+      const videoInput = document.getElementById('videoUpload');
+      const videoPreview = document.getElementById('videoPreview');
+      if (videoInput && videoPreview) {
+        videoInput.addEventListener('change', () => {
+          videoPreview.innerHTML = '';
+          const file = videoInput.files[0];
+          if (!file) return;
+          const v = document.createElement('video');
+          v.src = URL.createObjectURL(file);
+          v.controls = true;
+          v.style.cssText = 'max-width:320px;border-radius:6px;border:1px solid #e6e8ec;';
+          videoPreview.appendChild(v);
+        });
+      }
+
+      // ---- Form validation ----
+      const form = document.getElementById('vehicleForm');
+      function showFieldError(input, msg) {
+        const field = input.closest('.form-field');
+        if (!field) return;
+        const err = field.querySelector('.form-error');
+        if (err) err.textContent = msg;
+      }
+      function clearFieldError(input) {
+        const field = input.closest('.form-field');
+        if (!field) return;
+        const err = field.querySelector('.form-error');
+        if (err) err.textContent = '';
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        ['make', 'model', 'year', 'price'].forEach((id) => {
+          const input = document.getElementById(id);
+          clearFieldError(input);
+          if (!input.value.trim()) {
+            showFieldError(input, 'This field is required.');
+            valid = false;
+          }
+        });
+        if (!valid) {
+          window.showToast('Please fill in the required fields.');
+          return;
+        }
+        window.showToast('Vehicle published (demo only — no data was saved).', 3500);
+      });
+
+      document.getElementById('saveDraftBtn').addEventListener('click', () => {
+        window.showToast('Draft saved (demo only — no data was saved).');
+      });
+      document.getElementById('previewBtn').addEventListener('click', () => {
+        window.showToast('Preview generated (demo only).');
+      });
+
+      // Logout demo
+      document.querySelectorAll('[data-action="logout"]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.confirmAction('Log out of the administration dashboard?', () => {
+            window.showToast('Logged out (demo only).');
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

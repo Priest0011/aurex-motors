@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact — AUREX MOTORS</title>
+  <meta name="description" content="Contact AUREX MOTORS — begin a conversation about exceptional automobiles." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/video-hero.css" />
+  <link rel="stylesheet" href="css/inventory.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body class="contact-page">
+
+  <!-- ===== NAV ===== -->
+  <header class="vh-nav" id="vhNav">
+    <a href="index.html#home" class="vh-brand" aria-label="AUREX MOTORS home">
+      <span class="vh-brand__name">AUREX</span>
+      <span class="vh-brand__sub">THE ART OF DRIVING</span>
+    </a>
+    <nav class="vh-nav__links" id="vhNavLinks" aria-label="Primary">
+      <a class="vh-nav__link" href="index.html#home" data-nav="home">HOME</a>
+      <a class="vh-nav__link" href="inventory.html" data-nav="inventory">INVENTORY</a>
+      <a class="vh-nav__link" href="about.html" data-nav="about">ABOUT</a>
+      <a class="vh-nav__link is-active" href="contact.html" data-nav="contact">CONTACT</a>
+    </nav>
+    <div class="vh-nav__right">
+      <button class="vh-enquire" type="button" id="vhEnquireBtn" aria-haspopup="dialog" aria-controls="vhEnquiry">
+        <span>Enquire Now</span>
+      </button>
+      <button class="vh-nav__toggle" id="vhNavToggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="vhNavLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="contact-main">
+
+    <!-- ============================================================
+         1. HERO
+         ============================================================ -->
+    <section class="contact-hero" aria-label="Contact AUREX MOTORS">
+      <div class="contact-hero__media" aria-hidden="true">
+        <img src="assets/images/scenes/pexels-gmb-visuals-564876670-18238512.jpg"
+             alt="" width="2000" height="1250" decoding="async" fetchpriority="high" />
+        <span class="contact-hero__overlay"></span>
+        <span class="contact-hero__vignette"></span>
+      </div>
+
+      <div class="contact-hero__inner">
+        <p class="contact-hero__eyebrow">AUREX MOTORS</p>
+        <h1 class="contact-hero__title">Let's start<br />a conversation.</h1>
+        <p class="contact-hero__lede">
+          Whether you&rsquo;re exploring our collection, enquiring about a vehicle
+          or simply seeking more information, we&rsquo;re here to help.
+        </p>
+      </div>
+
+      <a class="contact-hero__scroll" href="#details" aria-label="Scroll to contact details">
+        <span class="contact-hero__scroll-label">SCROLL</span>
+        <span class="contact-hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         2. CONTACT INFORMATION
+         ============================================================ -->
+    <section class="contact-details" id="details" aria-labelledby="contact-details-title">
+      <header class="contact-sec-head" data-reveal>
+        <p class="contact-eyebrow">CONTACT DETAILS</p>
+        <h2 class="contact-h2" id="contact-details-title">We&rsquo;re here<br />when you need us.</h2>
+      </header>
+
+      <div class="contact-cards">
+
+        <article class="contact-card" data-reveal>
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M4 5c0-1 1-2 2-2h2.5c.6 0 1.1.4 1.3 1l1.2 3.3c.2.5 0 1.1-.4 1.4L9 10c.9 2 2.1 3.2 4.1 4.1l1.3-1.6c.3-.4.9-.6 1.4-.4l3.3 1.2c.6.2 1 .7 1 1.3V17c0 1-1 2-2 2-8 0-14-6-14-14z" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p class="contact-card__label">Phone</p>
+          <a class="contact-card__value" href="tel:+000000000000">[PLACEHOLDER PHONE]</a>
+          <p class="contact-card__note">Speak with our team directly.</p>
+        </article>
+
+        <article class="contact-card" data-reveal>
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </span>
+          <p class="contact-card__label">Email</p>
+          <a class="contact-card__value" href="mailto:contact@example.com">[PLACEHOLDER EMAIL]</a>
+          <p class="contact-card__note">For enquiries and information.</p>
+        </article>
+
+        <article class="contact-card" data-reveal>
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+          </span>
+          <p class="contact-card__label">Showroom</p>
+          <p class="contact-card__value">[PLACEHOLDER SHOWROOM ADDRESS]</p>
+          <p class="contact-card__note">By appointment.</p>
+        </article>
+
+        <article class="contact-card" data-reveal>
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+          </span>
+          <p class="contact-card__label">Opening hours</p>
+          <p class="contact-card__value">[PLACEHOLDER OPENING HOURS]</p>
+          <p class="contact-card__note">Please confirm before visiting.</p>
+        </article>
+
+        <article class="contact-card contact-card--wa" data-reveal>
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M20.5 3.5A11.9 11.9 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.09.55 4.13 1.6 5.93L0 24l6.36-1.66a11.85 11.85 0 0 0 5.69 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.44-8.41zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.77.99 1.01-3.68-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.44-4.43 9.9-9.84 9.9z"/>
+            </svg>
+          </span>
+          <p class="contact-card__label">WhatsApp</p>
+          <a class="contact-card__value"
+             href="https://wa.me/000000000000?text=Hello%20AUREX%20MOTORS%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+             target="_blank" rel="noopener noreferrer">[PLACEHOLDER WHATSAPP]</a>
+          <p class="contact-card__note">Message us directly on WhatsApp.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. CONTACT ENQUIRY FORM
+         ============================================================ -->
+    <section class="contact-form-sec" aria-labelledby="contact-form-title">
+      <header class="contact-sec-head" data-reveal>
+        <p class="contact-eyebrow">ENQUIRY</p>
+        <h2 class="contact-h2" id="contact-form-title">How can we<br />assist you?</h2>
+        <p class="contact-sec-lede">
+          Share a few details and we&rsquo;ll respond personally. Fields marked
+          with an asterisk are required.
+        </p>
+      </header>
+
+      <form class="contact-form" id="contactForm" novalidate data-reveal>
+        <div class="contact-form__grid">
+
+          <div class="contact-field">
+            <label for="cf-name">Full name <span aria-hidden="true">*</span></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required
+                   aria-describedby="cf-name-error" />
+            <p class="contact-field__error" id="cf-name-error" role="alert" hidden></p>
+          </div>
+
+          <div class="contact-field">
+            <label for="cf-email">Email address <span aria-hidden="true">*</span></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required
+                   aria-describedby="cf-email-error" />
+            <p class="contact-field__error" id="cf-email-error" role="alert" hidden></p>
+          </div>
+
+          <div class="contact-field">
+            <label for="cf-phone">Phone number <span aria-hidden="true">*</span></label>
+            <input id="cf-phone" name="phone" type="tel" autocomplete="tel" required
+                   aria-describedby="cf-phone-error" />
+            <p class="contact-field__error" id="cf-phone-error" role="alert" hidden></p>
+          </div>
+
+          <div class="contact-field">
+            <label for="cf-type">Enquiry type <span aria-hidden="true">*</span></label>
+            <div class="contact-select">
+              <select id="cf-type" name="enquiry_type" required aria-describedby="cf-type-error">
+                <option value="">Select an enquiry type</option>
+                <option value="general">General Enquiry</option>
+                <option value="purchase">Vehicle Purchase</option>
+                <option value="availability">Vehicle Availability</option>
+                <option value="viewing">Request a Viewing</option>
+                <option value="sell">Sell or List a Vehicle</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <p class="contact-field__error" id="cf-type-error" role="alert" hidden></p>
+          </div>
+
+          <div class="contact-field contact-field--full">
+            <label for="cf-vehicle">
+              Vehicle of interest <span class="contact-field__optional">(optional)</span>
+            </label>
+            <input id="cf-vehicle" name="vehicle" type="text"
+                   placeholder="e.g. Porsche 911 Carrera S" />
+          </div>
+
+          <div class="contact-field contact-field--full">
+            <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="cf-message" name="message" rows="5" required
+                      aria-describedby="cf-message-error"></textarea>
+            <p class="contact-field__error" id="cf-message-error" role="alert" hidden></p>
+          </div>
+
+        </div>
+
+        <div class="contact-form__actions">
+          <button class="contact-btn contact-btn--primary" type="submit" id="cf-submit">
+            <span class="contact-btn__label">Send Enquiry</span>
+            <span class="contact-btn__spinner" aria-hidden="true"></span>
+          </button>
+          <p class="contact-form__disclaimer">
+            By submitting, you agree to be contacted by AUREX MOTORS regarding your enquiry.
+          </p>
+        </div>
+
+        <!-- Status message (also announced via aria-live) -->
+        <p class="contact-form__status" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         4. DIRECT COMMUNICATION
+         ============================================================ -->
+    <section class="contact-direct" aria-labelledby="contact-direct-title">
+      <header class="contact-sec-head" data-reveal>
+        <p class="contact-eyebrow">DIRECT</p>
+        <h2 class="contact-h2" id="contact-direct-title">Speak with us<br />directly.</h2>
+        <p class="contact-sec-lede">
+          Three ways to reach the team — choose the one that suits you.
+        </p>
+      </header>
+
+      <div class="contact-direct__grid">
+
+        <a class="contact-direct__panel" data-reveal
+           href="https://wa.me/000000000000?text=Hello%20AUREX%20MOTORS%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+           target="_blank" rel="noopener noreferrer">
+          <span class="contact-direct__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M20.5 3.5A11.9 11.9 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.09.55 4.13 1.6 5.93L0 24l6.36-1.66a11.85 11.85 0 0 0 5.69 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.44-8.41zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.77.99 1.01-3.68-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.44-4.43 9.9-9.84 9.9z"/>
+            </svg>
+          </span>
+          <p class="contact-direct__label">WhatsApp</p>
+          <p class="contact-direct__desc">
+            The quickest way to start a conversation with a prefilled message.
+          </p>
+          <span class="contact-direct__cta">Message us &rarr;</span>
+        </a>
+
+        <a class="contact-direct__panel" data-reveal href="tel:+000000000000">
+          <span class="contact-direct__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M4 5c0-1 1-2 2-2h2.5c.6 0 1.1.4 1.3 1l1.2 3.3c.2.5 0 1.1-.4 1.4L9 10c.9 2 2.1 3.2 4.1 4.1l1.3-1.6c.3-.4.9-.6 1.4-.4l3.3 1.2c.6.2 1 .7 1 1.3V17c0 1-1 2-2 2-8 0-14-6-14-14z" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p class="contact-direct__label">Phone call</p>
+          <p class="contact-direct__desc">
+            Speak with our team during opening hours for a personal conversation.
+          </p>
+          <span class="contact-direct__cta">Call [PLACEHOLDER PHONE] &rarr;</span>
+        </a>
+
+        <a class="contact-direct__panel" data-reveal href="mailto:contact@example.com">
+          <span class="contact-direct__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </span>
+          <p class="contact-direct__label">Email</p>
+          <p class="contact-direct__desc">
+            Prefer a written record? Send us an email and we&rsquo;ll reply personally.
+          </p>
+          <span class="contact-direct__cta">Email [PLACEHOLDER EMAIL] &rarr;</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. VEHICLE ENQUIRY HIGHLIGHT
+         ============================================================ -->
+    <section class="contact-vehicle" aria-labelledby="contact-vehicle-title">
+      <div class="contact-vehicle__inner" data-reveal>
+        <div class="contact-vehicle__copy">
+          <p class="contact-eyebrow">ENQUIRING ABOUT A VEHICLE?</p>
+          <h2 class="contact-h2" id="contact-vehicle-title">Found something<br />you love?</h2>
+          <p class="contact-vehicle__lede">
+            Have a vehicle in mind? Get in touch with us for more information,
+            availability and the next steps.
+          </p>
+          <div class="contact-vehicle__actions">
+            <a class="contact-btn contact-btn--outline" href="inventory.html">Explore Inventory</a>
+            <button class="contact-btn contact-btn--ghost" type="button"
+                    data-contact-vehicle-cta>
+              Contact About a Vehicle
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-map"
+         
+         
+         id="find-us"
+         aria-labelledby="contact-map-title"
+         data-map-status="ready"
+         data-map-address="Victoria Island, Lagos, Nigeria (Temporary Demo Location)"
+         data-map-lat="6.4281"
+         data-map-lng="3.4219"
+         data-map-directions-url=""
+         data-map-embed-url="">
+        
+
+      <header class="contact-sec-head" data-reveal>
+        <p class="contact-eyebrow">LOCATION</p>
+        <h2 class="contact-h2" id="contact-map-title">Find us. Come<br />experience AUREX.</h2>
+        <p class="contact-sec-lede">
+          Planning a visit? Explore our location on the map and get
+          directions to AUREX MOTORS.
+        </p>
+      </header>
+
+      <div class="contact-map__grid">
+
+        <!-- ---- MAP STAGE ---- -->
+        <div class="contact-map__stage" id="contactMapStage">
+          <!-- js/contact.js injects either an interactive iframe
+               (with a one-shot mobile tap overlay) or the honest
+               placeholder. Intentionally empty. -->
+        </div>
+
+        <!-- ---- LOCATION INFO ---- -->
+        <aside class="contact-map__info" aria-label="Showroom information">
+          <p class="contact-map__label">SHOWROOM</p>
+          <p class="contact-map__address" id="contactMapAddress">
+            [PLACEHOLDER SHOWROOM ADDRESS]
+          </p>
+          <p class="contact-map__desc" id="contactMapDesc">
+            Location details will be published here once confirmed.
+            Until then, please reach us by phone, email or WhatsApp.
+          </p>
+
+          <dl class="contact-map__facts">
+            <div>
+              <dt>Visits</dt>
+              <dd>By appointment</dd>
+            </div>
+            <div>
+              <dt>Opening hours</dt>
+              <dd>[PLACEHOLDER OPENING HOURS]</dd>
+            </div>
+          </dl>
+
+          <div class="contact-map__actions">
+            <!-- Always visible; JS disables it if no destination is set -->
+            <a class="contact-btn contact-btn--outline contact-map__dir"
+               id="contactMapDirections"
+               href="https://www.google.com/maps"
+               target="_blank" rel="noopener noreferrer"
+               aria-disabled="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
+                   fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3 11l18-8-8 18-2-8-8-2z" stroke-linejoin="round"/>
+              </svg>
+              <span>Get Directions</span>
+            </a>
+
+            <button class="contact-btn contact-btn--ghost"
+                    type="button"
+                    id="contactMapCopy"
+                    hidden>
+              Copy address
+            </button>
+          </div>
+
+          <p class="contact-map__note" id="contactMapNote" role="status" aria-live="polite"></p>
+        </aside>
+
+      </div>
+    </section>
+    <!-- ============================================================
+         6. CLOSING VISUAL
+         ============================================================ -->
+    <section class="contact-closing" aria-label="Explore the collection">
+      <div class="contact-closing__media" aria-hidden="true">
+        <img src="assets/images/scenes/performance.jpg"
+             alt="" width="2000" height="1100" loading="lazy" decoding="async" />
+        <span class="contact-closing__overlay"></span>
+      </div>
+
+      <div class="contact-closing__inner" data-reveal>
+        <p class="contact-eyebrow">AUREX MOTORS</p>
+        <h2 class="contact-closing__title">Exceptional cars.<br />Personal connections.</h2>
+        <p class="contact-closing__lede">
+          Your next automotive experience begins with a conversation.
+        </p>
+        <div class="contact-closing__actions">
+          <a class="contact-btn contact-btn--primary" href="inventory.html">Explore Inventory</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ TOAST (screen-reader friendly) ============ -->
+  <div class="contact-toast" id="contactToast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <!-- ============ SHARED ENQUIRY MODAL ============ -->
+  <div class="vh-enquiry" id="vhEnquiry" role="dialog" aria-modal="true"
+       aria-labelledby="vhEnquiryTitle" aria-hidden="true">
+    <div class="vh-enquiry__backdrop" data-enquiry-close></div>
+    <div class="vh-enquiry__panel" role="document">
+      <button class="vh-enquiry__close" type="button" aria-label="Close enquiry" data-enquiry-close>
+        <span></span><span></span>
+      </button>
+      <header class="vh-enquiry__head">
+        <p class="vh-enquiry__eyebrow">AUREX MOTORS</p>
+        <h2 class="vh-enquiry__title" id="vhEnquiryTitle">Begin your enquiry.</h2>
+        <p class="vh-enquiry__lede">Share a few details and a member of our team will be in touch personally.</p>
+      </header>
+      <form class="vh-enquiry__form" id="vhEnquiryForm" novalidate>
+        <div class="vh-field"><label for="eq-name">Full name</label><input id="eq-name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="vh-field"><label for="eq-email">Email address</label><input id="eq-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="vh-field"><label for="eq-phone">Phone number</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+        <div class="vh-field"><label for="eq-vehicle">Vehicle of interest</label><input id="eq-vehicle" name="vehicle" type="text" /></div>
+        <div class="vh-field vh-field--full"><label for="eq-message">Message</label><textarea id="eq-message" name="message" rows="4"></textarea></div>
+        <div class="vh-enquiry__actions">
+          <button class="vh-btn vh-btn--primary" type="submit" id="vhEnquirySubmit"><span>Submit Enquiry</span></button>
+          <a class="vh-enquiry__wa" href="https://wa.me/000000000000?text=Hello%20AUREX%20MOTORS" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp enquiry</span>
+          </a>
+        </div>
+        <p class="vh-enquiry__note" id="vhEnquiryNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="inv-footer">
+    <div class="inv-footer__inner">
+      <div class="inv-footer__brand">
+        <p class="inv-footer__wordmark">AUREX</p>
+        <p class="inv-footer__tag">THE ART OF DRIVING</p>
+        <p class="inv-footer__desc">A private collection of exceptional automobiles, curated for those who expect more from the drive.</p>
+      </div>
+      <nav class="inv-footer__col" aria-label="Footer — quick links">
+        <p class="inv-footer__heading">Explore</p>
+        <a href="index.html#home">Home</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Contact</p>
+        <p>[PLACEHOLDER PHONE]</p>
+        <p>[PLACEHOLDER EMAIL]</p>
+        <p>[PLACEHOLDER SHOWROOM ADDRESS]</p>
+      </div>
+      <div class="inv-footer__col">
+        <p class="inv-footer__heading">Follow</p>
+        <p><a href="#" aria-disabled="true">[PLACEHOLDER INSTAGRAM]</a></p>
+        <p><a href="#" aria-disabled="true">[PLACEHOLDER FACEBOOK]</a></p>
+        <p><a href="#" aria-disabled="true">[PLACEHOLDER YOUTUBE]</a></p>
+      </div>
+    </div>
+    <div class="inv-footer__legal">
+      <p>&copy; <span id="invFooterYear">2025</span> AUREX MOTORS. All rights reserved.</p>
+      <p>The Art of Driving.</p>
+    </div>
+  </footer>
+
+  <script src="js/video-hero.js" defer></script>
+  <script src="js/enquiry.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>
